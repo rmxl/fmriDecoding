@@ -1,0 +1,173 @@
+{
+  "subject": "sub-FR001",
+  "lang": "FR",
+  "overall_metrics": {
+    "top1": 0.0,
+    "top5": 0.045454545454545456,
+    "top10": 0.06060606060606061,
+    "mrr": 0.047576057835406436,
+    "mean_cosine_sim": -0.004679607430951335,
+    "median_rank": 34.5,
+    "n_test_samples": 66
+  },
+  "good_cases": [
+    {
+      "test_index": 29,
+      "rank": 4,
+      "actual_phrase": "amies et puis je vais te faire un cadeau il rit encore ah petit bonhomme petit bonhomme j' aime entendre ce rire justement ce",
+      "retrieved_phrase": "annoncer que contre toute espérance j' avais réussi mon travail il ne répondit rien à ma question mais il ajouta moi aussi aujourd'",
+      "self_cosine_sim": 0.08996035424844481,
+      "retrieved_cosine_sim": 0.15721238682589775,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "annoncer que contre toute espérance j' avais réussi mon travail il ne répondit rien à ma question mais il ajouta moi aussi aujourd'",
+          "sim": 0.15721238682589775
+        },
+        {
+          "rank": 2,
+          "phrase": "et elle est tellement naïve elle a quatre épines de rien du tout pour la protéger contre le monde moi je m' assis parce que je ne pouvais plus me tenir debout",
+          "sim": 0.15042619592412326
+        },
+        {
+          "rank": 3,
+          "phrase": "ma trace dans le sable tu n' as qu' à m' y attendre j' y serai cette nuit j' étais à vingt mètres du mur et je ne voyais toujours rien",
+          "sim": 0.10623128166239773
+        }
+      ],
+      "explanation": "MODERATE: The decoder placed the correct target at rank 4 (self-sim=0.0900). The retrieved phrase 'annoncer que contre toute espérance j' avais réussi mon travail il ne répondit rien à ma question mais il ajouta moi aussi aujourd'' is semantically related, suggesting the decoder captures semantic category but not exact identity."
+    },
+    {
+      "test_index": 34,
+      "rank": 4,
+      "actual_phrase": "riaient toutes les étoiles tu auras toi des étoiles qui savent rire et il rit encore et quand tu seras consolé",
+      "retrieved_phrase": "tu as eu tort tu auras de la peine j' aurai l' air d' être mort et ce ne sera pas vrai moi je me taisais tu comprends",
+      "self_cosine_sim": 0.2531958145128572,
+      "retrieved_cosine_sim": 0.28053858535194565,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "tu as eu tort tu auras de la peine j' aurai l' air d' être mort et ce ne sera pas vrai moi je me taisais tu comprends",
+          "sim": 0.28053858535194565
+        },
+        {
+          "rank": 2,
+          "phrase": "ou non mangé une rose regardez le ciel demandez -vous le mouton oui ou non a -t -il mangé la fleur",
+          "sim": 0.27983466571935184
+        },
+        {
+          "rank": 3,
+          "phrase": "et de rendez -vous et d' étoile mais il ne répondit pas à ma question il me dit ce qui est important ça ne se voit pas bien sûr",
+          "sim": 0.2789222663064574
+        }
+      ],
+      "explanation": "MODERATE: The decoder placed the correct target at rank 4 (self-sim=0.2532). The retrieved phrase 'tu as eu tort tu auras de la peine j' aurai l' air d' être mort et ce ne sera pas vrai moi je me taisais tu comprends' is semantically related, suggesting the decoder captures semantic category but not exact identity."
+    },
+    {
+      "test_index": 48,
+      "rank": 4,
+      "actual_phrase": "me verseront à boire moi je me taisais ce sera tellement amusant tu auras cinq cents millions de grelots",
+      "retrieved_phrase": "il tomba doucement comme tombe un arbre ça ne fit même pas de bruit à cause du sable",
+      "self_cosine_sim": 0.1453752052593575,
+      "retrieved_cosine_sim": 0.19216962288125367,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "il tomba doucement comme tombe un arbre ça ne fit même pas de bruit à cause du sable",
+          "sim": 0.19216962288125367
+        },
+        {
+          "rank": 2,
+          "phrase": "ou non mangé une rose regardez le ciel demandez -vous le mouton oui ou non a -t -il mangé la fleur",
+          "sim": 0.1788490083523143
+        },
+        {
+          "rank": 3,
+          "phrase": "à côté du puits une ruine de vieux mur de pierre lorsque je revins de mon travail le lendemain soir j' aperçus de loin mon petit prince",
+          "sim": 0.162243845717434
+        }
+      ],
+      "explanation": "MODERATE: The decoder placed the correct target at rank 4 (self-sim=0.1454). The retrieved phrase 'il tomba doucement comme tombe un arbre ça ne fit même pas de bruit à cause du sable' is semantically related, suggesting the decoder captures semantic category but not exact identity."
+    }
+  ],
+  "bad_cases": [
+    {
+      "test_index": 13,
+      "rank": 66,
+      "actual_phrase": "gravement et m' entoura le cou de ses bras je sentais battre son coeur comme celui d' un oiseau qui meurt quand on l' a tiré à la carabine il",
+      "retrieved_phrase": "les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus",
+      "self_cosine_sim": -0.08329126467406558,
+      "retrieved_cosine_sim": 0.16889162585466694,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus",
+          "sim": 0.16889162585466694
+        },
+        {
+          "rank": 2,
+          "phrase": "c' est -à -dire pas tout à fait mais je sais bien qu' il est revenu à sa planète car au lever du jour je n' ai pas retrouvé son corps ce n' était pas",
+          "sim": 0.13161991358616706
+        },
+        {
+          "rank": 3,
+          "phrase": "elles étaient de l' or mais toutes ces étoiles -là se taisent toi tu auras des étoiles comme personne n' en a que veux -tu dire",
+          "sim": 0.12095056667360818
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #66 (self-sim=-0.0833). Instead, it retrieved 'les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus' (sim=0.1689). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 3,
+      "rank": 65,
+      "actual_phrase": "une autre voix lui répondit sans doute puisqu' il répliqua si si c' est bien le jour mais ce n' est pas ici l' endroit je poursuivis ma",
+      "retrieved_phrase": "la muselière que j' ai dessinée pour le petit prince j' ai oublié d' y ajouter la courroie de cuir il n' aura jamais pu l' attacher au mouton",
+      "self_cosine_sim": -0.29369503788171736,
+      "retrieved_cosine_sim": 0.18546826618725332,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "la muselière que j' ai dessinée pour le petit prince j' ai oublié d' y ajouter la courroie de cuir il n' aura jamais pu l' attacher au mouton",
+          "sim": 0.18546826618725332
+        },
+        {
+          "rank": 2,
+          "phrase": "toujours rire et ils te croiront fou je t' aurai joué un bien vilain tour et il rit encore ce sera comme si je t' avais donné au lieu d' étoiles",
+          "sim": 0.13957055377015043
+        },
+        {
+          "rank": 3,
+          "phrase": "les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus",
+          "sim": 0.12410030225456241
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #65 (self-sim=-0.2937). Instead, it retrieved 'la muselière que j' ai dessinée pour le petit prince j' ai oublié d' y ajouter la courroie de cuir il n' aura jamais pu l' attacher au mouton' (sim=0.1855). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 33,
+      "rank": 65,
+      "actual_phrase": "quand tu regarderas le ciel la nuit puisque j' habiterai dans l' une d' elles puisque je rirai dans l' une d' elles alors ce sera pour toi comme si",
+      "retrieved_phrase": "à côté du puits une ruine de vieux mur de pierre lorsque je revins de mon travail le lendemain soir j' aperçus de loin mon petit prince",
+      "self_cosine_sim": -0.11366725777948103,
+      "retrieved_cosine_sim": 0.15724497809810598,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "à côté du puits une ruine de vieux mur de pierre lorsque je revins de mon travail le lendemain soir j' aperçus de loin mon petit prince",
+          "sim": 0.15724497809810598
+        },
+        {
+          "rank": 2,
+          "phrase": "mon étoile se trouvera juste au -dessus de l' endroit où je suis tombé l' année dernière petit bonhomme n' est -ce pas que c' est un mauvais rêve cette histoire de serpent",
+          "sim": 0.11532710872421195
+        },
+        {
+          "rank": 3,
+          "phrase": "il marchait décidé d' un pas rapide il me dit seulement ah tu es là et il me prit par la main mais il se tourmenta encore",
+          "sim": 0.10308575552311458
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #65 (self-sim=-0.1137). Instead, it retrieved 'à côté du puits une ruine de vieux mur de pierre lorsque je revins de mon travail le lendemain soir j' aperçus de loin mon petit prince' (sim=0.1572). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    }
+  ]
+}

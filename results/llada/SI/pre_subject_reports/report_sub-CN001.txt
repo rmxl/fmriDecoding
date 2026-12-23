@@ -1,0 +1,40 @@
+======================================================================
+  PER-SUBJECT REPORT: sub-CN001 (CN)
+======================================================================
+  Test samples:      80
+  Top-1 Accuracy:    0.0125
+  Top-5 Accuracy:    0.1125
+  Top-10 Accuracy:   0.1750
+  MRR:               0.0748
+  Mean Cosine Sim:   0.0185
+  Median Rank:       30
+
+  == GOOD-PERFORMING CASES ==
+
+  [Good Example 1]  (rank 1)
+    Actual:    你 不 该 这样 你 会 难受 的 我 会 像 是 死去 的 样子 但 这 不 会 是 真 的 我 默默无言
+    Retrieved: 你 不 该 这样 你 会 难受 的 我 会 像 是 死去 的 样子 但 这 不 会 是 真 的 我 默默无言
+    Self-sim:  0.2000
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2000. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  == POORLY-PERFORMING CASES ==
+
+  [Bad Example 1]  (rank 80)
+    Actual:    某 一 天 晚上 他 忘 了 玻璃 罩子 或者 小 羊 夜里 不声不响 地 跑 出来 想 到 这里 小 铃铛 都 变成 泪珠 了
+    Retrieved: 就 好像 是 沙漠 中 的 甘泉 一样 小家伙 我 说 我 还 想 听 你 笑 但 他 对 我 说
+    Self-sim:  -0.2744
+    Explanation: POOR: The decoder ranked the correct target at #80 (self-sim=-0.2744). Instead, it retrieved '就 好像 是 沙漠 中 的 甘泉 一样 小家伙 我 说 我 还 想 听 你 笑 但 他 对 我 说' (sim=0.1463). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 2]  (rank 77)
+    Actual:    星星 都 会 倒 水 给 我 喝 我 还是 沉默不语 这 将 是 多么 好玩儿 啊 你 将 有 五亿 个 铃铛 我 将 有 五亿 口 水井
+    Retrieved: 起来 小家伙 我 对 他 说 你 受 惊 了 他 害怕 了 这 是 无疑 的 他 却 温柔 地 笑 着 说
+    Self-sim:  -0.1443
+    Explanation: POOR: The decoder ranked the correct target at #77 (self-sim=-0.1443). Instead, it retrieved '起来 小家伙 我 对 他 说 你 受 惊 了 他 害怕 了 这 是 无疑 的 他 却 温柔 地 笑 着 说' (sim=0.2019). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 3]  (rank 75)
+    Actual:    他 的 星球 上 发生 了 什么 事儿 呢 大概 小 羊 把 花儿 吃掉 了 吧 有时 我 又 对 自己 说 绝对 不 会
+    Retrieved: 不 会 使 我 长 时间 地 痛苦 吗 我 焦虑 地 赶上 前 去 但 我 仍然 不 明白 是 怎么 回 事 现在 你 去 吧 小王子
+    Self-sim:  -0.0834
+    Explanation: POOR: The decoder ranked the correct target at #75 (self-sim=-0.0834). Instead, it retrieved '不 会 使 我 长 时间 地 痛苦 吗 我 焦虑 地 赶上 前 去 但 我 仍然 不 明白 是 怎么 回 事 现在 你 去 吧 小王子' (sim=0.1059). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+======================================================================

@@ -1,0 +1,40 @@
+======================================================================
+  PER-SUBJECT REPORT: sub-FR001 (FR)
+======================================================================
+  Test samples:      66
+  Top-1 Accuracy:    0.0152
+  Top-5 Accuracy:    0.0758
+  Top-10 Accuracy:   0.2273
+  MRR:               0.0850
+  Mean Cosine Sim:   0.0207
+  Median Rank:       24
+
+  == GOOD-PERFORMING CASES ==
+
+  [Good Example 1]  (rank 1)
+    Actual:    et de rendez -vous et d' étoile mais il ne répondit pas à ma question il me dit ce qui est important ça ne se voit pas bien sûr
+    Retrieved: et de rendez -vous et d' étoile mais il ne répondit pas à ma question il me dit ce qui est important ça ne se voit pas bien sûr
+    Self-sim:  0.2165
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2165. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  == POORLY-PERFORMING CASES ==
+
+  [Bad Example 1]  (rank 62)
+    Actual:    gravement et m' entoura le cou de ses bras je sentais battre son coeur comme celui d' un oiseau qui meurt quand on l' a tiré à la carabine il
+    Retrieved: les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus
+    Self-sim:  -0.1518
+    Explanation: POOR: The decoder ranked the correct target at #62 (self-sim=-0.1518). Instead, it retrieved 'les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus' (sim=0.2690). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 2]  (rank 62)
+    Actual:    de nouveau je me sentis glacé par le sentiment de l' irréparable et je compris que je ne supportais pas l' idée de ne plus jamais entendre ce rire
+    Retrieved: du mur et je fis un bond il était là dressé vers le petit prince un de ces serpents jaunes qui vous exécutent en trente secondes
+    Self-sim:  -0.0446
+    Explanation: POOR: The decoder ranked the correct target at #62 (self-sim=-0.0446). Instead, it retrieved 'du mur et je fis un bond il était là dressé vers le petit prince un de ces serpents jaunes qui vous exécutent en trente secondes' (sim=0.2216). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 3]  (rank 61)
+    Actual:    un jet d' eau qui meurt et sans trop se presser se faufila entre les pierres avec un léger bruit de métal je parvins au mur juste à temps pour y
+    Retrieved: c' est comme pour la fleur si tu aimes une fleur qui se trouve dans une étoile c' est doux la nuit de regarder le ciel toutes les étoiles sont fleuries
+    Self-sim:  -0.1583
+    Explanation: POOR: The decoder ranked the correct target at #61 (self-sim=-0.1583). Instead, it retrieved 'c' est comme pour la fleur si tu aimes une fleur qui se trouve dans une étoile c' est doux la nuit de regarder le ciel toutes les étoiles sont fleuries' (sim=0.1122). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+======================================================================

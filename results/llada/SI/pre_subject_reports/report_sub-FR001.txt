@@ -1,0 +1,52 @@
+======================================================================
+  PER-SUBJECT REPORT: sub-FR001 (FR)
+======================================================================
+  Test samples:      66
+  Top-1 Accuracy:    0.0000
+  Top-5 Accuracy:    0.0455
+  Top-10 Accuracy:   0.0606
+  MRR:               0.0476
+  Mean Cosine Sim:   -0.0047
+  Median Rank:       34
+
+  == GOOD-PERFORMING CASES ==
+
+  [Good Example 1]  (rank 4)
+    Actual:    amies et puis je vais te faire un cadeau il rit encore ah petit bonhomme petit bonhomme j' aime entendre ce rire justement ce
+    Retrieved: annoncer que contre toute espérance j' avais réussi mon travail il ne répondit rien à ma question mais il ajouta moi aussi aujourd'
+    Self-sim:  0.0900
+    Explanation: MODERATE: The decoder placed the correct target at rank 4 (self-sim=0.0900). The retrieved phrase 'annoncer que contre toute espérance j' avais réussi mon travail il ne répondit rien à ma question mais il ajouta moi aussi aujourd'' is semantically related, suggesting the decoder captures semantic category but not exact identity.
+
+  [Good Example 2]  (rank 4)
+    Actual:    riaient toutes les étoiles tu auras toi des étoiles qui savent rire et il rit encore et quand tu seras consolé
+    Retrieved: tu as eu tort tu auras de la peine j' aurai l' air d' être mort et ce ne sera pas vrai moi je me taisais tu comprends
+    Self-sim:  0.2532
+    Explanation: MODERATE: The decoder placed the correct target at rank 4 (self-sim=0.2532). The retrieved phrase 'tu as eu tort tu auras de la peine j' aurai l' air d' être mort et ce ne sera pas vrai moi je me taisais tu comprends' is semantically related, suggesting the decoder captures semantic category but not exact identity.
+
+  [Good Example 3]  (rank 4)
+    Actual:    me verseront à boire moi je me taisais ce sera tellement amusant tu auras cinq cents millions de grelots
+    Retrieved: il tomba doucement comme tombe un arbre ça ne fit même pas de bruit à cause du sable
+    Self-sim:  0.1454
+    Explanation: MODERATE: The decoder placed the correct target at rank 4 (self-sim=0.1454). The retrieved phrase 'il tomba doucement comme tombe un arbre ça ne fit même pas de bruit à cause du sable' is semantically related, suggesting the decoder captures semantic category but not exact identity.
+
+  == POORLY-PERFORMING CASES ==
+
+  [Bad Example 1]  (rank 66)
+    Actual:    gravement et m' entoura le cou de ses bras je sentais battre son coeur comme celui d' un oiseau qui meurt quand on l' a tiré à la carabine il
+    Retrieved: les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus
+    Self-sim:  -0.0833
+    Explanation: POOR: The decoder ranked the correct target at #66 (self-sim=-0.0833). Instead, it retrieved 'les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus' (sim=0.1689). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 2]  (rank 65)
+    Actual:    une autre voix lui répondit sans doute puisqu' il répliqua si si c' est bien le jour mais ce n' est pas ici l' endroit je poursuivis ma
+    Retrieved: la muselière que j' ai dessinée pour le petit prince j' ai oublié d' y ajouter la courroie de cuir il n' aura jamais pu l' attacher au mouton
+    Self-sim:  -0.2937
+    Explanation: POOR: The decoder ranked the correct target at #65 (self-sim=-0.2937). Instead, it retrieved 'la muselière que j' ai dessinée pour le petit prince j' ai oublié d' y ajouter la courroie de cuir il n' aura jamais pu l' attacher au mouton' (sim=0.1855). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 3]  (rank 65)
+    Actual:    quand tu regarderas le ciel la nuit puisque j' habiterai dans l' une d' elles puisque je rirai dans l' une d' elles alors ce sera pour toi comme si
+    Retrieved: à côté du puits une ruine de vieux mur de pierre lorsque je revins de mon travail le lendemain soir j' aperçus de loin mon petit prince
+    Self-sim:  -0.1137
+    Explanation: POOR: The decoder ranked the correct target at #65 (self-sim=-0.1137). Instead, it retrieved 'à côté du puits une ruine de vieux mur de pierre lorsque je revins de mon travail le lendemain soir j' aperçus de loin mon petit prince' (sim=0.1572). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+======================================================================

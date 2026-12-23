@@ -1,0 +1,173 @@
+{
+  "subject": "sub-EN057",
+  "lang": "EN",
+  "overall_metrics": {
+    "top1": 0.0,
+    "top5": 0.06944444444444445,
+    "top10": 0.19444444444444445,
+    "mrr": 0.06596111455072183,
+    "mean_cosine_sim": 0.015450870527403935,
+    "median_rank": 29.0,
+    "n_test_samples": 72
+  },
+  "good_cases": [
+    {
+      "test_index": 58,
+      "rank": 2,
+      "actual_phrase": "it s because i m tired now my sorrow is comforted a little i mean not entirely but i do know that he got back to his planet",
+      "retrieved_phrase": "will ever understand that this is a matter of such importance this to me is the most beautiful and most sad landscape in the",
+      "self_cosine_sim": 0.11350333831657775,
+      "retrieved_cosine_sim": 0.13583281012112025,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "will ever understand that this is a matter of such importance this to me is the most beautiful and most sad landscape in the",
+          "sim": 0.13583281012112025
+        },
+        {
+          "rank": 2,
+          "phrase": "it s because i m tired now my sorrow is comforted a little i mean not entirely but i do know that he got back to his planet",
+          "sim": 0.11350333831657775
+        },
+        {
+          "rank": 3,
+          "phrase": "then i m happy and all the stars laugh sweetly other times i tell myself everyone is absent minded at some point and",
+          "sim": 0.10321920101866641
+        }
+      ],
+      "explanation": "MODERATE: The decoder placed the correct target at rank 2 (self-sim=0.1135). The retrieved phrase 'will ever understand that this is a matter of such importance this to me is the most beautiful and most sad landscape in the' is semantically related, suggesting the decoder captures semantic category but not exact identity."
+    },
+    {
+      "test_index": 22,
+      "rank": 3,
+      "actual_phrase": "i said i want to hear you laugh again but he said to me tonight it ll be a year my star will be right above the spot where",
+      "retrieved_phrase": "it s because i m tired now my sorrow is comforted a little i mean not entirely but i do know that he got back to his planet",
+      "self_cosine_sim": 0.19360619756400216,
+      "retrieved_cosine_sim": 0.2455598976482292,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "it s because i m tired now my sorrow is comforted a little i mean not entirely but i do know that he got back to his planet",
+          "sim": 0.2455598976482292
+        },
+        {
+          "rank": 2,
+          "phrase": "just that it ll be like with the water what are you trying to say everyone has the same stars but they are not the same",
+          "sim": 0.21298716718794442
+        },
+        {
+          "rank": 3,
+          "phrase": "i said i want to hear you laugh again but he said to me tonight it ll be a year my star will be right above the spot where",
+          "sim": 0.19360619756400216
+        }
+      ],
+      "explanation": "MODERATE: The decoder placed the correct target at rank 3 (self-sim=0.1936). The retrieved phrase 'it s because i m tired now my sorrow is comforted a little i mean not entirely but i do know that he got back to his planet' is semantically related, suggesting the decoder captures semantic category but not exact identity."
+    },
+    {
+      "test_index": 37,
+      "rank": 3,
+      "actual_phrase": "whilst watching the sky so you ll tell them yes the stars always make me laugh and they ll think you re crazy i will have played a dirty",
+      "retrieved_phrase": "tonight i was twenty meters from the wall and i still saw nothing the little prince spoke again after a pause do you have good poison",
+      "self_cosine_sim": 0.11965338331349745,
+      "retrieved_cosine_sim": 0.14767217024814144,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "tonight i was twenty meters from the wall and i still saw nothing the little prince spoke again after a pause do you have good poison",
+          "sim": 0.14767217024814144
+        },
+        {
+          "rank": 2,
+          "phrase": "that s all it takes one evening he would ve forgotten the glass dome or maybe the sheep got out quietly during the night and then the little bells turn to tears",
+          "sim": 0.141726637282501
+        },
+        {
+          "rank": 3,
+          "phrase": "whilst watching the sky so you ll tell them yes the stars always make me laugh and they ll think you re crazy i will have played a dirty",
+          "sim": 0.11965338331349745
+        }
+      ],
+      "explanation": "MODERATE: The decoder placed the correct target at rank 3 (self-sim=0.1197). The retrieved phrase 'tonight i was twenty meters from the wall and i still saw nothing the little prince spoke again after a pause do you have good poison' is semantically related, suggesting the decoder captures semantic category but not exact identity."
+    }
+  ],
+  "bad_cases": [
+    {
+      "test_index": 2,
+      "rank": 72,
+      "actual_phrase": "his feet hanging down and i heard him say don t you remember then this isn t the exact spot another voice must have answered him because he replied",
+      "retrieved_phrase": "i won t leave you it ll look as if i m suffering it ll look a bit as if i m dying it s like that don t come to see that",
+      "self_cosine_sim": -0.1748340030853726,
+      "retrieved_cosine_sim": 0.1803138987536497,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "i won t leave you it ll look as if i m suffering it ll look a bit as if i m dying it s like that don t come to see that",
+          "sim": 0.1803138987536497
+        },
+        {
+          "rank": 2,
+          "phrase": "he didn t answer my question he said to me that which is important can t be seen i know it s like with the flower",
+          "sim": 0.17927099845179525
+        },
+        {
+          "rank": 3,
+          "phrase": "to it he would never have been able to fasten it to the sheep so i wonder what happened on his planet it may well be the sheep ate the flower",
+          "sim": 0.16648370750715955
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #72 (self-sim=-0.1748). Instead, it retrieved 'i won t leave you it ll look as if i m suffering it ll look a bit as if i m dying it s like that don t come to see that' (sim=0.1803). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 33,
+      "rank": 71,
+      "actual_phrase": "has them what are you trying to say when you look at the sky at night because i ll be living on one of them because i ll be laughing",
+      "retrieved_phrase": "was crying here s the place let me go on by myself and he sat down because he was afraid he said you",
+      "self_cosine_sim": -0.15406017155209406,
+      "retrieved_cosine_sim": 0.172511127680506,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "was crying here s the place let me go on by myself and he sat down because he was afraid he said you",
+          "sim": 0.172511127680506
+        },
+        {
+          "rank": 2,
+          "phrase": "i won t leave you it ll look as if i m suffering it ll look a bit as if i m dying it s like that don t come to see that",
+          "sim": 0.16186353238710938
+        },
+        {
+          "rank": 3,
+          "phrase": "t bite you snakes are mean they can bite you just for fun i won t leave you but something reassured him",
+          "sim": 0.15751775459519518
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #71 (self-sim=-0.1541). Instead, it retrieved 'was crying here s the place let me go on by myself and he sat down because he was afraid he said you' (sim=0.1725). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 12,
+      "rank": 69,
+      "actual_phrase": "i d moistened his temples and had him drink and now i didn t dare ask him anything more he looked at me gravely and put his arms around my neck",
+      "retrieved_phrase": "just that it ll be like with the water what are you trying to say everyone has the same stars but they are not the same",
+      "self_cosine_sim": -0.07500962866081758,
+      "retrieved_cosine_sim": 0.15966896225835478,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "just that it ll be like with the water what are you trying to say everyone has the same stars but they are not the same",
+          "sim": 0.15966896225835478
+        },
+        {
+          "rank": 2,
+          "phrase": "they are problems for my businessman they were wealth but none of these stars say anything back you will have the stars as no one else",
+          "sim": 0.15287359677783735
+        },
+        {
+          "rank": 3,
+          "phrase": "i said nothing you understand it s too far i can t carry this body with me it s too heavy i said nothing",
+          "sim": 0.11551818914235126
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #69 (self-sim=-0.0750). Instead, it retrieved 'just that it ll be like with the water what are you trying to say everyone has the same stars but they are not the same' (sim=0.1597). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    }
+  ]
+}

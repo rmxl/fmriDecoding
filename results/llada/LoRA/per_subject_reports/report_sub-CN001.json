@@ -1,0 +1,147 @@
+{
+  "subject": "sub-CN001",
+  "lang": "CN",
+  "overall_metrics": {
+    "top1": 0.025,
+    "top5": 0.1,
+    "top10": 0.2,
+    "mrr": 0.08830512857915508,
+    "mean_cosine_sim": 0.015476417824223992,
+    "median_rank": 35.0,
+    "n_test_samples": 80
+  },
+  "good_cases": [
+    {
+      "test_index": 50,
+      "rank": 1,
+      "actual_phrase": "你 不 该 这样 你 会 难受 的 我 会 像 是 死去 的 样子 但 这 不 会 是 真 的 我 默默无言",
+      "retrieved_phrase": "你 不 该 这样 你 会 难受 的 我 会 像 是 死去 的 样子 但 这 不 会 是 真 的 我 默默无言",
+      "self_cosine_sim": 0.22933264499204495,
+      "retrieved_cosine_sim": 0.22933264499204495,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "你 不 该 这样 你 会 难受 的 我 会 像 是 死去 的 样子 但 这 不 会 是 真 的 我 默默无言",
+          "sim": 0.22933264499204495
+        },
+        {
+          "rank": 2,
+          "phrase": "的 事 我 给 小王子 画 的 羊嘴套 上 忘 了 画 皮带 他 再也 不 可能 把 它 套 在 羊 嘴 上 于是 我 思忖 着",
+          "sim": 0.20272064125625772
+        },
+        {
+          "rank": 3,
+          "phrase": "了 我 还 从未 讲 过 这个 故事 同伴们 重新 见到 了 我 都 为 能 看见 我 活 着 回来 而 高兴 我 却 很 悲伤",
+          "sim": 0.18331939537143738
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2293. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    },
+    {
+      "test_index": 2,
+      "rank": 1,
+      "actual_phrase": "你 怎么 不 记得 了 呢 绝 不 是 在 这儿 大概 还 有 另 一 个 声音 在 回答 他 因为 他 答 着 腔 说道 没错 没错",
+      "retrieved_phrase": "你 怎么 不 记得 了 呢 绝 不 是 在 这儿 大概 还 有 另 一 个 声音 在 回答 他 因为 他 答 着 腔 说道 没错 没错",
+      "self_cosine_sim": 0.16965128790131304,
+      "retrieved_cosine_sim": 0.16965128790131304,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "你 怎么 不 记得 了 呢 绝 不 是 在 这儿 大概 还 有 另 一 个 声音 在 回答 他 因为 他 答 着 腔 说道 没错 没错",
+          "sim": 0.16965128790131304
+        },
+        {
+          "rank": 2,
+          "phrase": "了 我 还 从未 讲 过 这个 故事 同伴们 重新 见到 了 我 都 为 能 看见 我 活 着 回来 而 高兴 我 却 很 悲伤",
+          "sim": 0.11382584094937082
+        },
+        {
+          "rank": 3,
+          "phrase": "你 不 该 这样 你 会 难受 的 我 会 像 是 死去 的 样子 但 这 不 会 是 真 的 我 默默无言",
+          "sim": 0.11336133955886891
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1697. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    }
+  ],
+  "bad_cases": [
+    {
+      "test_index": 53,
+      "rank": 80,
+      "actual_phrase": "这 将 是 蛮 好 的 你 知道 我 也 一定 会 看 星星 的 所有 的 星星 都 将 是 带有 生 了 锈 的 辘轳 的 井 所有 的",
+      "retrieved_phrase": "你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是",
+      "self_cosine_sim": -0.1744294027849854,
+      "retrieved_cosine_sim": 0.21426560343241752,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是",
+          "sim": 0.21426560343241752
+        },
+        {
+          "rank": 2,
+          "phrase": "给 你 星星 而 是 给 你 一 大 堆 会 笑 出 声 来 的 小 铃铛 他 仍然 笑 着 随后 他 变得 严肃 起来 今天",
+          "sim": 0.20248218570499568
+        },
+        {
+          "rank": 3,
+          "phrase": "了 修理 工作 他 不 回答 我 的 问题 却 接着 说道 我 也 一样 今天 要 回家 去 了 然后",
+          "sim": 0.1906847077651435
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #80 (self-sim=-0.1744). Instead, it retrieved '你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是' (sim=0.2143). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 70,
+      "rank": 80,
+      "actual_phrase": "某 一 天 晚上 他 忘 了 玻璃 罩子 或者 小 羊 夜里 不声不响 地 跑 出来 想 到 这里 小 铃铛 都 变成 泪珠 了",
+      "retrieved_phrase": "我 到达 墙 边 的 时候 正好 把 我 的 这 位 小王子 接 在 我 的 怀抱 中 他 的 脸色 雪 一样 惨白 这 是 搞 的 什么 名堂 我",
+      "self_cosine_sim": -0.26734259867637267,
+      "retrieved_cosine_sim": 0.17980121626867812,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "我 到达 墙 边 的 时候 正好 把 我 的 这 位 小王子 接 在 我 的 怀抱 中 他 的 脸色 雪 一样 惨白 这 是 搞 的 什么 名堂 我",
+          "sim": 0.17980121626867812
+        },
+        {
+          "rank": 2,
+          "phrase": "你 记得 吗 这 水 非常 好 喝 当然 夜晚 你 抬头 望 着 星星 我 的 那 颗 太 小 了 我",
+          "sim": 0.15898634773680043
+        },
+        {
+          "rank": 3,
+          "phrase": "我 有点儿 像 要 死去 似的 就 是 这么 回 事儿 你 就 别 来 看 这些 了 没有 必要 我 不 离开 你",
+          "sim": 0.11101138220747545
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #80 (self-sim=-0.2673). Instead, it retrieved '我 到达 墙 边 的 时候 正好 把 我 的 这 位 小王子 接 在 我 的 怀抱 中 他 的 脸色 雪 一样 惨白 这 是 搞 的 什么 名堂 我' (sim=0.1798). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 67,
+      "rank": 79,
+      "actual_phrase": "他 的 星球 上 发生 了 什么 事儿 呢 大概 小 羊 把 花儿 吃掉 了 吧 有时 我 又 对 自己 说 绝对 不 会",
+      "retrieved_phrase": "你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是",
+      "self_cosine_sim": -0.08236799804378775,
+      "retrieved_cosine_sim": 0.12047068857649437,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是",
+          "sim": 0.12047068857649437
+        },
+        {
+          "rank": 2,
+          "phrase": "了 修理 工作 他 不 回答 我 的 问题 却 接着 说道 我 也 一样 今天 要 回家 去 了 然后",
+          "sim": 0.10622408099750247
+        },
+        {
+          "rank": 3,
+          "phrase": "你 不 该 这样 你 会 难受 的 我 会 像 是 死去 的 样子 但 这 不 会 是 真 的 我 默默无言",
+          "sim": 0.08352757913530427
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #79 (self-sim=-0.0824). Instead, it retrieved '你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是' (sim=0.1205). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+======================================================================
+  PER-SUBJECT REPORT: sub-EN057 (EN)
+======================================================================
+  Test samples:      72
+  Top-1 Accuracy:    0.0278
+  Top-5 Accuracy:    0.0556
+  Top-10 Accuracy:   0.1528
+  MRR:               0.0824
+  Mean Cosine Sim:   0.0225
+  Median Rank:       26
+
+  == GOOD-PERFORMING CASES ==
+
+  [Good Example 1]  (rank 1)
+    Actual:    i said i want to hear you laugh again but he said to me tonight it ll be a year my star will be right above the spot where
+    Retrieved: i said i want to hear you laugh again but he said to me tonight it ll be a year my star will be right above the spot where
+    Self-sim:  0.2466
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2466. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  [Good Example 2]  (rank 1)
+    Actual:    sheep and i have the box for the sheep and i have the muzzle and he smiled sadly i waited a long while i could
+    Retrieved: sheep and i have the box for the sheep and i have the muzzle and he smiled sadly i waited a long while i could
+    Self-sim:  0.1828
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1828. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  == POORLY-PERFORMING CASES ==
+
+  [Bad Example 1]  (rank 71)
+    Actual:    t bite you snakes are mean they can bite you just for fun i won t leave you but something reassured him
+    Retrieved: i said i want to hear you laugh again but he said to me tonight it ll be a year my star will be right above the spot where
+    Self-sim:  -0.2547
+    Explanation: POOR: The decoder ranked the correct target at #71 (self-sim=-0.2547). Instead, it retrieved 'i said i want to hear you laugh again but he said to me tonight it ll be a year my star will be right above the spot where' (sim=0.1574). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 2]  (rank 70)
+    Actual:    has them what are you trying to say when you look at the sky at night because i ll be living on one of them because i ll be laughing
+    Retrieved: at night you ll look at the stars where i live everything is too small for me to point out to you where my star is it s better like that my
+    Self-sim:  -0.1043
+    Explanation: POOR: The decoder ranked the correct target at #70 (self-sim=-0.1043). Instead, it retrieved 'at night you ll look at the stars where i live everything is too small for me to point out to you where my star is it s better like that my' (sim=0.1602). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 3]  (rank 69)
+    Actual:    i said nothing you understand it s too far i can t carry this body with me it s too heavy i said nothing
+    Retrieved: he didn t answer my question he said to me that which is important can t be seen i know it s like with the flower
+    Self-sim:  -0.2060
+    Explanation: POOR: The decoder ranked the correct target at #69 (self-sim=-0.2060). Instead, it retrieved 'he didn t answer my question he said to me that which is important can t be seen i know it s like with the flower' (sim=0.2125). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+======================================================================

@@ -1,0 +1,147 @@
+{
+  "subject": "sub-EN057",
+  "lang": "EN",
+  "overall_metrics": {
+    "top1": 0.027777777777777776,
+    "top5": 0.19444444444444445,
+    "top10": 0.2777777777777778,
+    "mrr": 0.11414713109099717,
+    "mean_cosine_sim": 0.040994334576218004,
+    "median_rank": 23.0,
+    "n_test_samples": 72
+  },
+  "good_cases": [
+    {
+      "test_index": 18,
+      "rank": 1,
+      "actual_phrase": "sheep and i have the box for the sheep and i have the muzzle and he smiled sadly i waited a long while i could",
+      "retrieved_phrase": "sheep and i have the box for the sheep and i have the muzzle and he smiled sadly i waited a long while i could",
+      "self_cosine_sim": 0.22527244456172588,
+      "retrieved_cosine_sim": 0.22527244456172588,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "sheep and i have the box for the sheep and i have the muzzle and he smiled sadly i waited a long while i could",
+          "sim": 0.22527244456172588
+        },
+        {
+          "rank": 2,
+          "phrase": "but it ll be like an old abandoned shell there s nothing sad about old shells i said nothing he got a bit",
+          "sim": 0.17923311385930715
+        },
+        {
+          "rank": 3,
+          "phrase": "i felt his heart beat like the heart of a dying bird when shot with a rifle he said to me i m glad that you ve found what was wrong with your engine now you",
+          "sim": 0.17179535461204565
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2253. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    },
+    {
+      "test_index": 52,
+      "rank": 1,
+      "actual_phrase": "know my flower i m responsible for her and she s so weak and she s so na\\ive she has four thorns of no use",
+      "retrieved_phrase": "know my flower i m responsible for her and she s so weak and she s so na\\ive she has four thorns of no use",
+      "self_cosine_sim": 0.18074147608801117,
+      "retrieved_cosine_sim": 0.18074147608801117,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "know my flower i m responsible for her and she s so weak and she s so na\\ive she has four thorns of no use",
+          "sim": 0.18074147608801117
+        },
+        {
+          "rank": 2,
+          "phrase": "sometimes i tell myself surely not the little prince shuts his flower under her glass dome every night and he watches over his sheep very carefully",
+          "sim": 0.16352269913164386
+        },
+        {
+          "rank": 3,
+          "phrase": "he didn t answer my question he said to me that which is important can t be seen i know it s like with the flower",
+          "sim": 0.1579824614868547
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1807. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    }
+  ],
+  "bad_cases": [
+    {
+      "test_index": 2,
+      "rank": 70,
+      "actual_phrase": "his feet hanging down and i heard him say don t you remember then this isn t the exact spot another voice must have answered him because he replied",
+      "retrieved_phrase": "and he took me by the hand but he was still worrying you ve made a mistake you ll suffer it ll look as if i m dead and that won t be TRUE",
+      "self_cosine_sim": -0.1126238844058307,
+      "retrieved_cosine_sim": 0.17419479629005447,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "and he took me by the hand but he was still worrying you ve made a mistake you ll suffer it ll look as if i m dead and that won t be TRUE",
+          "sim": 0.17419479629005447
+        },
+        {
+          "rank": 2,
+          "phrase": "if you love a flower that s on a star it s sweet to look at the sky at night all the stars are covered with flowers i know it s like",
+          "sim": 0.14187665175371
+        },
+        {
+          "rank": 3,
+          "phrase": "he fell as gently as a tree falls there was not even any sound because of the sand and now of course it s already been six",
+          "sim": 0.12892569373918075
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #70 (self-sim=-0.1126). Instead, it retrieved 'and he took me by the hand but he was still worrying you ve made a mistake you ll suffer it ll look as if i m dead and that won t be TRUE' (sim=0.1742). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 12,
+      "rank": 68,
+      "actual_phrase": "i d moistened his temples and had him drink and now i didn t dare ask him anything more he looked at me gravely and put his arms around my neck",
+      "retrieved_phrase": "herein lies a great mystery for you who also love the little prince just like for me nothing in the universe is",
+      "self_cosine_sim": -0.06674751930629118,
+      "retrieved_cosine_sim": 0.21577237836082835,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "herein lies a great mystery for you who also love the little prince just like for me nothing in the universe is",
+          "sim": 0.21577237836082835
+        },
+        {
+          "rank": 2,
+          "phrase": "i felt very clearly that something extraordinary was happening i held him tightly in my arms like a small child and yet it seemed to me that he was",
+          "sim": 0.15511115111596144
+        },
+        {
+          "rank": 3,
+          "phrase": "you ll have five hundred million little bells and i ll have five hundred million springs of fresh water and then he too was silent because he",
+          "sim": 0.12555662213058774
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #68 (self-sim=-0.0667). Instead, it retrieved 'herein lies a great mystery for you who also love the little prince just like for me nothing in the universe is' (sim=0.2158). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 42,
+      "rank": 67,
+      "actual_phrase": "t bite you snakes are mean they can bite you just for fun i won t leave you but something reassured him",
+      "retrieved_phrase": "i made a running step back but at the noise i made the snake let himself flow easily across the sand like the dying spray",
+      "self_cosine_sim": -0.17567319839000545,
+      "retrieved_cosine_sim": 0.14975643511920322,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "i made a running step back but at the noise i made the snake let himself flow easily across the sand like the dying spray",
+          "sim": 0.14975643511920322
+        },
+        {
+          "rank": 2,
+          "phrase": "i felt his heart beat like the heart of a dying bird when shot with a rifle he said to me i m glad that you ve found what was wrong with your engine now you",
+          "sim": 0.12635147014308898
+        },
+        {
+          "rank": 3,
+          "phrase": "on earth and then disappeared look at this landscape carefully so as to be sure to recognize it if one day you travel in africa in",
+          "sim": 0.12291132094325866
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #67 (self-sim=-0.1757). Instead, it retrieved 'i made a running step back but at the noise i made the snake let himself flow easily across the sand like the dying spray' (sim=0.1498). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    }
+  ]
+}

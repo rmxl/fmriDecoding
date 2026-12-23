@@ -1,0 +1,121 @@
+{
+  "subject": "sub-FR001",
+  "lang": "FR",
+  "overall_metrics": {
+    "top1": 0.015151515151515152,
+    "top5": 0.12121212121212122,
+    "top10": 0.18181818181818182,
+    "mrr": 0.08733338120698804,
+    "mean_cosine_sim": 0.011817637084170924,
+    "median_rank": 29.0,
+    "n_test_samples": 66
+  },
+  "good_cases": [
+    {
+      "test_index": 62,
+      "rank": 1,
+      "actual_phrase": "tantôt je me dis on est distrait une fois ou l' autre et ça suffit il a oublié un soir le globe de verre ou bien le mouton est sorti sans",
+      "retrieved_phrase": "tantôt je me dis on est distrait une fois ou l' autre et ça suffit il a oublié un soir le globe de verre ou bien le mouton est sorti sans",
+      "self_cosine_sim": 0.20217584023020962,
+      "retrieved_cosine_sim": 0.20217584023020962,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "tantôt je me dis on est distrait une fois ou l' autre et ça suffit il a oublié un soir le globe de verre ou bien le mouton est sorti sans",
+          "sim": 0.20217584023020962
+        },
+        {
+          "rank": 2,
+          "phrase": "sera mon cadeau ce sera comme pour l' eau que veux -tu dire les gens ont des étoiles qui ne sont pas les mêmes pour les uns qui voyagent les",
+          "sim": 0.16411656718179385
+        },
+        {
+          "rank": 3,
+          "phrase": "du mur et je fis un bond il était là dressé vers le petit prince un de ces serpents jaunes qui vous exécutent en trente secondes",
+          "sim": 0.15601165937793035
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2022. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    }
+  ],
+  "bad_cases": [
+    {
+      "test_index": 13,
+      "rank": 66,
+      "actual_phrase": "gravement et m' entoura le cou de ses bras je sentais battre son coeur comme celui d' un oiseau qui meurt quand on l' a tiré à la carabine il",
+      "retrieved_phrase": "et maintenant bien sûr ça fait six ans déjà je n' ai jamais encore raconté cette histoire les camarades qui m' ont revu",
+      "self_cosine_sim": -0.21038540310969017,
+      "retrieved_cosine_sim": 0.17394346337367989,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "et maintenant bien sûr ça fait six ans déjà je n' ai jamais encore raconté cette histoire les camarades qui m' ont revu",
+          "sim": 0.17394346337367989
+        },
+        {
+          "rank": 2,
+          "phrase": "les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus",
+          "sim": 0.17305378227659202
+        },
+        {
+          "rank": 3,
+          "phrase": "sans que je puisse rien pour le retenir il avait le regard sérieux perdu très loin j' ai ton mouton et j' ai la caisse pour le mouton",
+          "sim": 0.16718005352465473
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #66 (self-sim=-0.2104). Instead, it retrieved 'et maintenant bien sûr ça fait six ans déjà je n' ai jamais encore raconté cette histoire les camarades qui m' ont revu' (sim=0.1739). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 55,
+      "rank": 65,
+      "actual_phrase": "et maintenant bien sûr ça fait six ans déjà je n' ai jamais encore raconté cette histoire les camarades qui m' ont revu",
+      "retrieved_phrase": "il dit voilà c' est tout il hésita encore un peu puis il se releva il fit un pas moi",
+      "self_cosine_sim": -0.0736325152056164,
+      "retrieved_cosine_sim": 0.22414039239837977,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "il dit voilà c' est tout il hésita encore un peu puis il se releva il fit un pas moi",
+          "sim": 0.22414039239837977
+        },
+        {
+          "rank": 2,
+          "phrase": "des tas de petits grelots qui savent rire et il rit encore puis il redevint sérieux cette nuit tu sais",
+          "sim": 0.1901052990238111
+        },
+        {
+          "rank": 3,
+          "phrase": "c' était pour moi comme une fontaine dans le désert petit bonhomme je veux encore t' entendre rire mais il me dit cette nuit ça fera un an",
+          "sim": 0.17048773848816748
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #65 (self-sim=-0.0736). Instead, it retrieved 'il dit voilà c' est tout il hésita encore un peu puis il se releva il fit un pas moi' (sim=0.2241). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 37,
+      "rank": 63,
+      "actual_phrase": "toujours rire et ils te croiront fou je t' aurai joué un bien vilain tour et il rit encore ce sera comme si je t' avais donné au lieu d' étoiles",
+      "retrieved_phrase": "tu as eu tort tu auras de la peine j' aurai l' air d' être mort et ce ne sera pas vrai moi je me taisais tu comprends",
+      "self_cosine_sim": -0.1412163866426934,
+      "retrieved_cosine_sim": 0.16749372187215641,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "tu as eu tort tu auras de la peine j' aurai l' air d' être mort et ce ne sera pas vrai moi je me taisais tu comprends",
+          "sim": 0.16749372187215641
+        },
+        {
+          "rank": 2,
+          "phrase": "défait son éternel cache -nez d' or je lui avais mouillé les tempes et l' avais fait boire et maintenant je n' osais plus rien lui demander il me regarda",
+          "sim": 0.16085837331318112
+        },
+        {
+          "rank": 3,
+          "phrase": "alors je me demande que s' est -il passé sur sa planète peut -être bien que le mouton a mangé la fleur tantôt je me dis sûrement non",
+          "sim": 0.14792629090961207
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #63 (self-sim=-0.1412). Instead, it retrieved 'tu as eu tort tu auras de la peine j' aurai l' air d' être mort et ce ne sera pas vrai moi je me taisais tu comprends' (sim=0.1675). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    }
+  ]
+}

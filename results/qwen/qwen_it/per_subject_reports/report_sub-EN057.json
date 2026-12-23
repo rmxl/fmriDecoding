@@ -1,0 +1,121 @@
+{
+  "subject": "sub-EN057",
+  "lang": "EN",
+  "overall_metrics": {
+    "top1": 0.013888888888888888,
+    "top5": 0.1527777777777778,
+    "top10": 0.25,
+    "mrr": 0.1006021596063195,
+    "mean_cosine_sim": 0.03354881421976122,
+    "median_rank": 25.5,
+    "n_test_samples": 72
+  },
+  "good_cases": [
+    {
+      "test_index": 52,
+      "rank": 1,
+      "actual_phrase": "know my flower i m responsible for her and she s so weak and she s so na\\ive she has four thorns of no use",
+      "retrieved_phrase": "know my flower i m responsible for her and she s so weak and she s so na\\ive she has four thorns of no use",
+      "self_cosine_sim": 0.21762160447256879,
+      "retrieved_cosine_sim": 0.21762160447256879,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "know my flower i m responsible for her and she s so weak and she s so na\\ive she has four thorns of no use",
+          "sim": 0.21762160447256879
+        },
+        {
+          "rank": 2,
+          "phrase": "just that it ll be like with the water what are you trying to say everyone has the same stars but they are not the same",
+          "sim": 0.19768132790009876
+        },
+        {
+          "rank": 3,
+          "phrase": "they are problems for my businessman they were wealth but none of these stars say anything back you will have the stars as no one else",
+          "sim": 0.19289386704918055
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2176. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    }
+  ],
+  "bad_cases": [
+    {
+      "test_index": 54,
+      "rank": 70,
+      "actual_phrase": "that s everything he hesitated a bit and then stood back up he took one step i couldn",
+      "retrieved_phrase": "the same if somewhere out there a sheep that we have never seen has has it eaten a rose look at the sky",
+      "self_cosine_sim": -0.20082873613113603,
+      "retrieved_cosine_sim": 0.1288532195778076,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "the same if somewhere out there a sheep that we have never seen has has it eaten a rose look at the sky",
+          "sim": 0.1288532195778076
+        },
+        {
+          "rank": 2,
+          "phrase": "now go away he said i want to come down from here i then lowered my eyes to the foot of the wall and i leapt up right there",
+          "sim": 0.08625472662748898
+        },
+        {
+          "rank": 3,
+          "phrase": "it s TRUE that they have no poison left for a second bite that night i didn t see him set out he got away without making a sound",
+          "sim": 0.07432490987019523
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #70 (self-sim=-0.2008). Instead, it retrieved 'the same if somewhere out there a sheep that we have never seen has has it eaten a rose look at the sky' (sim=0.1289). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 50,
+      "rank": 69,
+      "actual_phrase": "you ll have five hundred million little bells and i ll have five hundred million springs of fresh water and then he too was silent because he",
+      "retrieved_phrase": "that s everything he hesitated a bit and then stood back up he took one step i couldn",
+      "self_cosine_sim": -0.020688874982528156,
+      "retrieved_cosine_sim": 0.22799881424533974,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "that s everything he hesitated a bit and then stood back up he took one step i couldn",
+          "sim": 0.22799881424533974
+        },
+        {
+          "rank": 2,
+          "phrase": "but it ll be like an old abandoned shell there s nothing sad about old shells i said nothing he got a bit",
+          "sim": 0.1972685394690717
+        },
+        {
+          "rank": 3,
+          "phrase": "and he laughed some more then he suddenly became serious again tonight you know don t come",
+          "sim": 0.19620784700643595
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #69 (self-sim=-0.0207). Instead, it retrieved 'that s everything he hesitated a bit and then stood back up he took one step i couldn' (sim=0.2280). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 14,
+      "rank": 68,
+      "actual_phrase": "ll be able to go back home how did you know i was just coming to tell him that against all odds my work had been successful he made no answer to my",
+      "retrieved_phrase": "that s everything he hesitated a bit and then stood back up he took one step i couldn",
+      "self_cosine_sim": -0.03545386637193822,
+      "retrieved_cosine_sim": 0.2077097800844566,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "that s everything he hesitated a bit and then stood back up he took one step i couldn",
+          "sim": 0.2077097800844566
+        },
+        {
+          "rank": 2,
+          "phrase": "whilst watching the sky so you ll tell them yes the stars always make me laugh and they ll think you re crazy i will have played a dirty",
+          "sim": 0.17811403690268138
+        },
+        {
+          "rank": 3,
+          "phrase": "and he laughed some more then he suddenly became serious again tonight you know don t come",
+          "sim": 0.16989197248878593
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #68 (self-sim=-0.0355). Instead, it retrieved 'that s everything he hesitated a bit and then stood back up he took one step i couldn' (sim=0.2077). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    }
+  ]
+}

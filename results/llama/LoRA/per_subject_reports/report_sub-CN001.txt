@@ -1,0 +1,40 @@
+======================================================================
+  PER-SUBJECT REPORT: sub-CN001 (CN)
+======================================================================
+  Test samples:      80
+  Top-1 Accuracy:    0.0125
+  Top-5 Accuracy:    0.1250
+  Top-10 Accuracy:   0.2250
+  MRR:               0.0882
+  Mean Cosine Sim:   0.0413
+  Median Rank:       29
+
+  == GOOD-PERFORMING CASES ==
+
+  [Good Example 1]  (rank 1)
+    Actual:    当 你 望 着 天空 的 时候 既然 我 就 住 在 其中 一 颗 星星 上 既然 我 在 其中 一 颗 星星 上 笑 着 那么 对 你 来 说
+    Retrieved: 当 你 望 着 天空 的 时候 既然 我 就 住 在 其中 一 颗 星星 上 既然 我 在 其中 一 颗 星星 上 笑 着 那么 对 你 来 说
+    Self-sim:  0.2553
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2553. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  == POORLY-PERFORMING CASES ==
+
+  [Bad Example 1]  (rank 76)
+    Actual:    而 她 又 是 那么 弱小 她 又 是 那么 天真 她 只有 四 根 微不足道 的 刺 保护 自己 抵抗 外敌
+    Retrieved: 不 会 使 我 长 时间 地 痛苦 吗 我 焦虑 地 赶上 前 去 但 我 仍然 不 明白 是 怎么 回 事 现在 你 去 吧 小王子
+    Self-sim:  -0.2115
+    Explanation: POOR: The decoder ranked the correct target at #76 (self-sim=-0.2115). Instead, it retrieved '不 会 使 我 长 时间 地 痛苦 吗 我 焦虑 地 赶上 前 去 但 我 仍然 不 明白 是 怎么 回 事 现在 你 去 吧 小王子' (sim=0.2415). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 2]  (rank 74)
+    Actual:    就 好像 所有 的 星星 都 在 笑 那么 你 将 看到 的 星星 就 是 会 笑 的 星星 这时 他 又 笑 了
+    Retrieved: 吃 掉 花 那么 你们 就 会 看到 一切 都 变 了 样 任何 一 个 大人 将 永远 不 会 明白 这 个 问题 竟 如此 重要
+    Self-sim:  -0.0191
+    Explanation: POOR: The decoder ranked the correct target at #74 (self-sim=-0.0191). Instead, it retrieved '吃 掉 花 那么 你们 就 会 看到 一切 都 变 了 样 任何 一 个 大人 将 永远 不 会 明白 这 个 问题 竟 如此 重要' (sim=0.2382). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 3]  (rank 72)
+    Actual:    你 记得 吗 这 水 非常 好 喝 当然 夜晚 你 抬头 望 着 星星 我 的 那 颗 太 小 了 我
+    Retrieved: 你 爱 上 了 一 朵 生长 在 一 颗 星星 上 的 花 那么 夜间 你 看 着 天空 就 感到 甜蜜 愉快 所有 的 星星 上 都 好像 开
+    Self-sim:  -0.1903
+    Explanation: POOR: The decoder ranked the correct target at #72 (self-sim=-0.1903). Instead, it retrieved '你 爱 上 了 一 朵 生长 在 一 颗 星星 上 的 花 那么 夜间 你 看 着 天空 就 感到 甜蜜 愉快 所有 的 星星 上 都 好像 开' (sim=0.2489). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+======================================================================

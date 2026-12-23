@@ -1,0 +1,6 @@
+awscliv2.zip
+aws/
+LPP_Project/
+
+*.pt
+__pycache__/

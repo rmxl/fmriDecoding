@@ -1,0 +1,46 @@
+======================================================================
+  PER-SUBJECT REPORT: sub-EN057 (EN)
+======================================================================
+  Test samples:      72
+  Top-1 Accuracy:    0.0278
+  Top-5 Accuracy:    0.1389
+  Top-10 Accuracy:   0.2639
+  MRR:               0.1093
+  Mean Cosine Sim:   0.0367
+  Median Rank:       27
+
+  == GOOD-PERFORMING CASES ==
+
+  [Good Example 1]  (rank 1)
+    Actual:    the ruin of an old stone wall when i came back from my work the next evening i saw from a distance my little prince sitting on top of it
+    Retrieved: the ruin of an old stone wall when i came back from my work the next evening i saw from a distance my little prince sitting on top of it
+    Self-sim:  0.1741
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1741. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  [Good Example 2]  (rank 1)
+    Actual:    it s TRUE that they have no poison left for a second bite that night i didn t see him set out he got away without making a sound
+    Retrieved: it s TRUE that they have no poison left for a second bite that night i didn t see him set out he got away without making a sound
+    Self-sim:  0.1723
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1723. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  == POORLY-PERFORMING CASES ==
+
+  [Bad Example 1]  (rank 71)
+    Actual:    you ll have five hundred million little bells and i ll have five hundred million springs of fresh water and then he too was silent because he
+    Retrieved: it s not worth it i won t leave you but he was worried i m telling you this it s also because of the snake he mustn
+    Self-sim:  -0.0801
+    Explanation: POOR: The decoder ranked the correct target at #71 (self-sim=-0.0801). Instead, it retrieved 'it s not worth it i won t leave you but he was worried i m telling you this it s also because of the snake he mustn' (sim=0.1957). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 2]  (rank 68)
+    Actual:    i felt very clearly that something extraordinary was happening i held him tightly in my arms like a small child and yet it seemed to me that he was
+    Retrieved: feel that he was reviving little by little my little fellow i said to him you re afraid he was afraid of course but he laughed softly
+    Self-sim:  -0.1210
+    Explanation: POOR: The decoder ranked the correct target at #68 (self-sim=-0.1210). Instead, it retrieved 'feel that he was reviving little by little my little fellow i said to him you re afraid he was afraid of course but he laughed softly' (sim=0.2382). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 3]  (rank 66)
+    Actual:    question but he added i m also going back home today then he said sadly it s a lot further it s much more difficult
+    Retrieved: that s everything he hesitated a bit and then stood back up he took one step i couldn
+    Self-sim:  -0.0609
+    Explanation: POOR: The decoder ranked the correct target at #66 (self-sim=-0.0609). Instead, it retrieved 'that s everything he hesitated a bit and then stood back up he took one step i couldn' (sim=0.1741). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+======================================================================

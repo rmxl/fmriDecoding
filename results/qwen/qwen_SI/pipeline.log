@@ -1,0 +1,283 @@
+2026-05-05 14:52:34 | INFO     | __main__ | Pipeline started.
+2026-05-05 14:52:34 | INFO     | __main__ |   model_name       : Qwen/Qwen3-4B
+2026-05-05 14:52:34 | INFO     | __main__ |   model_type       : huggingface
+2026-05-05 14:52:34 | INFO     | __main__ |   use_lora         : False
+2026-05-05 14:52:34 | INFO     | __main__ |   use_it           : False
+2026-05-05 14:52:34 | INFO     | __main__ |   decoder_type     : ridge
+2026-05-05 14:52:34 | INFO     | __main__ |   loss_type        : infonce
+2026-05-05 14:52:34 | INFO     | __main__ |   center_embeds    : True
+2026-05-05 14:52:34 | INFO     | __main__ |   pooling          : last_token
+2026-05-05 14:52:34 | INFO     | __main__ |   run_cross_lang   : True
+2026-05-05 14:52:34 | INFO     | __main__ |   run_noise_ceil   : True
+2026-05-05 14:52:34 | INFO     | __main__ |   data_root        : /content/drive/MyDrive/qwen_specific/processed_data
+2026-05-05 14:52:34 | INFO     | __main__ |   out_dir          : /content/drive/MyDrive/qwen_specific/output/qwen_base
+2026-05-05 14:52:34 | INFO     | __main__ |   device           : cuda
+2026-05-05 14:52:34 | INFO     | __main__ |   mode             : qwen_baseline
+2026-05-05 14:52:34 | INFO     | __main__ |   use_qwen         : True
+2026-05-05 14:52:34 | INFO     | __main__ |   seed             : 42
+2026-05-05 14:52:40 | INFO     | training.train_baseline | ============================================================
+2026-05-05 14:52:40 | INFO     | training.train_baseline |   BASELINE PIPELINE  (frozen Qwen/Qwen3-4B)
+2026-05-05 14:52:40 | INFO     | training.train_baseline | ============================================================
+2026-05-05 14:52:40 | INFO     | training.train_baseline | [STEP 0] Loading data …
+2026-05-05 14:52:40 | INFO     | data.dataset | [DATA] Loading all subjects …
+2026-05-05 14:52:47 | INFO     | data.dataset |   Loaded sub-EN057 (EN) — train TRs: 2384, test TRs: 360
+2026-05-05 14:52:51 | INFO     | data.dataset |   Loaded sub-EN058 (EN) — train TRs: 2384, test TRs: 360
+2026-05-05 14:52:55 | INFO     | data.dataset |   Loaded sub-EN059 (EN) — train TRs: 2384, test TRs: 360
+2026-05-05 14:52:58 | INFO     | data.dataset |   Loaded sub-CN001 (CN) — train TRs: 2549, test TRs: 397
+2026-05-05 14:53:02 | INFO     | data.dataset |   Loaded sub-CN002 (CN) — train TRs: 2549, test TRs: 397
+2026-05-05 14:53:06 | INFO     | data.dataset |   Loaded sub-CN003 (CN) — train TRs: 2549, test TRs: 397
+2026-05-05 14:53:10 | INFO     | data.dataset |   Loaded sub-FR001 (FR) — train TRs: 2545, test TRs: 329
+2026-05-05 14:53:14 | INFO     | data.dataset |   Loaded sub-FR002 (FR) — train TRs: 2545, test TRs: 329
+2026-05-05 14:53:18 | INFO     | data.dataset |   Loaded sub-FR003 (FR) — train TRs: 2545, test TRs: 329
+2026-05-05 14:53:18 | INFO     | training.train_baseline | [STEP 1] Extracting/Loading LLM embeddings …
+2026-05-05 14:53:18 | INFO     | models.qwen_loader | [QWEN] Loading Qwen3-4B tokenizer from 'Qwen/Qwen3-4B' …
+2026-05-05 14:53:18 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-4B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-05 14:53:18 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c/config.json "HTTP/1.1 200 OK"
+2026-05-05 14:53:18 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c/config.json "HTTP/1.1 200 OK"
+2026-05-05 14:53:18 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-4B/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-05 14:53:18 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-05-05 14:53:18 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-05-05 14:53:18 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-05-05 14:53:18 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-4B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-05-05 14:53:19 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-4B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-05-05 14:53:19 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-4B/resolve/main/vocab.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-05 14:53:19 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c/vocab.json "HTTP/1.1 200 OK"
+2026-05-05 14:53:19 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c/vocab.json "HTTP/1.1 200 OK"
+2026-05-05 14:53:19 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-4B/resolve/main/merges.txt "HTTP/1.1 307 Temporary Redirect"
+2026-05-05 14:53:19 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c/merges.txt "HTTP/1.1 200 OK"
+2026-05-05 14:53:19 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c/merges.txt "HTTP/1.1 200 OK"
+2026-05-05 14:53:19 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-4B/resolve/main/tokenizer.json "HTTP/1.1 302 Found"
+2026-05-05 14:53:20 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-4B/xet-read-token/1cfa9a7208912126459214e8b04321603b3df60c "HTTP/1.1 200 OK"
+2026-05-05 14:53:21 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-4B/resolve/main/added_tokens.json "HTTP/1.1 404 Not Found"
+2026-05-05 14:53:21 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-4B/resolve/main/special_tokens_map.json "HTTP/1.1 404 Not Found"
+2026-05-05 14:53:22 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-4B/resolve/main/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-05-05 14:53:23 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-4B "HTTP/1.1 200 OK"
+2026-05-05 14:53:23 | INFO     | models.qwen_loader | [QWEN] Loading model (AutoModel) in bfloat16 …
+2026-05-05 14:53:23 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-4B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-05 14:53:23 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c/config.json "HTTP/1.1 200 OK"
+2026-05-05 14:53:24 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-4B/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-05-05 14:53:25 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-4B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-05 14:53:25 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c/config.json "HTTP/1.1 200 OK"
+2026-05-05 14:53:25 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-4B/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+2026-05-05 14:53:25 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-4B/resolve/main/model.safetensors.index.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-05 14:53:25 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c/model.safetensors.index.json "HTTP/1.1 200 OK"
+2026-05-05 14:53:25 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-4B/1cfa9a7208912126459214e8b04321603b3df60c/model.safetensors.index.json "HTTP/1.1 200 OK"
+2026-05-05 14:53:25 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-4B/revision/main "HTTP/1.1 200 OK"
+2026-05-05 14:53:26 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-4B/resolve/1cfa9a7208912126459214e8b04321603b3df60c/model-00003-of-00003.safetensors "HTTP/1.1 302 Found"
+2026-05-05 14:53:26 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-4B/resolve/1cfa9a7208912126459214e8b04321603b3df60c/model-00001-of-00003.safetensors "HTTP/1.1 302 Found"
+2026-05-05 14:53:26 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-4B/resolve/1cfa9a7208912126459214e8b04321603b3df60c/model-00002-of-00003.safetensors "HTTP/1.1 302 Found"
+2026-05-05 14:53:51 | INFO     | models.qwen_loader | [QWEN] Model loaded successfully. Params: 4022.5M
+2026-05-05 14:53:53 | INFO     | embeddings.extractor | [LLM] 36 layers → default fallback layer 24 (67% depth)
+2026-05-05 14:53:53 | INFO     | embeddings.extractor |   Embedding sub-EN057 — computing layers [24] …
+2026-05-05 14:53:53 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 14:54:34 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 14:54:41 | INFO     | embeddings.extractor |     sub-EN057: 2384 train segs, 360 test segs, 1 new layers
+2026-05-05 14:54:41 | INFO     | embeddings.extractor |   [CACHE] Saved updated embeddings for sub-EN057.
+2026-05-05 14:54:41 | INFO     | embeddings.extractor |   Embedding sub-EN058 — computing layers [24] …
+2026-05-05 14:54:41 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 14:55:22 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 14:55:28 | INFO     | embeddings.extractor |     sub-EN058: 2384 train segs, 360 test segs, 1 new layers
+2026-05-05 14:55:28 | INFO     | embeddings.extractor |   [CACHE] Saved updated embeddings for sub-EN058.
+2026-05-05 14:55:28 | INFO     | embeddings.extractor |   Embedding sub-EN059 — computing layers [24] …
+2026-05-05 14:55:28 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 14:56:09 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 14:56:15 | INFO     | embeddings.extractor |     sub-EN059: 2384 train segs, 360 test segs, 1 new layers
+2026-05-05 14:56:15 | INFO     | embeddings.extractor |   [CACHE] Saved updated embeddings for sub-EN059.
+2026-05-05 14:56:16 | INFO     | embeddings.extractor |   Embedding sub-CN001 — computing layers [24] …
+2026-05-05 14:56:16 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 14:57:05 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 14:57:12 | INFO     | embeddings.extractor |     sub-CN001: 2549 train segs, 397 test segs, 1 new layers
+2026-05-05 14:57:12 | INFO     | embeddings.extractor |   [CACHE] Saved updated embeddings for sub-CN001.
+2026-05-05 14:57:13 | INFO     | embeddings.extractor |   Embedding sub-CN002 — computing layers [24] …
+2026-05-05 14:57:13 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 14:58:02 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 14:58:09 | INFO     | embeddings.extractor |     sub-CN002: 2549 train segs, 397 test segs, 1 new layers
+2026-05-05 14:58:09 | INFO     | embeddings.extractor |   [CACHE] Saved updated embeddings for sub-CN002.
+2026-05-05 14:58:09 | INFO     | embeddings.extractor |   Embedding sub-CN003 — computing layers [24] …
+2026-05-05 14:58:09 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 14:58:58 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 14:59:06 | INFO     | embeddings.extractor |     sub-CN003: 2549 train segs, 397 test segs, 1 new layers
+2026-05-05 14:59:06 | INFO     | embeddings.extractor |   [CACHE] Saved updated embeddings for sub-CN003.
+2026-05-05 14:59:06 | INFO     | embeddings.extractor |   Embedding sub-FR001 — computing layers [24] …
+2026-05-05 14:59:06 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 14:59:52 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 14:59:58 | INFO     | embeddings.extractor |     sub-FR001: 2545 train segs, 329 test segs, 1 new layers
+2026-05-05 14:59:58 | INFO     | embeddings.extractor |   [CACHE] Saved updated embeddings for sub-FR001.
+2026-05-05 14:59:58 | INFO     | embeddings.extractor |   Embedding sub-FR002 — computing layers [24] …
+2026-05-05 14:59:58 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 15:00:43 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 15:00:49 | INFO     | embeddings.extractor |     sub-FR002: 2545 train segs, 329 test segs, 1 new layers
+2026-05-05 15:00:50 | INFO     | embeddings.extractor |   [CACHE] Saved updated embeddings for sub-FR002.
+2026-05-05 15:00:50 | INFO     | embeddings.extractor |   Embedding sub-FR003 — computing layers [24] …
+2026-05-05 15:00:50 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 15:01:35 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 15:01:41 | INFO     | embeddings.extractor |     sub-FR003: 2545 train segs, 329 test segs, 1 new layers
+2026-05-05 15:01:41 | INFO     | embeddings.extractor |   [CACHE] Saved updated embeddings for sub-FR003.
+2026-05-05 15:01:41 | INFO     | training.train_baseline | [STEP 2] Freeing GPU memory …
+2026-05-05 15:01:42 | INFO     | training.train_baseline | [STEP 3] Building training sets …
+2026-05-05 15:01:42 | INFO     | data.dataset |   [Shared]  BOLD shape: (22434, 2888)  |  Embed shape: (22434, 2560)
+2026-05-05 15:01:42 | INFO     | data.dataset |   [EN-Specific]  BOLD shape: (7152, 2888)  |  Embed shape: (7152, 2560)
+2026-05-05 15:01:42 | INFO     | data.dataset |   [CN-Specific]  BOLD shape: (7647, 2888)  |  Embed shape: (7647, 2560)
+2026-05-05 15:01:42 | INFO     | data.dataset |   [FR-Specific]  BOLD shape: (7635, 2888)  |  Embed shape: (7635, 2560)
+2026-05-05 15:01:42 | INFO     | training.train_baseline | [STEP 4] Training decoders + evaluation …
+2026-05-05 15:01:42 | INFO     | training._experiment_loop | 
+────────────────────────────────────────────────────────────
+2026-05-05 15:01:42 | INFO     | training._experiment_loop |   Condition: Shared
+2026-05-05 15:01:42 | INFO     | training._experiment_loop | ────────────────────────────────────────────────────────────
+2026-05-05 15:01:42 | INFO     | training._experiment_loop |   Training RIDGE decoder …
+2026-05-05 15:01:43 | INFO     | models.decoder |     Embedding centering enabled (mean subtracted)
+2026-05-05 15:02:14 | INFO     | models.decoder |     Ridge Training Complete. Best alpha: 100000.0
+2026-05-05 15:02:14 | INFO     | training._experiment_loop |     sub-EN057: Top-1=0.028  Top-5=0.167  Top-10=0.236  MRR=0.108  PairAcc=0.625  (n=72)
+2026-05-05 15:02:14 | INFO     | training._experiment_loop |     sub-EN058: Top-1=0.028  Top-5=0.167  Top-10=0.278  MRR=0.116  PairAcc=0.625  (n=72)
+2026-05-05 15:02:14 | INFO     | training._experiment_loop |     sub-EN059: Top-1=0.042  Top-5=0.153  Top-10=0.250  MRR=0.120  PairAcc=0.681  (n=72)
+2026-05-05 15:02:15 | INFO     | training._experiment_loop |     sub-CN001: Top-1=0.050  Top-5=0.150  Top-10=0.212  MRR=0.112  PairAcc=0.512  (n=80)
+2026-05-05 15:02:15 | INFO     | training._experiment_loop |     sub-CN002: Top-1=0.025  Top-5=0.100  Top-10=0.212  MRR=0.088  PairAcc=0.475  (n=80)
+2026-05-05 15:02:15 | INFO     | training._experiment_loop |     sub-CN003: Top-1=0.037  Top-5=0.113  Top-10=0.175  MRR=0.094  PairAcc=0.613  (n=80)
+2026-05-05 15:02:15 | INFO     | training._experiment_loop |     sub-FR001: Top-1=0.015  Top-5=0.121  Top-10=0.182  MRR=0.087  PairAcc=0.500  (n=66)
+2026-05-05 15:02:15 | INFO     | training._experiment_loop |     sub-FR002: Top-1=0.045  Top-5=0.106  Top-10=0.242  MRR=0.113  PairAcc=0.561  (n=66)
+2026-05-05 15:02:15 | INFO     | training._experiment_loop |     sub-FR003: Top-1=0.061  Top-5=0.167  Top-10=0.242  MRR=0.131  PairAcc=0.636  (n=66)
+2026-05-05 15:02:15 | INFO     | training._experiment_loop |   ➜ AVG:  Top-1=0.037  Top-5=0.138  Top-10=0.226  MRR=0.108  PairAcc=0.581
+2026-05-05 15:02:15 | INFO     | training._experiment_loop |   [SAVE] Ridge model → /content/drive/MyDrive/qwen_specific/output/qwen_base/models/decoder_Shared_ridge.pkl
+2026-05-05 15:02:15 | INFO     | training._experiment_loop |   [CHECKPOINT] Progress saved.
+2026-05-05 15:02:15 | INFO     | training._experiment_loop | 
+────────────────────────────────────────────────────────────
+2026-05-05 15:02:15 | INFO     | training._experiment_loop |   Condition: EN-Specific
+2026-05-05 15:02:15 | INFO     | training._experiment_loop | ────────────────────────────────────────────────────────────
+2026-05-05 15:02:15 | INFO     | training._experiment_loop |   Training RIDGE decoder …
+2026-05-05 15:02:16 | INFO     | models.decoder |     Embedding centering enabled (mean subtracted)
+2026-05-05 15:02:28 | INFO     | models.decoder |     Ridge Training Complete. Best alpha: 100000.0
+2026-05-05 15:02:29 | INFO     | training._experiment_loop |     sub-EN057: Top-1=0.042  Top-5=0.181  Top-10=0.278  MRR=0.124  PairAcc=0.569  (n=72)
+2026-05-05 15:02:29 | INFO     | training._experiment_loop |     sub-EN058: Top-1=0.097  Top-5=0.222  Top-10=0.347  MRR=0.174  PairAcc=0.611  (n=72)
+2026-05-05 15:02:29 | INFO     | training._experiment_loop |     sub-EN059: Top-1=0.042  Top-5=0.167  Top-10=0.292  MRR=0.117  PairAcc=0.639  (n=72)
+2026-05-05 15:02:29 | INFO     | training._experiment_loop |   ➜ AVG:  Top-1=0.060  Top-5=0.190  Top-10=0.306  MRR=0.138  PairAcc=0.606
+2026-05-05 15:02:29 | INFO     | training._experiment_loop |   [SAVE] Ridge model → /content/drive/MyDrive/qwen_specific/output/qwen_base/models/decoder_EN-Specific_ridge.pkl
+2026-05-05 15:02:29 | INFO     | training._experiment_loop |   [CHECKPOINT] Progress saved.
+2026-05-05 15:02:29 | INFO     | training._experiment_loop | 
+────────────────────────────────────────────────────────────
+2026-05-05 15:02:29 | INFO     | training._experiment_loop |   Condition: CN-Specific
+2026-05-05 15:02:29 | INFO     | training._experiment_loop | ────────────────────────────────────────────────────────────
+2026-05-05 15:02:29 | INFO     | training._experiment_loop |   Training RIDGE decoder …
+2026-05-05 15:02:29 | INFO     | models.decoder |     Embedding centering enabled (mean subtracted)
+2026-05-05 15:02:43 | INFO     | models.decoder |     Ridge Training Complete. Best alpha: 100000.0
+2026-05-05 15:02:43 | INFO     | training._experiment_loop |     sub-CN001: Top-1=0.037  Top-5=0.113  Top-10=0.163  MRR=0.099  PairAcc=0.512  (n=80)
+2026-05-05 15:02:43 | INFO     | training._experiment_loop |     sub-CN002: Top-1=0.013  Top-5=0.100  Top-10=0.175  MRR=0.075  PairAcc=0.562  (n=80)
+2026-05-05 15:02:43 | INFO     | training._experiment_loop |     sub-CN003: Top-1=0.000  Top-5=0.113  Top-10=0.138  MRR=0.069  PairAcc=0.537  (n=80)
+2026-05-05 15:02:43 | INFO     | training._experiment_loop |   ➜ AVG:  Top-1=0.017  Top-5=0.108  Top-10=0.158  MRR=0.081  PairAcc=0.537
+2026-05-05 15:02:44 | INFO     | training._experiment_loop |   [SAVE] Ridge model → /content/drive/MyDrive/qwen_specific/output/qwen_base/models/decoder_CN-Specific_ridge.pkl
+2026-05-05 15:02:44 | INFO     | training._experiment_loop |   [CHECKPOINT] Progress saved.
+2026-05-05 15:02:44 | INFO     | training._experiment_loop | 
+────────────────────────────────────────────────────────────
+2026-05-05 15:02:44 | INFO     | training._experiment_loop |   Condition: FR-Specific
+2026-05-05 15:02:44 | INFO     | training._experiment_loop | ────────────────────────────────────────────────────────────
+2026-05-05 15:02:44 | INFO     | training._experiment_loop |   Training RIDGE decoder …
+2026-05-05 15:02:44 | INFO     | models.decoder |     Embedding centering enabled (mean subtracted)
+2026-05-05 15:02:57 | INFO     | models.decoder |     Ridge Training Complete. Best alpha: 100000.0
+2026-05-05 15:02:57 | INFO     | training._experiment_loop |     sub-FR001: Top-1=0.015  Top-5=0.136  Top-10=0.227  MRR=0.092  PairAcc=0.576  (n=66)
+2026-05-05 15:02:58 | INFO     | training._experiment_loop |     sub-FR002: Top-1=0.030  Top-5=0.106  Top-10=0.242  MRR=0.105  PairAcc=0.545  (n=66)
+2026-05-05 15:02:58 | INFO     | training._experiment_loop |     sub-FR003: Top-1=0.061  Top-5=0.212  Top-10=0.379  MRR=0.160  PairAcc=0.636  (n=66)
+2026-05-05 15:02:58 | INFO     | training._experiment_loop |   ➜ AVG:  Top-1=0.035  Top-5=0.152  Top-10=0.283  MRR=0.119  PairAcc=0.586
+2026-05-05 15:02:58 | INFO     | training._experiment_loop |   [SAVE] Ridge model → /content/drive/MyDrive/qwen_specific/output/qwen_base/models/decoder_FR-Specific_ridge.pkl
+2026-05-05 15:02:58 | INFO     | training._experiment_loop |   [CHECKPOINT] Progress saved.
+2026-05-05 15:02:58 | INFO     | training.train_baseline | [STEP 5] Cross-language transfer analysis …
+2026-05-05 15:02:58 | INFO     | training._experiment_loop | 
+════════════════════════════════════════════════════════════
+2026-05-05 15:02:58 | INFO     | training._experiment_loop |   CROSS-LANGUAGE TRANSFER EXPERIMENT
+2026-05-05 15:02:58 | INFO     | training._experiment_loop | ════════════════════════════════════════════════════════════
+2026-05-05 15:02:58 | INFO     | training._experiment_loop | 
+  Training decoder on: CN  (n=7647)
+2026-05-05 15:02:58 | INFO     | models.decoder |     Embedding centering enabled (mean subtracted)
+2026-05-05 15:03:11 | INFO     | models.decoder |     Ridge Training Complete. Best alpha: 100000.0
+2026-05-05 15:03:12 | INFO     | training._experiment_loop |     CN → CN:  Top-1=0.017  Top-5=0.108  MRR=0.081  PairAcc=0.537  [✓ within]
+2026-05-05 15:03:12 | INFO     | training._experiment_loop |     CN → EN:  Top-1=0.028  Top-5=0.069  MRR=0.081  PairAcc=0.616  [✗ cross]
+2026-05-05 15:03:13 | INFO     | training._experiment_loop |     CN → FR:  Top-1=0.025  Top-5=0.111  MRR=0.094  PairAcc=0.545  [✗ cross]
+2026-05-05 15:03:13 | INFO     | training._experiment_loop | 
+  Training decoder on: EN  (n=7152)
+2026-05-05 15:03:13 | INFO     | models.decoder |     Embedding centering enabled (mean subtracted)
+2026-05-05 15:03:25 | INFO     | models.decoder |     Ridge Training Complete. Best alpha: 100000.0
+2026-05-05 15:03:26 | INFO     | training._experiment_loop |     EN → CN:  Top-1=0.004  Top-5=0.079  MRR=0.069  PairAcc=0.562  [✗ cross]
+2026-05-05 15:03:26 | INFO     | training._experiment_loop |     EN → EN:  Top-1=0.060  Top-5=0.190  MRR=0.138  PairAcc=0.606  [✓ within]
+2026-05-05 15:03:26 | INFO     | training._experiment_loop |     EN → FR:  Top-1=0.010  Top-5=0.071  MRR=0.068  PairAcc=0.500  [✗ cross]
+2026-05-05 15:03:26 | INFO     | training._experiment_loop | 
+  Training decoder on: FR  (n=7635)
+2026-05-05 15:03:27 | INFO     | models.decoder |     Embedding centering enabled (mean subtracted)
+2026-05-05 15:03:40 | INFO     | models.decoder |     Ridge Training Complete. Best alpha: 100000.0
+2026-05-05 15:03:40 | INFO     | training._experiment_loop |     FR → CN:  Top-1=0.025  Top-5=0.092  MRR=0.082  PairAcc=0.583  [✗ cross]
+2026-05-05 15:03:41 | INFO     | training._experiment_loop |     FR → EN:  Top-1=0.032  Top-5=0.106  MRR=0.091  PairAcc=0.597  [✗ cross]
+2026-05-05 15:03:41 | INFO     | training._experiment_loop |     FR → FR:  Top-1=0.035  Top-5=0.152  MRR=0.119  PairAcc=0.586  [✓ within]
+2026-05-05 15:03:41 | INFO     | training._experiment_loop | 
+  Training decoder on: Shared  (n=22434)
+2026-05-05 15:03:42 | INFO     | models.decoder |     Embedding centering enabled (mean subtracted)
+2026-05-05 15:04:11 | INFO     | models.decoder |     Ridge Training Complete. Best alpha: 100000.0
+2026-05-05 15:04:12 | INFO     | training._experiment_loop |     Shared → CN:  Top-1=0.038  Top-5=0.121  MRR=0.098  PairAcc=0.533  [● shared]
+2026-05-05 15:04:12 | INFO     | training._experiment_loop |     Shared → EN:  Top-1=0.032  Top-5=0.162  MRR=0.115  PairAcc=0.644  [● shared]
+2026-05-05 15:04:12 | INFO     | training._experiment_loop |     Shared → FR:  Top-1=0.040  Top-5=0.131  MRR=0.110  PairAcc=0.566  [● shared]
+2026-05-05 15:04:14 | INFO     | training._experiment_loop |   [PLOT] Transfer heatmap → /content/drive/MyDrive/qwen_specific/output/qwen_base/transfer_heatmap_pairwise_acc.png
+2026-05-05 15:04:14 | INFO     | training._experiment_loop |   [PLOT] Transfer heatmap → /content/drive/MyDrive/qwen_specific/output/qwen_base/transfer_heatmap_top1.png
+2026-05-05 15:04:14 | INFO     | training._experiment_loop |   [PLOT] Transfer heatmap → /content/drive/MyDrive/qwen_specific/output/qwen_base/transfer_heatmap_mrr.png
+2026-05-05 15:04:14 | INFO     | training.train_baseline | [STEP 6] Noise ceiling analysis …
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling | 
+════════════════════════════════════════════════════════════
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |   NOISE CEILING ANALYSIS (Inter-Subject Correlation)
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling | ════════════════════════════════════════════════════════════
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |   CN (3 subjects, 2888 voxels):
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Mean ISC (all voxels):    0.0656
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 10%):       0.1936
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 100):       0.2144
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Verdict: GOOD — strong shared signal detected
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |   EN (3 subjects, 2888 voxels):
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Mean ISC (all voxels):    0.0729
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 10%):       0.2385
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 100):       0.2720
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Verdict: GOOD — strong shared signal detected
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |   FR (3 subjects, 2888 voxels):
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Mean ISC (all voxels):    0.0357
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 10%):       0.1396
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 100):       0.1655
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Verdict: GOOD — strong shared signal detected
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |   [SAVE] Noise ceiling results → /content/drive/MyDrive/qwen_specific/output/qwen_base/noise_ceiling.csv
+2026-05-05 15:04:14 | INFO     | __main__ | [NOISE CEILING] Running ISC analysis …
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling | 
+════════════════════════════════════════════════════════════
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |   NOISE CEILING ANALYSIS (Inter-Subject Correlation)
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling | ════════════════════════════════════════════════════════════
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |   CN (3 subjects, 2888 voxels):
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Mean ISC (all voxels):    0.0656
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 10%):       0.1936
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 100):       0.2144
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Verdict: GOOD — strong shared signal detected
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |   EN (3 subjects, 2888 voxels):
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Mean ISC (all voxels):    0.0729
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 10%):       0.2385
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 100):       0.2720
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Verdict: GOOD — strong shared signal detected
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |   FR (3 subjects, 2888 voxels):
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Mean ISC (all voxels):    0.0357
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 10%):       0.1396
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 100):       0.1655
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |     Verdict: GOOD — strong shared signal detected
+2026-05-05 15:04:14 | INFO     | evaluation.noise_ceiling |   [SAVE] Noise ceiling results → /content/drive/MyDrive/qwen_specific/output/qwen_base/noise_ceiling.csv
+2026-05-05 15:04:14 | INFO     | utils.helpers | [SAVE] Results CSV → /content/drive/MyDrive/qwen_specific/output/qwen_base/qwen_baseline_all_results.csv
+2026-05-05 15:04:14 | INFO     | utils.helpers | [SAVE] Avg metrics JSON → /content/drive/MyDrive/qwen_specific/output/qwen_base/qwen_baseline_avg_metrics.json
+2026-05-05 15:04:14 | INFO     | __main__ | [SAVE] Cross-language transfer → /content/drive/MyDrive/qwen_specific/output/qwen_base/qwen_baseline_cross_language_transfer.csv
+2026-05-05 15:04:16 | INFO     | __main__ | [SAVE] Embeddings (.npy) → /content/drive/MyDrive/qwen_specific/output/qwen_base/embeddings_npy
+2026-05-05 15:04:16 | INFO     | utils.helpers | [PLOT] Saved → /content/drive/MyDrive/qwen_specific/output/qwen_base/qwen_baseline_metrics_bar_chart.png
+2026-05-05 15:04:16 | INFO     | utils.helpers | [PLOT] Saved → /content/drive/MyDrive/qwen_specific/output/qwen_base/qwen_baseline_per_subject_heatmap.png
+2026-05-05 15:04:17 | INFO     | utils.helpers | [PLOT] Saved → /content/drive/MyDrive/qwen_specific/output/qwen_base/qwen_baseline_pairwise_accuracy.png
+2026-05-05 15:04:17 | INFO     | __main__ | [QUALITATIVE] Generating qualitative samples …
+2026-05-05 15:04:17 | INFO     | data.dataset |   [Shared]  BOLD shape: (22434, 2888)  |  Embed shape: (22434, 2560)
+2026-05-05 15:04:17 | INFO     | data.dataset |   [EN-Specific]  BOLD shape: (7152, 2888)  |  Embed shape: (7152, 2560)
+2026-05-05 15:04:17 | INFO     | data.dataset |   [CN-Specific]  BOLD shape: (7647, 2888)  |  Embed shape: (7647, 2560)
+2026-05-05 15:04:17 | INFO     | data.dataset |   [FR-Specific]  BOLD shape: (7635, 2888)  |  Embed shape: (7635, 2560)
+2026-05-05 15:04:18 | INFO     | models.decoder |     Embedding centering enabled (mean subtracted)
+2026-05-05 15:04:50 | INFO     | models.decoder |     Ridge Training Complete. Best alpha: 100000.0
+2026-05-05 15:04:50 | INFO     | evaluation.qualitative |   [REPORT] Saved per-subject report → /content/drive/MyDrive/qwen_specific/output/qwen_base/per_subject_reports/report_sub-EN057.json
+2026-05-05 15:04:50 | INFO     | evaluation.qualitative |   [REPORT] Saved text report → /content/drive/MyDrive/qwen_specific/output/qwen_base/per_subject_reports/report_sub-EN057.txt
+2026-05-05 15:04:50 | INFO     | __main__ |   sub-EN057 (EN): Qualitative report generated.
+2026-05-05 15:04:50 | INFO     | evaluation.qualitative |   [REPORT] Saved per-subject report → /content/drive/MyDrive/qwen_specific/output/qwen_base/per_subject_reports/report_sub-CN001.json
+2026-05-05 15:04:50 | INFO     | evaluation.qualitative |   [REPORT] Saved text report → /content/drive/MyDrive/qwen_specific/output/qwen_base/per_subject_reports/report_sub-CN001.txt
+2026-05-05 15:04:50 | INFO     | __main__ |   sub-CN001 (CN): Qualitative report generated.
+2026-05-05 15:04:50 | INFO     | evaluation.qualitative |   [REPORT] Saved per-subject report → /content/drive/MyDrive/qwen_specific/output/qwen_base/per_subject_reports/report_sub-FR001.json
+2026-05-05 15:04:50 | INFO     | evaluation.qualitative |   [REPORT] Saved text report → /content/drive/MyDrive/qwen_specific/output/qwen_base/per_subject_reports/report_sub-FR001.txt
+2026-05-05 15:04:50 | INFO     | __main__ |   sub-FR001 (FR): Qualitative report generated.
+2026-05-05 15:04:50 | INFO     | __main__ | [SAVE] Experiment config → /content/drive/MyDrive/qwen_specific/output/qwen_base/qwen_baseline_experiment_config.json
+2026-05-05 15:04:50 | INFO     | __main__ | Pipeline complete. Results saved to /content/drive/MyDrive/qwen_specific/output/qwen_base

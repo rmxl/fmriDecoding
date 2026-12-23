@@ -1,0 +1,173 @@
+{
+  "subject": "sub-CN001",
+  "lang": "CN",
+  "overall_metrics": {
+    "top1": 0.0375,
+    "top5": 0.125,
+    "top10": 0.2,
+    "mrr": 0.1061000279904194,
+    "mean_cosine_sim": 0.014143917806925522,
+    "median_rank": 38.0,
+    "n_test_samples": 80
+  },
+  "good_cases": [
+    {
+      "test_index": 55,
+      "rank": 1,
+      "actual_phrase": "这时 他 也 沉默 了 因为 他 在 哭 就 是 这儿 让 我 自个儿 走",
+      "retrieved_phrase": "这时 他 也 沉默 了 因为 他 在 哭 就 是 这儿 让 我 自个儿 走",
+      "self_cosine_sim": 0.21758799332296302,
+      "retrieved_cosine_sim": 0.21758799332296302,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "这时 他 也 沉默 了 因为 他 在 哭 就 是 这儿 让 我 自个儿 走",
+          "sim": 0.21758799332296302
+        },
+        {
+          "rank": 2,
+          "phrase": "埋怨 道 你 怎么 竟然 和 蛇 也 谈 起 心 来 了 我 解开 了 他 一直 戴 着 的 金黄色 的 围脖 我 用 水 浸湿 了 他 的 太阳穴 让 他 喝",
+          "sim": 0.21320208412577346
+        },
+        {
+          "rank": 3,
+          "phrase": "了 点儿 水 这时 我 什么 也 不 敢 再 问 他 他 严肃 地 看 着 我 用 双臂 搂 着 我 的 脖子 我 感到 他 的 心 就 像 一",
+          "sim": 0.20847845603119572
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2176. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    },
+    {
+      "test_index": 50,
+      "rank": 1,
+      "actual_phrase": "你 不 该 这样 你 会 难受 的 我 会 像 是 死去 的 样子 但 这 不 会 是 真 的 我 默默无言",
+      "retrieved_phrase": "你 不 该 这样 你 会 难受 的 我 会 像 是 死去 的 样子 但 这 不 会 是 真 的 我 默默无言",
+      "self_cosine_sim": 0.11007974709913612,
+      "retrieved_cosine_sim": 0.11007974709913612,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "你 不 该 这样 你 会 难受 的 我 会 像 是 死去 的 样子 但 这 不 会 是 真 的 我 默默无言",
+          "sim": 0.11007974709913612
+        },
+        {
+          "rank": 2,
+          "phrase": "你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是",
+          "sim": 0.08584929676527338
+        },
+        {
+          "rank": 3,
+          "phrase": "了 我 还 从未 讲 过 这个 故事 同伴们 重新 见到 了 我 都 为 能 看见 我 活 着 回来 而 高兴 我 却 很 悲伤",
+          "sim": 0.08464457142180744
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1101. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    },
+    {
+      "test_index": 51,
+      "rank": 1,
+      "actual_phrase": "你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是",
+      "retrieved_phrase": "你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是",
+      "self_cosine_sim": 0.08200824468312498,
+      "retrieved_cosine_sim": 0.08200824468312498,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是",
+          "sim": 0.08200824468312498
+        },
+        {
+          "rank": 2,
+          "phrase": "你 不 该 这样 你 会 难受 的 我 会 像 是 死去 的 样子 但 这 不 会 是 真 的 我 默默无言",
+          "sim": 0.07892616894685628
+        },
+        {
+          "rank": 3,
+          "phrase": "对 我 来 说 这 是 世界 上 最 美 也 是 最 凄凉 的 地方 它 与 前 一 页 画 的 是 同 一 个 地方 我 再一次 将 它 画 出来",
+          "sim": 0.019028252243785945
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.0820. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    }
+  ],
+  "bad_cases": [
+    {
+      "test_index": 12,
+      "rank": 78,
+      "actual_phrase": "了 点儿 水 这时 我 什么 也 不 敢 再 问 他 他 严肃 地 看 着 我 用 双臂 搂 着 我 的 脖子 我 感到 他 的 心 就 像 一",
+      "retrieved_phrase": "你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是",
+      "self_cosine_sim": -0.1730464489144284,
+      "retrieved_cosine_sim": 0.05905323578619091,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是",
+          "sim": 0.05905323578619091
+        },
+        {
+          "rank": 2,
+          "phrase": "你 不 该 这样 你 会 难受 的 我 会 像 是 死去 的 样子 但 这 不 会 是 真 的 我 默默无言",
+          "sim": 0.047695480179762294
+        },
+        {
+          "rank": 3,
+          "phrase": "凡是 某 处 如果 一 只 羊 尽管 我们 并 不 认识 它 吃 了 一 朵 玫瑰花 或是 没有 吃 掉 一 朵 玫瑰花 那么 宇宙 的 面貌",
+          "sim": 0.03533457595264386
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #78 (self-sim=-0.1730). Instead, it retrieved '你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是' (sim=0.0591). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 15,
+      "rank": 78,
+      "actual_phrase": "了 修理 工作 他 不 回答 我 的 问题 却 接着 说道 我 也 一样 今天 要 回家 去 了 然后",
+      "retrieved_phrase": "你 爱 上 了 一 朵 生长 在 一 颗 星星 上 的 花 那么 夜间 你 看 着 天空 就 感到 甜蜜 愉快 所有 的 星星 上 都 好像 开",
+      "self_cosine_sim": -0.08041188574244726,
+      "retrieved_cosine_sim": 0.19537010524832463,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "你 爱 上 了 一 朵 生长 在 一 颗 星星 上 的 花 那么 夜间 你 看 着 天空 就 感到 甜蜜 愉快 所有 的 星星 上 都 好像 开",
+          "sim": 0.19537010524832463
+        },
+        {
+          "rank": 2,
+          "phrase": "这时 他 也 沉默 了 因为 他 在 哭 就 是 这儿 让 我 自个儿 走",
+          "sim": 0.16852590689031943
+        },
+        {
+          "rank": 3,
+          "phrase": "可 我 知道 他 已经 回到 了 他 的 星球 上 因为 那 天 黎明 我 没有 再 见到 他 的 身躯 他 的 身躯 并 不 那么",
+          "sim": 0.15480011079889178
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #78 (self-sim=-0.0804). Instead, it retrieved '你 爱 上 了 一 朵 生长 在 一 颗 星星 上 的 花 那么 夜间 你 看 着 天空 就 感到 甜蜜 愉快 所有 的 星星 上 都 好像 开' (sim=0.1954). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 5,
+      "rank": 75,
+      "actual_phrase": "我 离 墙 约 有 二十 米 远 可 我 依然 什么 也 没有 看见 小王子 沉默 了 一会儿 又 说 你 的 毒液 管用 吗 你 保证",
+      "retrieved_phrase": "你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是",
+      "self_cosine_sim": -0.1491461754077679,
+      "retrieved_cosine_sim": 0.06629587275662266,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是",
+          "sim": 0.06629587275662266
+        },
+        {
+          "rank": 2,
+          "phrase": "你 不 该 这样 你 会 难受 的 我 会 像 是 死去 的 样子 但 这 不 会 是 真 的 我 默默无言",
+          "sim": 0.05751883075638147
+        },
+        {
+          "rank": 3,
+          "phrase": "凡是 某 处 如果 一 只 羊 尽管 我们 并 不 认识 它 吃 了 一 朵 玫瑰花 或是 没有 吃 掉 一 朵 玫瑰花 那么 宇宙 的 面貌",
+          "sim": 0.02894963716366546
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #75 (self-sim=-0.1491). Instead, it retrieved '你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是' (sim=0.0663). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    }
+  ]
+}

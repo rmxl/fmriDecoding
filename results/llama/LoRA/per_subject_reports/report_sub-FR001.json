@@ -1,0 +1,173 @@
+{
+  "subject": "sub-FR001",
+  "lang": "FR",
+  "overall_metrics": {
+    "top1": 0.0,
+    "top5": 0.09090909090909091,
+    "top10": 0.25757575757575757,
+    "mrr": 0.07589000583190715,
+    "mean_cosine_sim": 0.020555408962800666,
+    "median_rank": 26.0,
+    "n_test_samples": 66
+  },
+  "good_cases": [
+    {
+      "test_index": 24,
+      "rank": 3,
+      "actual_phrase": "et de rendez -vous et d' étoile mais il ne répondit pas à ma question il me dit ce qui est important ça ne se voit pas bien sûr",
+      "retrieved_phrase": "bonne bien sûr tu regarderas la nuit les étoiles c' est trop petit chez moi pour que je te montre où se trouve la mienne",
+      "self_cosine_sim": 0.2245326052079113,
+      "retrieved_cosine_sim": 0.327897173974764,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "bonne bien sûr tu regarderas la nuit les étoiles c' est trop petit chez moi pour que je te montre où se trouve la mienne",
+          "sim": 0.327897173974764
+        },
+        {
+          "rank": 2,
+          "phrase": "sans que je puisse rien pour le retenir il avait le regard sérieux perdu très loin j' ai ton mouton et j' ai la caisse pour le mouton",
+          "sim": 0.2622293116377298
+        },
+        {
+          "rank": 3,
+          "phrase": "et de rendez -vous et d' étoile mais il ne répondit pas à ma question il me dit ce qui est important ça ne se voit pas bien sûr",
+          "sim": 0.2245326052079113
+        }
+      ],
+      "explanation": "MODERATE: The decoder placed the correct target at rank 3 (self-sim=0.2245). The retrieved phrase 'bonne bien sûr tu regarderas la nuit les étoiles c' est trop petit chez moi pour que je te montre où se trouve la mienne' is semantically related, suggesting the decoder captures semantic category but not exact identity."
+    },
+    {
+      "test_index": 42,
+      "rank": 3,
+      "actual_phrase": "de venin pour la seconde morsure cette nuit -là je ne le vis pas se mettre en route il s' était évadé sans bruit quand je réussis à le rejoindre",
+      "retrieved_phrase": "gravement et m' entoura le cou de ses bras je sentais battre son coeur comme celui d' un oiseau qui meurt quand on l' a tiré à la carabine il",
+      "self_cosine_sim": 0.17110922130001696,
+      "retrieved_cosine_sim": 0.20388680249636393,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "gravement et m' entoura le cou de ses bras je sentais battre son coeur comme celui d' un oiseau qui meurt quand on l' a tiré à la carabine il",
+          "sim": 0.20388680249636393
+        },
+        {
+          "rank": 2,
+          "phrase": "à côté du puits une ruine de vieux mur de pierre lorsque je revins de mon travail le lendemain soir j' aperçus de loin mon petit prince",
+          "sim": 0.1809467711054028
+        },
+        {
+          "rank": 3,
+          "phrase": "de venin pour la seconde morsure cette nuit -là je ne le vis pas se mettre en route il s' était évadé sans bruit quand je réussis à le rejoindre",
+          "sim": 0.17110922130001696
+        }
+      ],
+      "explanation": "MODERATE: The decoder placed the correct target at rank 3 (self-sim=0.1711). The retrieved phrase 'gravement et m' entoura le cou de ses bras je sentais battre son coeur comme celui d' un oiseau qui meurt quand on l' a tiré à la carabine il' is semantically related, suggesting the decoder captures semantic category but not exact identity."
+    },
+    {
+      "test_index": 59,
+      "rank": 3,
+      "actual_phrase": "la muselière que j' ai dessinée pour le petit prince j' ai oublié d' y ajouter la courroie de cuir il n' aura jamais pu l' attacher au mouton",
+      "retrieved_phrase": "toujours rire et ils te croiront fou je t' aurai joué un bien vilain tour et il rit encore ce sera comme si je t' avais donné au lieu d' étoiles",
+      "self_cosine_sim": 0.17250245932656794,
+      "retrieved_cosine_sim": 0.2998574549093939,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "toujours rire et ils te croiront fou je t' aurai joué un bien vilain tour et il rit encore ce sera comme si je t' avais donné au lieu d' étoiles",
+          "sim": 0.2998574549093939
+        },
+        {
+          "rank": 2,
+          "phrase": "serré mais je ne comprenais toujours pas maintenant va -t' en dit -il je veux redescendre alors j' abaissai moi -même les yeux vers le pied",
+          "sim": 0.21826443227046172
+        },
+        {
+          "rank": 3,
+          "phrase": "la muselière que j' ai dessinée pour le petit prince j' ai oublié d' y ajouter la courroie de cuir il n' aura jamais pu l' attacher au mouton",
+          "sim": 0.17250245932656794
+        }
+      ],
+      "explanation": "MODERATE: The decoder placed the correct target at rank 3 (self-sim=0.1725). The retrieved phrase 'toujours rire et ils te croiront fou je t' aurai joué un bien vilain tour et il rit encore ce sera comme si je t' avais donné au lieu d' étoiles' is semantically related, suggesting the decoder captures semantic category but not exact identity."
+    }
+  ],
+  "bad_cases": [
+    {
+      "test_index": 10,
+      "rank": 66,
+      "actual_phrase": "un jet d' eau qui meurt et sans trop se presser se faufila entre les pierres avec un léger bruit de métal je parvins au mur juste à temps pour y",
+      "retrieved_phrase": "elles étaient de l' or mais toutes ces étoiles -là se taisent toi tu auras des étoiles comme personne n' en a que veux -tu dire",
+      "self_cosine_sim": -0.22064221087096492,
+      "retrieved_cosine_sim": 0.18843944639465793,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "elles étaient de l' or mais toutes ces étoiles -là se taisent toi tu auras des étoiles comme personne n' en a que veux -tu dire",
+          "sim": 0.18843944639465793
+        },
+        {
+          "rank": 2,
+          "phrase": "et de rendez -vous et d' étoile mais il ne répondit pas à ma question il me dit ce qui est important ça ne se voit pas bien sûr",
+          "sim": 0.18155197421943758
+        },
+        {
+          "rank": 3,
+          "phrase": "tu as eu tort tu auras de la peine j' aurai l' air d' être mort et ce ne sera pas vrai moi je me taisais tu comprends",
+          "sim": 0.17137199749709314
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #66 (self-sim=-0.2206). Instead, it retrieved 'elles étaient de l' or mais toutes ces étoiles -là se taisent toi tu auras des étoiles comme personne n' en a que veux -tu dire' (sim=0.1884). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 33,
+      "rank": 66,
+      "actual_phrase": "quand tu regarderas le ciel la nuit puisque j' habiterai dans l' une d' elles puisque je rirai dans l' une d' elles alors ce sera pour toi comme si",
+      "retrieved_phrase": "et elle est tellement naïve elle a quatre épines de rien du tout pour la protéger contre le monde moi je m' assis parce que je ne pouvais plus me tenir debout",
+      "self_cosine_sim": -0.1402557273126065,
+      "retrieved_cosine_sim": 0.22943654607221153,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "et elle est tellement naïve elle a quatre épines de rien du tout pour la protéger contre le monde moi je m' assis parce que je ne pouvais plus me tenir debout",
+          "sim": 0.22943654607221153
+        },
+        {
+          "rank": 2,
+          "phrase": "et j' ai la muselière et il sourit avec mélancolie j' attendis longtemps je sentais qu' il se réchauffait peu à peu",
+          "sim": 0.22839481769450548
+        },
+        {
+          "rank": 3,
+          "phrase": "du mur et je fis un bond il était là dressé vers le petit prince un de ces serpents jaunes qui vous exécutent en trente secondes",
+          "sim": 0.16775503310780882
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #66 (self-sim=-0.1403). Instead, it retrieved 'et elle est tellement naïve elle a quatre épines de rien du tout pour la protéger contre le monde moi je m' assis parce que je ne pouvais plus me tenir debout' (sim=0.2294). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 13,
+      "rank": 64,
+      "actual_phrase": "gravement et m' entoura le cou de ses bras je sentais battre son coeur comme celui d' un oiseau qui meurt quand on l' a tiré à la carabine il",
+      "retrieved_phrase": "les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus",
+      "self_cosine_sim": -0.1332116408721252,
+      "retrieved_cosine_sim": 0.29382846890023206,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus",
+          "sim": 0.29382846890023206
+        },
+        {
+          "rank": 2,
+          "phrase": "recevoir dans les bras mon petit bonhomme de prince pâle comme la neige quelle est cette histoire -là tu parles maintenant avec les serpents j' avais",
+          "sim": 0.1829942054560356
+        },
+        {
+          "rank": 3,
+          "phrase": "sans que je puisse rien pour le retenir il avait le regard sérieux perdu très loin j' ai ton mouton et j' ai la caisse pour le mouton",
+          "sim": 0.17125847920697254
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #64 (self-sim=-0.1332). Instead, it retrieved 'les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus' (sim=0.2938). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    }
+  ]
+}

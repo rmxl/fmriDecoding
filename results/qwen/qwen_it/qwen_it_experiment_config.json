@@ -1,0 +1,43 @@
+{
+  "mode": "qwen_it",
+  "model_name": "Qwen/Qwen3-4B",
+  "model_type": "huggingface",
+  "decoder_type": "ridge",
+  "loss_type": "infonce",
+  "center_embeddings": true,
+  "pooling_strategy": "last_token",
+  "embed_layer": null,
+  "seed": 42,
+  "subjects": {
+    "EN": [
+      "sub-EN057",
+      "sub-EN058",
+      "sub-EN059"
+    ],
+    "CN": [
+      "sub-CN001",
+      "sub-CN002",
+      "sub-CN003"
+    ],
+    "FR": [
+      "sub-FR001",
+      "sub-FR002",
+      "sub-FR003"
+    ]
+  },
+  "lora_config": null,
+  "it_config": {
+    "use_it": true,
+    "r": 16,
+    "alpha": 32,
+    "epochs": 3,
+    "lr": 5e-05
+  },
+  "qwen_config": {
+    "use_qwen": true,
+    "model_name": "Qwen/Qwen3-4B",
+    "torch_dtype": "bfloat16"
+  },
+  "noise_ceiling_computed": true,
+  "cross_language_computed": true
+}

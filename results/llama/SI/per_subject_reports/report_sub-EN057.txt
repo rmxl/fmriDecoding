@@ -1,0 +1,40 @@
+======================================================================
+  PER-SUBJECT REPORT: sub-EN057 (EN)
+======================================================================
+  Test samples:      72
+  Top-1 Accuracy:    0.0139
+  Top-5 Accuracy:    0.0972
+  Top-10 Accuracy:   0.2500
+  MRR:               0.0872
+  Mean Cosine Sim:   0.0288
+  Median Rank:       28
+
+  == GOOD-PERFORMING CASES ==
+
+  [Good Example 1]  (rank 1)
+    Actual:    sheep and i have the box for the sheep and i have the muzzle and he smiled sadly i waited a long while i could
+    Retrieved: sheep and i have the box for the sheep and i have the muzzle and he smiled sadly i waited a long while i could
+    Self-sim:  0.2135
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2135. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  == POORLY-PERFORMING CASES ==
+
+  [Bad Example 1]  (rank 71)
+    Actual:    you ll have five hundred million little bells and i ll have five hundred million springs of fresh water and then he too was silent because he
+    Retrieved: yes yes it s the right day but this isn t the right place i continued my walk toward the wall i still didn t see
+    Self-sim:  -0.1009
+    Explanation: POOR: The decoder ranked the correct target at #71 (self-sim=-0.1009). Instead, it retrieved 'yes yes it s the right day but this isn t the right place i continued my walk toward the wall i still didn t see' (sim=0.1380). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 2]  (rank 69)
+    Actual:    i came down to earth a year ago little fellow is this all a bad dream this business with the snake and the meeting place and the star but
+    Retrieved: and he laughed again and when your sorrow is comforted time heals all wounds you ll be glad to have known me you ll always be my
+    Self-sim:  -0.1250
+    Explanation: POOR: The decoder ranked the correct target at #69 (self-sim=-0.1250). Instead, it retrieved 'and he laughed again and when your sorrow is comforted time heals all wounds you ll be glad to have known me you ll always be my' (sim=0.0985). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 3]  (rank 68)
+    Actual:    t bite you snakes are mean they can bite you just for fun i won t leave you but something reassured him
+    Retrieved: hundred million little bells but there is one extraordinary thing when i drew the muzzle for the little prince i forgot to add the leather strap
+    Self-sim:  -0.0814
+    Explanation: POOR: The decoder ranked the correct target at #68 (self-sim=-0.0814). Instead, it retrieved 'hundred million little bells but there is one extraordinary thing when i drew the muzzle for the little prince i forgot to add the leather strap' (sim=0.1290). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+======================================================================

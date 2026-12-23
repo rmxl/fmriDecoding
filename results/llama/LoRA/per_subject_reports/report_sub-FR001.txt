@@ -1,0 +1,52 @@
+======================================================================
+  PER-SUBJECT REPORT: sub-FR001 (FR)
+======================================================================
+  Test samples:      66
+  Top-1 Accuracy:    0.0000
+  Top-5 Accuracy:    0.0909
+  Top-10 Accuracy:   0.2576
+  MRR:               0.0759
+  Mean Cosine Sim:   0.0206
+  Median Rank:       26
+
+  == GOOD-PERFORMING CASES ==
+
+  [Good Example 1]  (rank 3)
+    Actual:    et de rendez -vous et d' étoile mais il ne répondit pas à ma question il me dit ce qui est important ça ne se voit pas bien sûr
+    Retrieved: bonne bien sûr tu regarderas la nuit les étoiles c' est trop petit chez moi pour que je te montre où se trouve la mienne
+    Self-sim:  0.2245
+    Explanation: MODERATE: The decoder placed the correct target at rank 3 (self-sim=0.2245). The retrieved phrase 'bonne bien sûr tu regarderas la nuit les étoiles c' est trop petit chez moi pour que je te montre où se trouve la mienne' is semantically related, suggesting the decoder captures semantic category but not exact identity.
+
+  [Good Example 2]  (rank 3)
+    Actual:    de venin pour la seconde morsure cette nuit -là je ne le vis pas se mettre en route il s' était évadé sans bruit quand je réussis à le rejoindre
+    Retrieved: gravement et m' entoura le cou de ses bras je sentais battre son coeur comme celui d' un oiseau qui meurt quand on l' a tiré à la carabine il
+    Self-sim:  0.1711
+    Explanation: MODERATE: The decoder placed the correct target at rank 3 (self-sim=0.1711). The retrieved phrase 'gravement et m' entoura le cou de ses bras je sentais battre son coeur comme celui d' un oiseau qui meurt quand on l' a tiré à la carabine il' is semantically related, suggesting the decoder captures semantic category but not exact identity.
+
+  [Good Example 3]  (rank 3)
+    Actual:    la muselière que j' ai dessinée pour le petit prince j' ai oublié d' y ajouter la courroie de cuir il n' aura jamais pu l' attacher au mouton
+    Retrieved: toujours rire et ils te croiront fou je t' aurai joué un bien vilain tour et il rit encore ce sera comme si je t' avais donné au lieu d' étoiles
+    Self-sim:  0.1725
+    Explanation: MODERATE: The decoder placed the correct target at rank 3 (self-sim=0.1725). The retrieved phrase 'toujours rire et ils te croiront fou je t' aurai joué un bien vilain tour et il rit encore ce sera comme si je t' avais donné au lieu d' étoiles' is semantically related, suggesting the decoder captures semantic category but not exact identity.
+
+  == POORLY-PERFORMING CASES ==
+
+  [Bad Example 1]  (rank 66)
+    Actual:    un jet d' eau qui meurt et sans trop se presser se faufila entre les pierres avec un léger bruit de métal je parvins au mur juste à temps pour y
+    Retrieved: elles étaient de l' or mais toutes ces étoiles -là se taisent toi tu auras des étoiles comme personne n' en a que veux -tu dire
+    Self-sim:  -0.2206
+    Explanation: POOR: The decoder ranked the correct target at #66 (self-sim=-0.2206). Instead, it retrieved 'elles étaient de l' or mais toutes ces étoiles -là se taisent toi tu auras des étoiles comme personne n' en a que veux -tu dire' (sim=0.1884). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 2]  (rank 66)
+    Actual:    quand tu regarderas le ciel la nuit puisque j' habiterai dans l' une d' elles puisque je rirai dans l' une d' elles alors ce sera pour toi comme si
+    Retrieved: et elle est tellement naïve elle a quatre épines de rien du tout pour la protéger contre le monde moi je m' assis parce que je ne pouvais plus me tenir debout
+    Self-sim:  -0.1403
+    Explanation: POOR: The decoder ranked the correct target at #66 (self-sim=-0.1403). Instead, it retrieved 'et elle est tellement naïve elle a quatre épines de rien du tout pour la protéger contre le monde moi je m' assis parce que je ne pouvais plus me tenir debout' (sim=0.2294). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 3]  (rank 64)
+    Actual:    gravement et m' entoura le cou de ses bras je sentais battre son coeur comme celui d' un oiseau qui meurt quand on l' a tiré à la carabine il
+    Retrieved: les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus
+    Self-sim:  -0.1332
+    Explanation: POOR: The decoder ranked the correct target at #64 (self-sim=-0.1332). Instead, it retrieved 'les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus' (sim=0.2938). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+======================================================================

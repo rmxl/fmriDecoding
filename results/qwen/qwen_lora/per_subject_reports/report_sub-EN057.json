@@ -1,0 +1,147 @@
+{
+  "subject": "sub-EN057",
+  "lang": "EN",
+  "overall_metrics": {
+    "top1": 0.027777777777777776,
+    "top5": 0.1388888888888889,
+    "top10": 0.2638888888888889,
+    "mrr": 0.10931478862918097,
+    "mean_cosine_sim": 0.03669516957421395,
+    "median_rank": 27.0,
+    "n_test_samples": 72
+  },
+  "good_cases": [
+    {
+      "test_index": 1,
+      "rank": 1,
+      "actual_phrase": "the ruin of an old stone wall when i came back from my work the next evening i saw from a distance my little prince sitting on top of it",
+      "retrieved_phrase": "the ruin of an old stone wall when i came back from my work the next evening i saw from a distance my little prince sitting on top of it",
+      "self_cosine_sim": 0.17405093744020506,
+      "retrieved_cosine_sim": 0.17405093744020506,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "the ruin of an old stone wall when i came back from my work the next evening i saw from a distance my little prince sitting on top of it",
+          "sim": 0.17405093744020506
+        },
+        {
+          "rank": 2,
+          "phrase": "it s because i m tired now my sorrow is comforted a little i mean not entirely but i do know that he got back to his planet",
+          "sim": 0.1403605171912372
+        },
+        {
+          "rank": 3,
+          "phrase": "in my arms who was white as snow what s going on here why are you talking with snakes i d loosened the golden muffler that he always wore",
+          "sim": 0.11646495002246977
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1741. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    },
+    {
+      "test_index": 43,
+      "rank": 1,
+      "actual_phrase": "it s TRUE that they have no poison left for a second bite that night i didn t see him set out he got away without making a sound",
+      "retrieved_phrase": "it s TRUE that they have no poison left for a second bite that night i didn t see him set out he got away without making a sound",
+      "self_cosine_sim": 0.17225782085216063,
+      "retrieved_cosine_sim": 0.17225782085216063,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "it s TRUE that they have no poison left for a second bite that night i didn t see him set out he got away without making a sound",
+          "sim": 0.17225782085216063
+        },
+        {
+          "rank": 2,
+          "phrase": "now go away he said i want to come down from here i then lowered my eyes to the foot of the wall and i leapt up right there",
+          "sim": 0.1451824695184362
+        },
+        {
+          "rank": 3,
+          "phrase": "t move there was nothing but a yellow flash close to his ankle he remained motionless for an instant he didn t cry out",
+          "sim": 0.1261942013307461
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1723. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    }
+  ],
+  "bad_cases": [
+    {
+      "test_index": 50,
+      "rank": 71,
+      "actual_phrase": "you ll have five hundred million little bells and i ll have five hundred million springs of fresh water and then he too was silent because he",
+      "retrieved_phrase": "it s not worth it i won t leave you but he was worried i m telling you this it s also because of the snake he mustn",
+      "self_cosine_sim": -0.08013456320640493,
+      "retrieved_cosine_sim": 0.19566158807791928,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "it s not worth it i won t leave you but he was worried i m telling you this it s also because of the snake he mustn",
+          "sim": 0.19566158807791928
+        },
+        {
+          "rank": 2,
+          "phrase": "whilst watching the sky so you ll tell them yes the stars always make me laugh and they ll think you re crazy i will have played a dirty",
+          "sim": 0.1850433025022228
+        },
+        {
+          "rank": 3,
+          "phrase": "that s everything he hesitated a bit and then stood back up he took one step i couldn",
+          "sim": 0.15993854404184907
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #71 (self-sim=-0.0801). Instead, it retrieved 'it s not worth it i won t leave you but he was worried i m telling you this it s also because of the snake he mustn' (sim=0.1957). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 16,
+      "rank": 68,
+      "actual_phrase": "i felt very clearly that something extraordinary was happening i held him tightly in my arms like a small child and yet it seemed to me that he was",
+      "retrieved_phrase": "feel that he was reviving little by little my little fellow i said to him you re afraid he was afraid of course but he laughed softly",
+      "self_cosine_sim": -0.1210398408195476,
+      "retrieved_cosine_sim": 0.23823608104225158,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "feel that he was reviving little by little my little fellow i said to him you re afraid he was afraid of course but he laughed softly",
+          "sim": 0.23823608104225158
+        },
+        {
+          "rank": 2,
+          "phrase": "i said nothing you understand it s too far i can t carry this body with me it s too heavy i said nothing",
+          "sim": 0.20788818315740681
+        },
+        {
+          "rank": 3,
+          "phrase": "at all to protect herself against the entire world i sat down too because i was no longer able to stand he said",
+          "sim": 0.20665680537414519
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #68 (self-sim=-0.1210). Instead, it retrieved 'feel that he was reviving little by little my little fellow i said to him you re afraid he was afraid of course but he laughed softly' (sim=0.2382). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 15,
+      "rank": 66,
+      "actual_phrase": "question but he added i m also going back home today then he said sadly it s a lot further it s much more difficult",
+      "retrieved_phrase": "that s everything he hesitated a bit and then stood back up he took one step i couldn",
+      "self_cosine_sim": -0.060911041871963056,
+      "retrieved_cosine_sim": 0.17410565230537395,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "that s everything he hesitated a bit and then stood back up he took one step i couldn",
+          "sim": 0.17410565230537395
+        },
+        {
+          "rank": 2,
+          "phrase": "it s not worth it i won t leave you but he was worried i m telling you this it s also because of the snake he mustn",
+          "sim": 0.16340676783316616
+        },
+        {
+          "rank": 3,
+          "phrase": "feel that he was reviving little by little my little fellow i said to him you re afraid he was afraid of course but he laughed softly",
+          "sim": 0.1624711516214617
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #66 (self-sim=-0.0609). Instead, it retrieved 'that s everything he hesitated a bit and then stood back up he took one step i couldn' (sim=0.1741). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    }
+  ]
+}

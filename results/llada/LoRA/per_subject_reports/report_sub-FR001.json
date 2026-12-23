@@ -1,0 +1,173 @@
+{
+  "subject": "sub-FR001",
+  "lang": "FR",
+  "overall_metrics": {
+    "top1": 0.045454545454545456,
+    "top5": 0.13636363636363635,
+    "top10": 0.21212121212121213,
+    "mrr": 0.11286127465274988,
+    "mean_cosine_sim": 0.012845741116390494,
+    "median_rank": 30.0,
+    "n_test_samples": 66
+  },
+  "good_cases": [
+    {
+      "test_index": 59,
+      "rank": 1,
+      "actual_phrase": "la muselière que j' ai dessinée pour le petit prince j' ai oublié d' y ajouter la courroie de cuir il n' aura jamais pu l' attacher au mouton",
+      "retrieved_phrase": "la muselière que j' ai dessinée pour le petit prince j' ai oublié d' y ajouter la courroie de cuir il n' aura jamais pu l' attacher au mouton",
+      "self_cosine_sim": 0.2735029226126449,
+      "retrieved_cosine_sim": 0.2735029226126449,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "la muselière que j' ai dessinée pour le petit prince j' ai oublié d' y ajouter la courroie de cuir il n' aura jamais pu l' attacher au mouton",
+          "sim": 0.2735029226126449
+        },
+        {
+          "rank": 2,
+          "phrase": "sans que je puisse rien pour le retenir il avait le regard sérieux perdu très loin j' ai ton mouton et j' ai la caisse pour le mouton",
+          "sim": 0.20618382910227956
+        },
+        {
+          "rank": 3,
+          "phrase": "on se console toujours tu seras content de m' avoir connu tu seras toujours mon ami tu auras envie de rire avec moi et tu ouvriras parfois ta fenêtre",
+          "sim": 0.20461015876101038
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2735. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    },
+    {
+      "test_index": 62,
+      "rank": 1,
+      "actual_phrase": "tantôt je me dis on est distrait une fois ou l' autre et ça suffit il a oublié un soir le globe de verre ou bien le mouton est sorti sans",
+      "retrieved_phrase": "tantôt je me dis on est distrait une fois ou l' autre et ça suffit il a oublié un soir le globe de verre ou bien le mouton est sorti sans",
+      "self_cosine_sim": 0.18379740606011524,
+      "retrieved_cosine_sim": 0.18379740606011524,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "tantôt je me dis on est distrait une fois ou l' autre et ça suffit il a oublié un soir le globe de verre ou bien le mouton est sorti sans",
+          "sim": 0.18379740606011524
+        },
+        {
+          "rank": 2,
+          "phrase": "sera mon cadeau ce sera comme pour l' eau que veux -tu dire les gens ont des étoiles qui ne sont pas les mêmes pour les uns qui voyagent les",
+          "sim": 0.17378999323389493
+        },
+        {
+          "rank": 3,
+          "phrase": "le petit prince enferme sa fleur toutes les nuits sous son globe de verre et il surveille bien son mouton alors je suis heureux et toutes les étoiles rient doucement",
+          "sim": 0.171029773459641
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1838. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    },
+    {
+      "test_index": 23,
+      "rank": 1,
+      "actual_phrase": "mon étoile se trouvera juste au -dessus de l' endroit où je suis tombé l' année dernière petit bonhomme n' est -ce pas que c' est un mauvais rêve cette histoire de serpent",
+      "retrieved_phrase": "mon étoile se trouvera juste au -dessus de l' endroit où je suis tombé l' année dernière petit bonhomme n' est -ce pas que c' est un mauvais rêve cette histoire de serpent",
+      "self_cosine_sim": 0.12085431481089268,
+      "retrieved_cosine_sim": 0.12085431481089268,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "mon étoile se trouvera juste au -dessus de l' endroit où je suis tombé l' année dernière petit bonhomme n' est -ce pas que c' est un mauvais rêve cette histoire de serpent",
+          "sim": 0.12085431481089268
+        },
+        {
+          "rank": 2,
+          "phrase": "il tomba doucement comme tombe un arbre ça ne fit même pas de bruit à cause du sable",
+          "sim": 0.08717252552350205
+        },
+        {
+          "rank": 3,
+          "phrase": "ce n' est pas triste les vieilles écorces moi je me taisais il se découragea un peu mais il fit encore un effort",
+          "sim": 0.07009199537155458
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1209. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    }
+  ],
+  "bad_cases": [
+    {
+      "test_index": 37,
+      "rank": 64,
+      "actual_phrase": "toujours rire et ils te croiront fou je t' aurai joué un bien vilain tour et il rit encore ce sera comme si je t' avais donné au lieu d' étoiles",
+      "retrieved_phrase": "alors je me demande que s' est -il passé sur sa planète peut -être bien que le mouton a mangé la fleur tantôt je me dis sûrement non",
+      "self_cosine_sim": -0.2680321199477848,
+      "retrieved_cosine_sim": 0.24838507872211266,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "alors je me demande que s' est -il passé sur sa planète peut -être bien que le mouton a mangé la fleur tantôt je me dis sûrement non",
+          "sim": 0.24838507872211266
+        },
+        {
+          "rank": 2,
+          "phrase": "me dit je suis content que tu aies trouvé ce qui manquait à ta machine tu vas pouvoir rentrer chez toi comment sais -tu je venais justement lui",
+          "sim": 0.22740253900273935
+        },
+        {
+          "rank": 3,
+          "phrase": "je ne pouvais pas bouger il n' y eut rien qu' un éclair jaune près de sa cheville il demeura un instant immobile il ne cria pas",
+          "sim": 0.2009850636620733
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #64 (self-sim=-0.2680). Instead, it retrieved 'alors je me demande que s' est -il passé sur sa planète peut -être bien que le mouton a mangé la fleur tantôt je me dis sûrement non' (sim=0.2484). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 13,
+      "rank": 63,
+      "actual_phrase": "gravement et m' entoura le cou de ses bras je sentais battre son coeur comme celui d' un oiseau qui meurt quand on l' a tiré à la carabine il",
+      "retrieved_phrase": "sans que je puisse rien pour le retenir il avait le regard sérieux perdu très loin j' ai ton mouton et j' ai la caisse pour le mouton",
+      "self_cosine_sim": -0.10521455908072193,
+      "retrieved_cosine_sim": 0.23815505821003397,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "sans que je puisse rien pour le retenir il avait le regard sérieux perdu très loin j' ai ton mouton et j' ai la caisse pour le mouton",
+          "sim": 0.23815505821003397
+        },
+        {
+          "rank": 2,
+          "phrase": "sera mon cadeau ce sera comme pour l' eau que veux -tu dire les gens ont des étoiles qui ne sont pas les mêmes pour les uns qui voyagent les",
+          "sim": 0.21210153217971167
+        },
+        {
+          "rank": 3,
+          "phrase": "ce sera gentil tu sais moi aussi je regarderai les étoiles toutes les étoiles seront des puits avec une poulie rouillée toutes les étoiles",
+          "sim": 0.20451237772998831
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #63 (self-sim=-0.1052). Instead, it retrieved 'sans que je puisse rien pour le retenir il avait le regard sérieux perdu très loin j' ai ton mouton et j' ai la caisse pour le mouton' (sim=0.2382). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 47,
+      "rank": 59,
+      "actual_phrase": "ce sera gentil tu sais moi aussi je regarderai les étoiles toutes les étoiles seront des puits avec une poulie rouillée toutes les étoiles",
+      "retrieved_phrase": "mon étoile se trouvera juste au -dessus de l' endroit où je suis tombé l' année dernière petit bonhomme n' est -ce pas que c' est un mauvais rêve cette histoire de serpent",
+      "self_cosine_sim": -0.10833009515754814,
+      "retrieved_cosine_sim": 0.1321049260459267,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "mon étoile se trouvera juste au -dessus de l' endroit où je suis tombé l' année dernière petit bonhomme n' est -ce pas que c' est un mauvais rêve cette histoire de serpent",
+          "sim": 0.1321049260459267
+        },
+        {
+          "rank": 2,
+          "phrase": "j' aurai cinq cents millions de fontaines et il se tut aussi parce qu' il pleurait c' est là laisse -moi faire un pas tout seul",
+          "sim": 0.05859866774499403
+        },
+        {
+          "rank": 3,
+          "phrase": "ce n' est pas triste les vieilles écorces moi je me taisais il se découragea un peu mais il fit encore un effort",
+          "sim": 0.0564009524871329
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #59 (self-sim=-0.1083). Instead, it retrieved 'mon étoile se trouvera juste au -dessus de l' endroit où je suis tombé l' année dernière petit bonhomme n' est -ce pas que c' est un mauvais rêve cette histoire de serpent' (sim=0.1321). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    }
+  ]
+}

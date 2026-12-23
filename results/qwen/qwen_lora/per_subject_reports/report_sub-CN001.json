@@ -1,0 +1,147 @@
+{
+  "subject": "sub-CN001",
+  "lang": "CN",
+  "overall_metrics": {
+    "top1": 0.025,
+    "top5": 0.15,
+    "top10": 0.175,
+    "mrr": 0.0925841432738036,
+    "mean_cosine_sim": 0.027646615759207717,
+    "median_rank": 38.0,
+    "n_test_samples": 80
+  },
+  "good_cases": [
+    {
+      "test_index": 2,
+      "rank": 1,
+      "actual_phrase": "你 怎么 不 记得 了 呢 绝 不 是 在 这儿 大概 还 有 另 一 个 声音 在 回答 他 因为 他 答 着 腔 说道 没错 没错",
+      "retrieved_phrase": "你 怎么 不 记得 了 呢 绝 不 是 在 这儿 大概 还 有 另 一 个 声音 在 回答 他 因为 他 答 着 腔 说道 没错 没错",
+      "self_cosine_sim": 0.13571148074355321,
+      "retrieved_cosine_sim": 0.13571148074355321,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "你 怎么 不 记得 了 呢 绝 不 是 在 这儿 大概 还 有 另 一 个 声音 在 回答 他 因为 他 答 着 腔 说道 没错 没错",
+          "sim": 0.13571148074355321
+        },
+        {
+          "rank": 2,
+          "phrase": "你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是",
+          "sim": 0.055777015481460884
+        },
+        {
+          "rank": 3,
+          "phrase": "都 不 会 说话 你 呢 你 的 那些 星星 将 是 任何 人 都 不 曾 有 过 的 你 说 的 是 什么 夜晚",
+          "sim": 0.052900892650905446
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1357. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    },
+    {
+      "test_index": 51,
+      "rank": 1,
+      "actual_phrase": "你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是",
+      "retrieved_phrase": "你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是",
+      "self_cosine_sim": 0.10740118460213942,
+      "retrieved_cosine_sim": 0.10740118460213942,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是",
+          "sim": 0.10740118460213942
+        },
+        {
+          "rank": 2,
+          "phrase": "你 记得 吗 这 水 非常 好 喝 当然 夜晚 你 抬头 望 着 星星 我 的 那 颗 太 小 了 我",
+          "sim": 0.09807252782229063
+        },
+        {
+          "rank": 3,
+          "phrase": "蛇 却 像 一 股 干涸 了 的 水柱 一样 慢慢 钻 进 沙 里 去 它 不慌不忙 地 在 石头 的 缝隙 中 钻动 着 发出 轻轻 的 金属 般 的 响声",
+          "sim": 0.09693805234038974
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1074. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    }
+  ],
+  "bad_cases": [
+    {
+      "test_index": 40,
+      "rank": 79,
+      "actual_phrase": "你 将 永远 是 我 的 朋友 你 就 会 想 要 同 我 一起 笑 有时 你 会 为了 快乐 而 不知不觉 地 打开 窗户 你 的",
+      "retrieved_phrase": "你 爱 上 了 一 朵 生长 在 一 颗 星星 上 的 花 那么 夜间 你 看 着 天空 就 感到 甜蜜 愉快 所有 的 星星 上 都 好像 开",
+      "self_cosine_sim": -0.0875526934041261,
+      "retrieved_cosine_sim": 0.2098366266254937,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "你 爱 上 了 一 朵 生长 在 一 颗 星星 上 的 花 那么 夜间 你 看 着 天空 就 感到 甜蜜 愉快 所有 的 星星 上 都 好像 开",
+          "sim": 0.2098366266254937
+        },
+        {
+          "rank": 2,
+          "phrase": "埋怨 道 你 怎么 竟然 和 蛇 也 谈 起 心 来 了 我 解开 了 他 一直 戴 着 的 金黄色 的 围脖 我 用 水 浸湿 了 他 的 太阳穴 让 他 喝",
+          "sim": 0.1545829992196731
+        },
+        {
+          "rank": 3,
+          "phrase": "这 就 好像 水 那样 你 说 的 是 什么 人们 都 有 星星 但是 它们 在 不同 人 眼里 并 不 都 一样",
+          "sim": 0.14710702239426487
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #79 (self-sim=-0.0876). Instead, it retrieved '你 爱 上 了 一 朵 生长 在 一 颗 星星 上 的 花 那么 夜间 你 看 着 天空 就 感到 甜蜜 愉快 所有 的 星星 上 都 好像 开' (sim=0.2098). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 29,
+      "rank": 73,
+      "actual_phrase": "你 记得 吗 这 水 非常 好 喝 当然 夜晚 你 抬头 望 着 星星 我 的 那 颗 太 小 了 我",
+      "retrieved_phrase": "你 爱 上 了 一 朵 生长 在 一 颗 星星 上 的 花 那么 夜间 你 看 着 天空 就 感到 甜蜜 愉快 所有 的 星星 上 都 好像 开",
+      "self_cosine_sim": -0.07574365984965933,
+      "retrieved_cosine_sim": 0.26379439624731,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "你 爱 上 了 一 朵 生长 在 一 颗 星星 上 的 花 那么 夜间 你 看 着 天空 就 感到 甜蜜 愉快 所有 的 星星 上 都 好像 开",
+          "sim": 0.26379439624731
+        },
+        {
+          "rank": 2,
+          "phrase": "埋怨 道 你 怎么 竟然 和 蛇 也 谈 起 心 来 了 我 解开 了 他 一直 戴 着 的 金黄色 的 围脖 我 用 水 浸湿 了 他 的 太阳穴 让 他 喝",
+          "sim": 0.20351741323930328
+        },
+        {
+          "rank": 3,
+          "phrase": "这时 他 也 沉默 了 因为 他 在 哭 就 是 这儿 让 我 自个儿 走",
+          "sim": 0.1860486854499657
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #73 (self-sim=-0.0757). Instead, it retrieved '你 爱 上 了 一 朵 生长 在 一 颗 星星 上 的 花 那么 夜间 你 看 着 天空 就 感到 甜蜜 愉快 所有 的 星星 上 都 好像 开' (sim=0.2638). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 15,
+      "rank": 72,
+      "actual_phrase": "了 修理 工作 他 不 回答 我 的 问题 却 接着 说道 我 也 一样 今天 要 回家 去 了 然后",
+      "retrieved_phrase": "星星 就 是 他们 探讨 的 学问 对 我 所 遇见 的 那个 实业家 来 说 星星 是 金钱 但是 所有 这些 星星",
+      "self_cosine_sim": -0.17127505409203903,
+      "retrieved_cosine_sim": 0.2042117079285549,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "星星 就 是 他们 探讨 的 学问 对 我 所 遇见 的 那个 实业家 来 说 星星 是 金钱 但是 所有 这些 星星",
+          "sim": 0.2042117079285549
+        },
+        {
+          "rank": 2,
+          "phrase": "这 真 是 一 个 很 大 的 奥秘 对 你们 这些 喜欢 小王子 的 人 来 说 就 像 对于 我 来说 一样 无论 什么 地方",
+          "sim": 0.18311902381364736
+        },
+        {
+          "rank": 3,
+          "phrase": "这 将 是 蛮 好 的 你 知道 我 也 一定 会 看 星星 的 所有 的 星星 都 将 是 带有 生 了 锈 的 辘轳 的 井 所有 的",
+          "sim": 0.16922902095585096
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #72 (self-sim=-0.1713). Instead, it retrieved '星星 就 是 他们 探讨 的 学问 对 我 所 遇见 的 那个 实业家 来 说 星星 是 金钱 但是 所有 这些 星星' (sim=0.2042). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    }
+  ]
+}

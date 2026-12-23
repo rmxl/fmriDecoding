@@ -1,0 +1,121 @@
+{
+  "subject": "sub-CN001",
+  "lang": "CN",
+  "overall_metrics": {
+    "top1": 0.0125,
+    "top5": 0.125,
+    "top10": 0.225,
+    "mrr": 0.08823617813644835,
+    "mean_cosine_sim": 0.04134944185318243,
+    "median_rank": 29.0,
+    "n_test_samples": 80
+  },
+  "good_cases": [
+    {
+      "test_index": 37,
+      "rank": 1,
+      "actual_phrase": "当 你 望 着 天空 的 时候 既然 我 就 住 在 其中 一 颗 星星 上 既然 我 在 其中 一 颗 星星 上 笑 着 那么 对 你 来 说",
+      "retrieved_phrase": "当 你 望 着 天空 的 时候 既然 我 就 住 在 其中 一 颗 星星 上 既然 我 在 其中 一 颗 星星 上 笑 着 那么 对 你 来 说",
+      "self_cosine_sim": 0.2553097210362339,
+      "retrieved_cosine_sim": 0.2553097210362339,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "当 你 望 着 天空 的 时候 既然 我 就 住 在 其中 一 颗 星星 上 既然 我 在 其中 一 颗 星星 上 笑 着 那么 对 你 来 说",
+          "sim": 0.2553097210362339
+        },
+        {
+          "rank": 2,
+          "phrase": "星星 就 是 他们 探讨 的 学问 对 我 所 遇见 的 那个 实业家 来 说 星星 是 金钱 但是 所有 这些 星星",
+          "sim": 0.23547383698151944
+        },
+        {
+          "rank": 3,
+          "phrase": "凡是 某 处 如果 一 只 羊 尽管 我们 并 不 认识 它 吃 了 一 朵 玫瑰花 或是 没有 吃 掉 一 朵 玫瑰花 那么 宇宙 的 面貌",
+          "sim": 0.2264558218777834
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2553. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    }
+  ],
+  "bad_cases": [
+    {
+      "test_index": 57,
+      "rank": 76,
+      "actual_phrase": "而 她 又 是 那么 弱小 她 又 是 那么 天真 她 只有 四 根 微不足道 的 刺 保护 自己 抵抗 外敌",
+      "retrieved_phrase": "不 会 使 我 长 时间 地 痛苦 吗 我 焦虑 地 赶上 前 去 但 我 仍然 不 明白 是 怎么 回 事 现在 你 去 吧 小王子",
+      "self_cosine_sim": -0.21150013924841837,
+      "retrieved_cosine_sim": 0.2414640444720835,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "不 会 使 我 长 时间 地 痛苦 吗 我 焦虑 地 赶上 前 去 但 我 仍然 不 明白 是 怎么 回 事 现在 你 去 吧 小王子",
+          "sim": 0.2414640444720835
+        },
+        {
+          "rank": 2,
+          "phrase": "了 修理 工作 他 不 回答 我 的 问题 却 接着 说道 我 也 一样 今天 要 回家 去 了 然后",
+          "sim": 0.2396236781438671
+        },
+        {
+          "rank": 3,
+          "phrase": "就 好像 是 沙漠 中 的 甘泉 一样 小家伙 我 说 我 还 想 听 你 笑 但 他 对 我 说",
+          "sim": 0.23582944606340972
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #76 (self-sim=-0.2115). Instead, it retrieved '不 会 使 我 长 时间 地 痛苦 吗 我 焦虑 地 赶上 前 去 但 我 仍然 不 明白 是 怎么 回 事 现在 你 去 吧 小王子' (sim=0.2415). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 38,
+      "rank": 74,
+      "actual_phrase": "就 好像 所有 的 星星 都 在 笑 那么 你 将 看到 的 星星 就 是 会 笑 的 星星 这时 他 又 笑 了",
+      "retrieved_phrase": "吃 掉 花 那么 你们 就 会 看到 一切 都 变 了 样 任何 一 个 大人 将 永远 不 会 明白 这 个 问题 竟 如此 重要",
+      "self_cosine_sim": -0.019090089854326735,
+      "retrieved_cosine_sim": 0.23819533884917232,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "吃 掉 花 那么 你们 就 会 看到 一切 都 变 了 样 任何 一 个 大人 将 永远 不 会 明白 这 个 问题 竟 如此 重要",
+          "sim": 0.23819533884917232
+        },
+        {
+          "rank": 2,
+          "phrase": "凡是 某 处 如果 一 只 羊 尽管 我们 并 不 认识 它 吃 了 一 朵 玫瑰花 或是 没有 吃 掉 一 朵 玫瑰花 那么 宇宙 的 面貌",
+          "sim": 0.2283308583122141
+        },
+        {
+          "rank": 3,
+          "phrase": "就 凉 了 这时 我 才 明白 一 想到 再 也 不 能 听到 这 笑声 我 就 不 能 忍受 这 笑声 对 我 来 说",
+          "sim": 0.21553824230314214
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #74 (self-sim=-0.0191). Instead, it retrieved '吃 掉 花 那么 你们 就 会 看到 一切 都 变 了 样 任何 一 个 大人 将 永远 不 会 明白 这 个 问题 竟 如此 重要' (sim=0.2382). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 29,
+      "rank": 72,
+      "actual_phrase": "你 记得 吗 这 水 非常 好 喝 当然 夜晚 你 抬头 望 着 星星 我 的 那 颗 太 小 了 我",
+      "retrieved_phrase": "你 爱 上 了 一 朵 生长 在 一 颗 星星 上 的 花 那么 夜间 你 看 着 天空 就 感到 甜蜜 愉快 所有 的 星星 上 都 好像 开",
+      "self_cosine_sim": -0.19026323523530456,
+      "retrieved_cosine_sim": 0.24887478243047906,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "你 爱 上 了 一 朵 生长 在 一 颗 星星 上 的 花 那么 夜间 你 看 着 天空 就 感到 甜蜜 愉快 所有 的 星星 上 都 好像 开",
+          "sim": 0.24887478243047906
+        },
+        {
+          "rank": 2,
+          "phrase": "在 井 旁边 有",
+          "sim": 0.1793551642823421
+        },
+        {
+          "rank": 3,
+          "phrase": "这 将 是 蛮 好 的 你 知道 我 也 一定 会 看 星星 的 所有 的 星星 都 将 是 带有 生 了 锈 的 辘轳 的 井 所有 的",
+          "sim": 0.17196741849305217
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #72 (self-sim=-0.1903). Instead, it retrieved '你 爱 上 了 一 朵 生长 在 一 颗 星星 上 的 花 那么 夜间 你 看 着 天空 就 感到 甜蜜 愉快 所有 的 星星 上 都 好像 开' (sim=0.2489). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    }
+  ]
+}

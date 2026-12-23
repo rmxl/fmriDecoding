@@ -1,0 +1,4 @@
+language,n_subjects,n_voxels,mean_isc_all,mean_isc_top10pct,mean_isc_top100,verdict
+CN,3,2888,0.06561862677335739,0.19361388683319092,0.21436062455177307,GOOD — strong shared signal detected
+EN,3,2888,0.07293438911437988,0.23846933245658875,0.2720201015472412,GOOD — strong shared signal detected
+FR,3,2888,0.03571388125419617,0.13964413106441498,0.16552303731441498,GOOD — strong shared signal detected

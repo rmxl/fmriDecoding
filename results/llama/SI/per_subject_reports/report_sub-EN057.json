@@ -1,0 +1,121 @@
+{
+  "subject": "sub-EN057",
+  "lang": "EN",
+  "overall_metrics": {
+    "top1": 0.013888888888888888,
+    "top5": 0.09722222222222222,
+    "top10": 0.25,
+    "mrr": 0.08718112842684145,
+    "mean_cosine_sim": 0.028791377616227038,
+    "median_rank": 28.5,
+    "n_test_samples": 72
+  },
+  "good_cases": [
+    {
+      "test_index": 18,
+      "rank": 1,
+      "actual_phrase": "sheep and i have the box for the sheep and i have the muzzle and he smiled sadly i waited a long while i could",
+      "retrieved_phrase": "sheep and i have the box for the sheep and i have the muzzle and he smiled sadly i waited a long while i could",
+      "self_cosine_sim": 0.21347827636519798,
+      "retrieved_cosine_sim": 0.21347827636519798,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "sheep and i have the box for the sheep and i have the muzzle and he smiled sadly i waited a long while i could",
+          "sim": 0.21347827636519798
+        },
+        {
+          "rank": 2,
+          "phrase": "was crying here s the place let me go on by myself and he sat down because he was afraid he said you",
+          "sim": 0.18957521300659033
+        },
+        {
+          "rank": 3,
+          "phrase": "i felt his heart beat like the heart of a dying bird when shot with a rifle he said to me i m glad that you ve found what was wrong with your engine now you",
+          "sim": 0.15893369777062605
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2135. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    }
+  ],
+  "bad_cases": [
+    {
+      "test_index": 50,
+      "rank": 71,
+      "actual_phrase": "you ll have five hundred million little bells and i ll have five hundred million springs of fresh water and then he too was silent because he",
+      "retrieved_phrase": "yes yes it s the right day but this isn t the right place i continued my walk toward the wall i still didn t see",
+      "self_cosine_sim": -0.10087426489685838,
+      "retrieved_cosine_sim": 0.13797079266405826,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "yes yes it s the right day but this isn t the right place i continued my walk toward the wall i still didn t see",
+          "sim": 0.13797079266405826
+        },
+        {
+          "rank": 2,
+          "phrase": "t move there was nothing but a yellow flash close to his ankle he remained motionless for an instant he didn t cry out",
+          "sim": 0.1218000657247396
+        },
+        {
+          "rank": 3,
+          "phrase": "his feet hanging down and i heard him say don t you remember then this isn t the exact spot another voice must have answered him because he replied",
+          "sim": 0.12179749250293234
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #71 (self-sim=-0.1009). Instead, it retrieved 'yes yes it s the right day but this isn t the right place i continued my walk toward the wall i still didn t see' (sim=0.1380). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 23,
+      "rank": 69,
+      "actual_phrase": "i came down to earth a year ago little fellow is this all a bad dream this business with the snake and the meeting place and the star but",
+      "retrieved_phrase": "and he laughed again and when your sorrow is comforted time heals all wounds you ll be glad to have known me you ll always be my",
+      "self_cosine_sim": -0.12504819403100687,
+      "retrieved_cosine_sim": 0.09852382844665225,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "and he laughed again and when your sorrow is comforted time heals all wounds you ll be glad to have known me you ll always be my",
+          "sim": 0.09852382844665225
+        },
+        {
+          "rank": 2,
+          "phrase": "he didn t answer my question he said to me that which is important can t be seen i know it s like with the flower",
+          "sim": 0.09107406399938023
+        },
+        {
+          "rank": 3,
+          "phrase": "sometimes i tell myself surely not the little prince shuts his flower under her glass dome every night and he watches over his sheep very carefully",
+          "sim": 0.08850836926369927
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #69 (self-sim=-0.1250). Instead, it retrieved 'and he laughed again and when your sorrow is comforted time heals all wounds you ll be glad to have known me you ll always be my' (sim=0.0985). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 42,
+      "rank": 68,
+      "actual_phrase": "t bite you snakes are mean they can bite you just for fun i won t leave you but something reassured him",
+      "retrieved_phrase": "hundred million little bells but there is one extraordinary thing when i drew the muzzle for the little prince i forgot to add the leather strap",
+      "self_cosine_sim": -0.08139581641688408,
+      "retrieved_cosine_sim": 0.1289871292824703,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "hundred million little bells but there is one extraordinary thing when i drew the muzzle for the little prince i forgot to add the leather strap",
+          "sim": 0.1289871292824703
+        },
+        {
+          "rank": 2,
+          "phrase": "to it he would never have been able to fasten it to the sheep so i wonder what happened on his planet it may well be the sheep ate the flower",
+          "sim": 0.12003064715053022
+        },
+        {
+          "rank": 3,
+          "phrase": "i made a running step back but at the noise i made the snake let himself flow easily across the sand like the dying spray",
+          "sim": 0.11573067591666698
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #68 (self-sim=-0.0814). Instead, it retrieved 'hundred million little bells but there is one extraordinary thing when i drew the muzzle for the little prince i forgot to add the leather strap' (sim=0.1290). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    }
+  ]
+}

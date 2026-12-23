@@ -1,0 +1,270 @@
+2026-05-05 05:55:57 | INFO     | __main__ | Pipeline started.
+2026-05-05 05:55:57 | INFO     | __main__ |   model_name       : meta-llama/Llama-3.2-3B
+2026-05-05 05:55:57 | INFO     | __main__ |   model_type       : huggingface
+2026-05-05 05:55:57 | INFO     | __main__ |   use_lora         : True
+2026-05-05 05:55:57 | INFO     | __main__ |   use_it           : False
+2026-05-05 05:55:57 | INFO     | __main__ |   decoder_type     : ridge
+2026-05-05 05:55:57 | INFO     | __main__ |   loss_type        : infonce
+2026-05-05 05:55:57 | INFO     | __main__ |   center_embeds    : True
+2026-05-05 05:55:57 | INFO     | __main__ |   pooling          : last_token
+2026-05-05 05:55:57 | INFO     | __main__ |   run_cross_lang   : True
+2026-05-05 05:55:57 | INFO     | __main__ |   run_noise_ceil   : True
+2026-05-05 05:55:57 | INFO     | __main__ |   data_root        : /content/drive/MyDrive/processed_data
+2026-05-05 05:55:57 | INFO     | __main__ |   out_dir          : /content/results_3b
+2026-05-05 05:55:57 | INFO     | __main__ |   device           : cuda
+2026-05-05 05:55:57 | INFO     | __main__ |   mode             : lora
+2026-05-05 05:55:57 | INFO     | __main__ |   seed             : 42
+2026-05-05 05:56:01 | INFO     | training.train_lora | ============================================================
+2026-05-05 05:56:01 | INFO     | training.train_lora |   LoRA PIPELINE  (meta-llama/Llama-3.2-3B, r=16, α=32)
+2026-05-05 05:56:01 | INFO     | training.train_lora | ============================================================
+2026-05-05 05:56:01 | INFO     | training.train_lora | [STEP 0] Loading data …
+2026-05-05 05:56:01 | INFO     | data.dataset | [DATA] Loading all subjects …
+2026-05-05 05:56:01 | INFO     | data.dataset |   Loaded sub-EN057 (EN) — train TRs: 2384, test TRs: 360
+2026-05-05 05:56:01 | INFO     | data.dataset |   Loaded sub-EN058 (EN) — train TRs: 2384, test TRs: 360
+2026-05-05 05:56:01 | INFO     | data.dataset |   Loaded sub-EN059 (EN) — train TRs: 2384, test TRs: 360
+2026-05-05 05:56:01 | INFO     | data.dataset |   Loaded sub-CN001 (CN) — train TRs: 2549, test TRs: 397
+2026-05-05 05:56:01 | INFO     | data.dataset |   Loaded sub-CN002 (CN) — train TRs: 2549, test TRs: 397
+2026-05-05 05:56:01 | INFO     | data.dataset |   Loaded sub-CN003 (CN) — train TRs: 2549, test TRs: 397
+2026-05-05 05:56:01 | INFO     | data.dataset |   Loaded sub-FR001 (FR) — train TRs: 2545, test TRs: 329
+2026-05-05 05:56:01 | INFO     | data.dataset |   Loaded sub-FR002 (FR) — train TRs: 2545, test TRs: 329
+2026-05-05 05:56:01 | INFO     | data.dataset |   Loaded sub-FR003 (FR) — train TRs: 2545, test TRs: 329
+2026-05-05 05:56:01 | INFO     | training.train_lora | [STEP 1] LoRA fine-tuning + embedding extraction …
+2026-05-05 05:56:01 | INFO     | models.llm_loader | [LLM] Loading tokenizer from 'meta-llama/Llama-3.2-3B' …
+2026-05-05 05:56:02 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-3B/resolve/main/config.json "HTTP/1.1 200 OK"
+2026-05-05 05:56:02 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-3B/resolve/main/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-05-05 05:56:02 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-3B/resolve/main/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-05-05 05:56:02 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-3B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-05-05 05:56:03 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-3B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-05-05 05:56:04 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-3B "HTTP/1.1 200 OK"
+2026-05-05 05:56:04 | INFO     | models.llm_loader | [LLM] pad_token was None → set to eos_token ('<|end_of_text|>')
+2026-05-05 05:56:04 | INFO     | models.llm_loader | [LLM] Loading model (AutoModelForCausalLM) in float16 …
+2026-05-05 05:56:04 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-3B/resolve/main/config.json "HTTP/1.1 200 OK"
+2026-05-05 05:56:05 | WARNING  | torchao | Skipping import of cpp extensions due to incompatible torch version. Please upgrade to torch >= 2.11.0 (found 2.10.0+cu128).
+2026-05-05 05:56:06 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-3B/resolve/main/config.json "HTTP/1.1 200 OK"
+2026-05-05 05:56:08 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-3B/resolve/main/generation_config.json "HTTP/1.1 200 OK"
+2026-05-05 05:56:08 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-3B/resolve/main/custom_generate/generate.py "HTTP/1.1 404 Not Found"
+2026-05-05 05:56:09 | INFO     | models.lora |   Collected 7478 unique training phrases.
+2026-05-05 05:56:10 | INFO     | models.lora |   [PhraseDataset] No native mask token — using surrogate token id 127999 for MLM-style masking.
+2026-05-05 05:56:10 | INFO     | models.lora | [LoRA] Fine-tuning for 3 epoch(s) …
+2026-05-05 06:08:14 | INFO     | models.lora |   ── Epoch 1 complete. Avg loss: 4.4884
+2026-05-05 06:20:19 | INFO     | models.lora |   ── Epoch 2 complete. Avg loss: 3.6230
+2026-05-05 06:32:23 | INFO     | models.lora |   ── Epoch 3 complete. Avg loss: 3.5092
+2026-05-05 06:32:24 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-3B/resolve/main/config.json "HTTP/1.1 200 OK"
+2026-05-05 06:32:24 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-3B/resolve/main/config.json "HTTP/1.1 200 OK"
+2026-05-05 06:32:24 | INFO     | models.lora | [LoRA] Adapter saved to /content/results_3b/lora_adapter
+2026-05-05 06:32:24 | INFO     | models.lora | [LoRA] Merging adapter weights into base model …
+2026-05-05 06:32:24 | INFO     | models.lora | [LoRA] Merge complete.
+2026-05-05 06:32:24 | INFO     | embeddings.extractor | [LLM] 28 layers → default fallback layer 18 (67% depth)
+2026-05-05 06:32:24 | INFO     | embeddings.extractor |   Embedding sub-EN057 — computing layers [18] …
+2026-05-05 06:32:24 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 06:32:54 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 06:32:59 | INFO     | embeddings.extractor |     sub-EN057: 2384 train segs, 360 test segs, 1 new layers
+2026-05-05 06:32:59 | INFO     | embeddings.extractor |   [CACHE] Saved updated embeddings for sub-EN057.
+2026-05-05 06:32:59 | INFO     | embeddings.extractor |   Embedding sub-EN058 — computing layers [18] …
+2026-05-05 06:32:59 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 06:33:29 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 06:33:33 | INFO     | embeddings.extractor |     sub-EN058: 2384 train segs, 360 test segs, 1 new layers
+2026-05-05 06:33:33 | INFO     | embeddings.extractor |   [CACHE] Saved updated embeddings for sub-EN058.
+2026-05-05 06:33:33 | INFO     | embeddings.extractor |   Embedding sub-EN059 — computing layers [18] …
+2026-05-05 06:33:33 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 06:34:03 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 06:34:07 | INFO     | embeddings.extractor |     sub-EN059: 2384 train segs, 360 test segs, 1 new layers
+2026-05-05 06:34:08 | INFO     | embeddings.extractor |   [CACHE] Saved updated embeddings for sub-EN059.
+2026-05-05 06:34:08 | INFO     | embeddings.extractor |   Embedding sub-CN001 — computing layers [18] …
+2026-05-05 06:34:08 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 06:34:42 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 06:34:47 | INFO     | embeddings.extractor |     sub-CN001: 2549 train segs, 397 test segs, 1 new layers
+2026-05-05 06:34:47 | INFO     | embeddings.extractor |   [CACHE] Saved updated embeddings for sub-CN001.
+2026-05-05 06:34:47 | INFO     | embeddings.extractor |   Embedding sub-CN002 — computing layers [18] …
+2026-05-05 06:34:47 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 06:35:22 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 06:35:27 | INFO     | embeddings.extractor |     sub-CN002: 2549 train segs, 397 test segs, 1 new layers
+2026-05-05 06:35:27 | INFO     | embeddings.extractor |   [CACHE] Saved updated embeddings for sub-CN002.
+2026-05-05 06:35:27 | INFO     | embeddings.extractor |   Embedding sub-CN003 — computing layers [18] …
+2026-05-05 06:35:27 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 06:36:01 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 06:36:07 | INFO     | embeddings.extractor |     sub-CN003: 2549 train segs, 397 test segs, 1 new layers
+2026-05-05 06:36:07 | INFO     | embeddings.extractor |   [CACHE] Saved updated embeddings for sub-CN003.
+2026-05-05 06:36:07 | INFO     | embeddings.extractor |   Embedding sub-FR001 — computing layers [18] …
+2026-05-05 06:36:07 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 06:36:40 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 06:36:44 | INFO     | embeddings.extractor |     sub-FR001: 2545 train segs, 329 test segs, 1 new layers
+2026-05-05 06:36:44 | INFO     | embeddings.extractor |   [CACHE] Saved updated embeddings for sub-FR001.
+2026-05-05 06:36:44 | INFO     | embeddings.extractor |   Embedding sub-FR002 — computing layers [18] …
+2026-05-05 06:36:44 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 06:37:17 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 06:37:21 | INFO     | embeddings.extractor |     sub-FR002: 2545 train segs, 329 test segs, 1 new layers
+2026-05-05 06:37:22 | INFO     | embeddings.extractor |   [CACHE] Saved updated embeddings for sub-FR002.
+2026-05-05 06:37:22 | INFO     | embeddings.extractor |   Embedding sub-FR003 — computing layers [18] …
+2026-05-05 06:37:22 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 06:37:55 | INFO     | embeddings.extractor |   Pooling strategy: last_token
+2026-05-05 06:37:59 | INFO     | embeddings.extractor |     sub-FR003: 2545 train segs, 329 test segs, 1 new layers
+2026-05-05 06:37:59 | INFO     | embeddings.extractor |   [CACHE] Saved updated embeddings for sub-FR003.
+2026-05-05 06:37:59 | INFO     | training.train_lora | [STEP 2] Freeing GPU memory …
+2026-05-05 06:37:59 | INFO     | training.train_lora | [STEP 3] Building training sets …
+2026-05-05 06:38:00 | INFO     | data.dataset |   [Shared]  BOLD shape: (22434, 2888)  |  Embed shape: (22434, 3072)
+2026-05-05 06:38:00 | INFO     | data.dataset |   [EN-Specific]  BOLD shape: (7152, 2888)  |  Embed shape: (7152, 3072)
+2026-05-05 06:38:00 | INFO     | data.dataset |   [CN-Specific]  BOLD shape: (7647, 2888)  |  Embed shape: (7647, 3072)
+2026-05-05 06:38:00 | INFO     | data.dataset |   [FR-Specific]  BOLD shape: (7635, 2888)  |  Embed shape: (7635, 3072)
+2026-05-05 06:38:00 | INFO     | training.train_lora | [STEP 4] Training decoders + evaluation …
+2026-05-05 06:38:00 | INFO     | training._experiment_loop | 
+────────────────────────────────────────────────────────────
+2026-05-05 06:38:00 | INFO     | training._experiment_loop |   Condition: Shared
+2026-05-05 06:38:00 | INFO     | training._experiment_loop | ────────────────────────────────────────────────────────────
+2026-05-05 06:38:00 | INFO     | training._experiment_loop |   Training RIDGE decoder …
+2026-05-05 06:38:01 | INFO     | models.decoder |     Embedding centering enabled (mean subtracted)
+2026-05-05 06:38:34 | INFO     | models.decoder |     Ridge Training Complete. Best alpha: 100000.0
+2026-05-05 06:38:34 | INFO     | training._experiment_loop |     sub-EN057: Top-1=0.028  Top-5=0.194  Top-10=0.278  MRR=0.114  PairAcc=0.681  (n=72)
+2026-05-05 06:38:34 | INFO     | training._experiment_loop |     sub-EN058: Top-1=0.056  Top-5=0.208  Top-10=0.306  MRR=0.150  PairAcc=0.625  (n=72)
+2026-05-05 06:38:34 | INFO     | training._experiment_loop |     sub-EN059: Top-1=0.028  Top-5=0.097  Top-10=0.306  MRR=0.101  PairAcc=0.681  (n=72)
+2026-05-05 06:38:34 | INFO     | training._experiment_loop |     sub-CN001: Top-1=0.013  Top-5=0.125  Top-10=0.225  MRR=0.088  PairAcc=0.650  (n=80)
+2026-05-05 06:38:34 | INFO     | training._experiment_loop |     sub-CN002: Top-1=0.013  Top-5=0.100  Top-10=0.175  MRR=0.075  PairAcc=0.625  (n=80)
+2026-05-05 06:38:34 | INFO     | training._experiment_loop |     sub-CN003: Top-1=0.037  Top-5=0.175  Top-10=0.250  MRR=0.115  PairAcc=0.675  (n=80)
+2026-05-05 06:38:35 | INFO     | training._experiment_loop |     sub-FR001: Top-1=0.000  Top-5=0.091  Top-10=0.258  MRR=0.076  PairAcc=0.561  (n=66)
+2026-05-05 06:38:35 | INFO     | training._experiment_loop |     sub-FR002: Top-1=0.030  Top-5=0.106  Top-10=0.242  MRR=0.102  PairAcc=0.515  (n=66)
+2026-05-05 06:38:35 | INFO     | training._experiment_loop |     sub-FR003: Top-1=0.061  Top-5=0.197  Top-10=0.364  MRR=0.152  PairAcc=0.652  (n=66)
+2026-05-05 06:38:35 | INFO     | training._experiment_loop |   ➜ AVG:  Top-1=0.029  Top-5=0.144  Top-10=0.267  MRR=0.108  PairAcc=0.629
+2026-05-05 06:38:35 | INFO     | training._experiment_loop |   [SAVE] Ridge model → /content/results_3b/models/decoder_Shared_ridge.pkl
+2026-05-05 06:38:35 | INFO     | training._experiment_loop |   [CHECKPOINT] Progress saved.
+2026-05-05 06:38:35 | INFO     | training._experiment_loop | 
+────────────────────────────────────────────────────────────
+2026-05-05 06:38:35 | INFO     | training._experiment_loop |   Condition: EN-Specific
+2026-05-05 06:38:35 | INFO     | training._experiment_loop | ────────────────────────────────────────────────────────────
+2026-05-05 06:38:35 | INFO     | training._experiment_loop |   Training RIDGE decoder …
+2026-05-05 06:38:35 | INFO     | models.decoder |     Embedding centering enabled (mean subtracted)
+2026-05-05 06:38:50 | INFO     | models.decoder |     Ridge Training Complete. Best alpha: 100000.0
+2026-05-05 06:38:50 | INFO     | training._experiment_loop |     sub-EN057: Top-1=0.028  Top-5=0.181  Top-10=0.319  MRR=0.121  PairAcc=0.583  (n=72)
+2026-05-05 06:38:51 | INFO     | training._experiment_loop |     sub-EN058: Top-1=0.069  Top-5=0.292  Top-10=0.403  MRR=0.176  PairAcc=0.639  (n=72)
+2026-05-05 06:38:51 | INFO     | training._experiment_loop |     sub-EN059: Top-1=0.028  Top-5=0.125  Top-10=0.236  MRR=0.101  PairAcc=0.583  (n=72)
+2026-05-05 06:38:51 | INFO     | training._experiment_loop |   ➜ AVG:  Top-1=0.042  Top-5=0.199  Top-10=0.319  MRR=0.133  PairAcc=0.602
+2026-05-05 06:38:51 | INFO     | training._experiment_loop |   [SAVE] Ridge model → /content/results_3b/models/decoder_EN-Specific_ridge.pkl
+2026-05-05 06:38:51 | INFO     | training._experiment_loop |   [CHECKPOINT] Progress saved.
+2026-05-05 06:38:51 | INFO     | training._experiment_loop | 
+────────────────────────────────────────────────────────────
+2026-05-05 06:38:51 | INFO     | training._experiment_loop |   Condition: CN-Specific
+2026-05-05 06:38:51 | INFO     | training._experiment_loop | ────────────────────────────────────────────────────────────
+2026-05-05 06:38:51 | INFO     | training._experiment_loop |   Training RIDGE decoder …
+2026-05-05 06:38:51 | INFO     | models.decoder |     Embedding centering enabled (mean subtracted)
+2026-05-05 06:39:07 | INFO     | models.decoder |     Ridge Training Complete. Best alpha: 100000.0
+2026-05-05 06:39:07 | INFO     | training._experiment_loop |     sub-CN001: Top-1=0.000  Top-5=0.113  Top-10=0.237  MRR=0.082  PairAcc=0.713  (n=80)
+2026-05-05 06:39:07 | INFO     | training._experiment_loop |     sub-CN002: Top-1=0.013  Top-5=0.075  Top-10=0.163  MRR=0.070  PairAcc=0.575  (n=80)
+2026-05-05 06:39:07 | INFO     | training._experiment_loop |     sub-CN003: Top-1=0.025  Top-5=0.113  Top-10=0.225  MRR=0.097  PairAcc=0.688  (n=80)
+2026-05-05 06:39:07 | INFO     | training._experiment_loop |   ➜ AVG:  Top-1=0.013  Top-5=0.100  Top-10=0.208  MRR=0.083  PairAcc=0.658
+2026-05-05 06:39:07 | INFO     | training._experiment_loop |   [SAVE] Ridge model → /content/results_3b/models/decoder_CN-Specific_ridge.pkl
+2026-05-05 06:39:07 | INFO     | training._experiment_loop |   [CHECKPOINT] Progress saved.
+2026-05-05 06:39:07 | INFO     | training._experiment_loop | 
+────────────────────────────────────────────────────────────
+2026-05-05 06:39:07 | INFO     | training._experiment_loop |   Condition: FR-Specific
+2026-05-05 06:39:07 | INFO     | training._experiment_loop | ────────────────────────────────────────────────────────────
+2026-05-05 06:39:07 | INFO     | training._experiment_loop |   Training RIDGE decoder …
+2026-05-05 06:39:07 | INFO     | models.decoder |     Embedding centering enabled (mean subtracted)
+2026-05-05 06:39:23 | INFO     | models.decoder |     Ridge Training Complete. Best alpha: 100000.0
+2026-05-05 06:39:24 | INFO     | training._experiment_loop |     sub-FR001: Top-1=0.030  Top-5=0.182  Top-10=0.258  MRR=0.109  PairAcc=0.636  (n=66)
+2026-05-05 06:39:24 | INFO     | training._experiment_loop |     sub-FR002: Top-1=0.030  Top-5=0.091  Top-10=0.242  MRR=0.100  PairAcc=0.530  (n=66)
+2026-05-05 06:39:24 | INFO     | training._experiment_loop |     sub-FR003: Top-1=0.045  Top-5=0.197  Top-10=0.439  MRR=0.148  PairAcc=0.697  (n=66)
+2026-05-05 06:39:24 | INFO     | training._experiment_loop |   ➜ AVG:  Top-1=0.035  Top-5=0.157  Top-10=0.313  MRR=0.119  PairAcc=0.621
+2026-05-05 06:39:24 | INFO     | training._experiment_loop |   [SAVE] Ridge model → /content/results_3b/models/decoder_FR-Specific_ridge.pkl
+2026-05-05 06:39:24 | INFO     | training._experiment_loop |   [CHECKPOINT] Progress saved.
+2026-05-05 06:39:24 | INFO     | training.train_lora | [STEP 5] Cross-language transfer analysis …
+2026-05-05 06:39:24 | INFO     | training._experiment_loop | 
+════════════════════════════════════════════════════════════
+2026-05-05 06:39:24 | INFO     | training._experiment_loop |   CROSS-LANGUAGE TRANSFER EXPERIMENT
+2026-05-05 06:39:24 | INFO     | training._experiment_loop | ════════════════════════════════════════════════════════════
+2026-05-05 06:39:24 | INFO     | training._experiment_loop | 
+  Training decoder on: CN  (n=7647)
+2026-05-05 06:39:25 | INFO     | models.decoder |     Embedding centering enabled (mean subtracted)
+2026-05-05 06:39:38 | INFO     | models.decoder |     Ridge Training Complete. Best alpha: 100000.0
+2026-05-05 06:39:39 | INFO     | training._experiment_loop |     CN → CN:  Top-1=0.013  Top-5=0.100  MRR=0.083  PairAcc=0.658  [✓ within]
+2026-05-05 06:39:39 | INFO     | training._experiment_loop |     CN → EN:  Top-1=0.019  Top-5=0.102  MRR=0.084  PairAcc=0.574  [✗ cross]
+2026-05-05 06:39:40 | INFO     | training._experiment_loop |     CN → FR:  Top-1=0.025  Top-5=0.116  MRR=0.099  PairAcc=0.561  [✗ cross]
+2026-05-05 06:39:40 | INFO     | training._experiment_loop | 
+  Training decoder on: EN  (n=7152)
+2026-05-05 06:39:40 | INFO     | models.decoder |     Embedding centering enabled (mean subtracted)
+2026-05-05 06:39:52 | INFO     | models.decoder |     Ridge Training Complete. Best alpha: 100000.0
+2026-05-05 06:39:53 | INFO     | training._experiment_loop |     EN → CN:  Top-1=0.013  Top-5=0.075  MRR=0.072  PairAcc=0.546  [✗ cross]
+2026-05-05 06:39:53 | INFO     | training._experiment_loop |     EN → EN:  Top-1=0.042  Top-5=0.199  MRR=0.133  PairAcc=0.602  [✓ within]
+2026-05-05 06:39:53 | INFO     | training._experiment_loop |     EN → FR:  Top-1=0.030  Top-5=0.101  MRR=0.090  PairAcc=0.520  [✗ cross]
+2026-05-05 06:39:53 | INFO     | training._experiment_loop | 
+  Training decoder on: FR  (n=7635)
+2026-05-05 06:39:54 | INFO     | models.decoder |     Embedding centering enabled (mean subtracted)
+2026-05-05 06:40:07 | INFO     | models.decoder |     Ridge Training Complete. Best alpha: 100000.0
+2026-05-05 06:40:07 | INFO     | training._experiment_loop |     FR → CN:  Top-1=0.029  Top-5=0.096  MRR=0.087  PairAcc=0.550  [✗ cross]
+2026-05-05 06:40:08 | INFO     | training._experiment_loop |     FR → EN:  Top-1=0.014  Top-5=0.093  MRR=0.079  PairAcc=0.574  [✗ cross]
+2026-05-05 06:40:08 | INFO     | training._experiment_loop |     FR → FR:  Top-1=0.035  Top-5=0.157  MRR=0.119  PairAcc=0.621  [✓ within]
+2026-05-05 06:40:08 | INFO     | training._experiment_loop | 
+  Training decoder on: Shared  (n=22434)
+2026-05-05 06:40:09 | INFO     | models.decoder |     Embedding centering enabled (mean subtracted)
+2026-05-05 06:40:40 | INFO     | models.decoder |     Ridge Training Complete. Best alpha: 100000.0
+2026-05-05 06:40:41 | INFO     | training._experiment_loop |     Shared → CN:  Top-1=0.021  Top-5=0.133  MRR=0.093  PairAcc=0.650  [● shared]
+2026-05-05 06:40:41 | INFO     | training._experiment_loop |     Shared → EN:  Top-1=0.037  Top-5=0.167  MRR=0.122  PairAcc=0.662  [● shared]
+2026-05-05 06:40:41 | INFO     | training._experiment_loop |     Shared → FR:  Top-1=0.030  Top-5=0.131  MRR=0.110  PairAcc=0.576  [● shared]
+2026-05-05 06:40:42 | INFO     | training._experiment_loop |   [PLOT] Transfer heatmap → /content/results_3b/transfer_heatmap_pairwise_acc.png
+2026-05-05 06:40:42 | INFO     | training._experiment_loop |   [PLOT] Transfer heatmap → /content/results_3b/transfer_heatmap_top1.png
+2026-05-05 06:40:43 | INFO     | training._experiment_loop |   [PLOT] Transfer heatmap → /content/results_3b/transfer_heatmap_mrr.png
+2026-05-05 06:40:43 | INFO     | training.train_lora | [STEP 6] Noise ceiling analysis …
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling | 
+════════════════════════════════════════════════════════════
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |   NOISE CEILING ANALYSIS (Inter-Subject Correlation)
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling | ════════════════════════════════════════════════════════════
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |   CN (3 subjects, 2888 voxels):
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Mean ISC (all voxels):    0.0656
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 10%):       0.1936
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 100):       0.2144
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Verdict: GOOD — strong shared signal detected
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |   EN (3 subjects, 2888 voxels):
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Mean ISC (all voxels):    0.0729
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 10%):       0.2385
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 100):       0.2720
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Verdict: GOOD — strong shared signal detected
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |   FR (3 subjects, 2888 voxels):
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Mean ISC (all voxels):    0.0357
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 10%):       0.1396
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 100):       0.1655
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Verdict: GOOD — strong shared signal detected
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |   [SAVE] Noise ceiling results → /content/results_3b/noise_ceiling.csv
+2026-05-05 06:40:43 | INFO     | __main__ | [NOISE CEILING] Running ISC analysis …
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling | 
+════════════════════════════════════════════════════════════
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |   NOISE CEILING ANALYSIS (Inter-Subject Correlation)
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling | ════════════════════════════════════════════════════════════
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |   CN (3 subjects, 2888 voxels):
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Mean ISC (all voxels):    0.0656
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 10%):       0.1936
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 100):       0.2144
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Verdict: GOOD — strong shared signal detected
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |   EN (3 subjects, 2888 voxels):
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Mean ISC (all voxels):    0.0729
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 10%):       0.2385
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 100):       0.2720
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Verdict: GOOD — strong shared signal detected
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |   FR (3 subjects, 2888 voxels):
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Mean ISC (all voxels):    0.0357
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 10%):       0.1396
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Mean ISC (top 100):       0.1655
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |     Verdict: GOOD — strong shared signal detected
+2026-05-05 06:40:43 | INFO     | evaluation.noise_ceiling |   [SAVE] Noise ceiling results → /content/results_3b/noise_ceiling.csv
+2026-05-05 06:40:43 | INFO     | utils.helpers | [SAVE] Results CSV → /content/results_3b/lora_all_results.csv
+2026-05-05 06:40:43 | INFO     | utils.helpers | [SAVE] Avg metrics JSON → /content/results_3b/lora_avg_metrics.json
+2026-05-05 06:40:43 | INFO     | __main__ | [SAVE] Cross-language transfer → /content/results_3b/lora_cross_language_transfer.csv
+2026-05-05 06:40:43 | INFO     | __main__ | [SAVE] Embeddings (.npy) → /content/results_3b/embeddings_npy
+2026-05-05 06:40:43 | INFO     | utils.helpers | [PLOT] Saved → /content/results_3b/lora_metrics_bar_chart.png
+2026-05-05 06:40:43 | INFO     | utils.helpers | [PLOT] Saved → /content/results_3b/lora_per_subject_heatmap.png
+2026-05-05 06:40:44 | INFO     | utils.helpers | [PLOT] Saved → /content/results_3b/lora_pairwise_accuracy.png
+2026-05-05 06:40:44 | INFO     | __main__ | [QUALITATIVE] Generating qualitative samples …
+2026-05-05 06:40:44 | INFO     | data.dataset |   [Shared]  BOLD shape: (22434, 2888)  |  Embed shape: (22434, 3072)
+2026-05-05 06:40:44 | INFO     | data.dataset |   [EN-Specific]  BOLD shape: (7152, 2888)  |  Embed shape: (7152, 3072)
+2026-05-05 06:40:44 | INFO     | data.dataset |   [CN-Specific]  BOLD shape: (7647, 2888)  |  Embed shape: (7647, 3072)
+2026-05-05 06:40:44 | INFO     | data.dataset |   [FR-Specific]  BOLD shape: (7635, 2888)  |  Embed shape: (7635, 3072)
+2026-05-05 06:40:45 | INFO     | models.decoder |     Embedding centering enabled (mean subtracted)
+2026-05-05 06:41:18 | INFO     | models.decoder |     Ridge Training Complete. Best alpha: 100000.0
+2026-05-05 06:41:18 | INFO     | evaluation.qualitative |   [REPORT] Saved per-subject report → /content/results_3b/per_subject_reports/report_sub-EN057.json
+2026-05-05 06:41:18 | INFO     | evaluation.qualitative |   [REPORT] Saved text report → /content/results_3b/per_subject_reports/report_sub-EN057.txt
+2026-05-05 06:41:18 | INFO     | __main__ |   sub-EN057 (EN): Qualitative report generated.
+2026-05-05 06:41:18 | INFO     | evaluation.qualitative |   [REPORT] Saved per-subject report → /content/results_3b/per_subject_reports/report_sub-CN001.json
+2026-05-05 06:41:18 | INFO     | evaluation.qualitative |   [REPORT] Saved text report → /content/results_3b/per_subject_reports/report_sub-CN001.txt
+2026-05-05 06:41:18 | INFO     | __main__ |   sub-CN001 (CN): Qualitative report generated.
+2026-05-05 06:41:18 | INFO     | evaluation.qualitative |   [REPORT] Saved per-subject report → /content/results_3b/per_subject_reports/report_sub-FR001.json
+2026-05-05 06:41:18 | INFO     | evaluation.qualitative |   [REPORT] Saved text report → /content/results_3b/per_subject_reports/report_sub-FR001.txt
+2026-05-05 06:41:18 | INFO     | __main__ |   sub-FR001 (FR): Qualitative report generated.
+2026-05-05 06:41:18 | INFO     | __main__ | [SAVE] Experiment config → /content/results_3b/lora_experiment_config.json
+2026-05-05 06:41:18 | INFO     | __main__ | Pipeline complete. Results saved to /content/results_3b

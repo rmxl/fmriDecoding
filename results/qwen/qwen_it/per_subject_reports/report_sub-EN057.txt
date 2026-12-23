@@ -1,0 +1,40 @@
+======================================================================
+  PER-SUBJECT REPORT: sub-EN057 (EN)
+======================================================================
+  Test samples:      72
+  Top-1 Accuracy:    0.0139
+  Top-5 Accuracy:    0.1528
+  Top-10 Accuracy:   0.2500
+  MRR:               0.1006
+  Mean Cosine Sim:   0.0335
+  Median Rank:       26
+
+  == GOOD-PERFORMING CASES ==
+
+  [Good Example 1]  (rank 1)
+    Actual:    know my flower i m responsible for her and she s so weak and she s so na\ive she has four thorns of no use
+    Retrieved: know my flower i m responsible for her and she s so weak and she s so na\ive she has four thorns of no use
+    Self-sim:  0.2176
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2176. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  == POORLY-PERFORMING CASES ==
+
+  [Bad Example 1]  (rank 70)
+    Actual:    that s everything he hesitated a bit and then stood back up he took one step i couldn
+    Retrieved: the same if somewhere out there a sheep that we have never seen has has it eaten a rose look at the sky
+    Self-sim:  -0.2008
+    Explanation: POOR: The decoder ranked the correct target at #70 (self-sim=-0.2008). Instead, it retrieved 'the same if somewhere out there a sheep that we have never seen has has it eaten a rose look at the sky' (sim=0.1289). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 2]  (rank 69)
+    Actual:    you ll have five hundred million little bells and i ll have five hundred million springs of fresh water and then he too was silent because he
+    Retrieved: that s everything he hesitated a bit and then stood back up he took one step i couldn
+    Self-sim:  -0.0207
+    Explanation: POOR: The decoder ranked the correct target at #69 (self-sim=-0.0207). Instead, it retrieved 'that s everything he hesitated a bit and then stood back up he took one step i couldn' (sim=0.2280). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 3]  (rank 68)
+    Actual:    ll be able to go back home how did you know i was just coming to tell him that against all odds my work had been successful he made no answer to my
+    Retrieved: that s everything he hesitated a bit and then stood back up he took one step i couldn
+    Self-sim:  -0.0355
+    Explanation: POOR: The decoder ranked the correct target at #68 (self-sim=-0.0355). Instead, it retrieved 'that s everything he hesitated a bit and then stood back up he took one step i couldn' (sim=0.2077). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+======================================================================

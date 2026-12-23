@@ -1,0 +1,46 @@
+======================================================================
+  PER-SUBJECT REPORT: sub-CN001 (CN)
+======================================================================
+  Test samples:      80
+  Top-1 Accuracy:    0.0250
+  Top-5 Accuracy:    0.1000
+  Top-10 Accuracy:   0.2000
+  MRR:               0.0883
+  Mean Cosine Sim:   0.0155
+  Median Rank:       35
+
+  == GOOD-PERFORMING CASES ==
+
+  [Good Example 1]  (rank 1)
+    Actual:    你 不 该 这样 你 会 难受 的 我 会 像 是 死去 的 样子 但 这 不 会 是 真 的 我 默默无言
+    Retrieved: 你 不 该 这样 你 会 难受 的 我 会 像 是 死去 的 样子 但 这 不 会 是 真 的 我 默默无言
+    Self-sim:  0.2293
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2293. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  [Good Example 2]  (rank 1)
+    Actual:    你 怎么 不 记得 了 呢 绝 不 是 在 这儿 大概 还 有 另 一 个 声音 在 回答 他 因为 他 答 着 腔 说道 没错 没错
+    Retrieved: 你 怎么 不 记得 了 呢 绝 不 是 在 这儿 大概 还 有 另 一 个 声音 在 回答 他 因为 他 答 着 腔 说道 没错 没错
+    Self-sim:  0.1697
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1697. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  == POORLY-PERFORMING CASES ==
+
+  [Bad Example 1]  (rank 80)
+    Actual:    这 将 是 蛮 好 的 你 知道 我 也 一定 会 看 星星 的 所有 的 星星 都 将 是 带有 生 了 锈 的 辘轳 的 井 所有 的
+    Retrieved: 你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是
+    Self-sim:  -0.1744
+    Explanation: POOR: The decoder ranked the correct target at #80 (self-sim=-0.1744). Instead, it retrieved '你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是' (sim=0.2143). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 2]  (rank 80)
+    Actual:    某 一 天 晚上 他 忘 了 玻璃 罩子 或者 小 羊 夜里 不声不响 地 跑 出来 想 到 这里 小 铃铛 都 变成 泪珠 了
+    Retrieved: 我 到达 墙 边 的 时候 正好 把 我 的 这 位 小王子 接 在 我 的 怀抱 中 他 的 脸色 雪 一样 惨白 这 是 搞 的 什么 名堂 我
+    Self-sim:  -0.2673
+    Explanation: POOR: The decoder ranked the correct target at #80 (self-sim=-0.2673). Instead, it retrieved '我 到达 墙 边 的 时候 正好 把 我 的 这 位 小王子 接 在 我 的 怀抱 中 他 的 脸色 雪 一样 惨白 这 是 搞 的 什么 名堂 我' (sim=0.1798). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 3]  (rank 79)
+    Actual:    他 的 星球 上 发生 了 什么 事儿 呢 大概 小 羊 把 花儿 吃掉 了 吧 有时 我 又 对 自己 说 绝对 不 会
+    Retrieved: 你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是
+    Self-sim:  -0.0824
+    Explanation: POOR: The decoder ranked the correct target at #79 (self-sim=-0.0824). Instead, it retrieved '你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是' (sim=0.1205). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+======================================================================

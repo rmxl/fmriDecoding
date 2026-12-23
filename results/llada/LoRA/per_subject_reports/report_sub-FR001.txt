@@ -1,0 +1,52 @@
+======================================================================
+  PER-SUBJECT REPORT: sub-FR001 (FR)
+======================================================================
+  Test samples:      66
+  Top-1 Accuracy:    0.0455
+  Top-5 Accuracy:    0.1364
+  Top-10 Accuracy:   0.2121
+  MRR:               0.1129
+  Mean Cosine Sim:   0.0128
+  Median Rank:       30
+
+  == GOOD-PERFORMING CASES ==
+
+  [Good Example 1]  (rank 1)
+    Actual:    la muselière que j' ai dessinée pour le petit prince j' ai oublié d' y ajouter la courroie de cuir il n' aura jamais pu l' attacher au mouton
+    Retrieved: la muselière que j' ai dessinée pour le petit prince j' ai oublié d' y ajouter la courroie de cuir il n' aura jamais pu l' attacher au mouton
+    Self-sim:  0.2735
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2735. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  [Good Example 2]  (rank 1)
+    Actual:    tantôt je me dis on est distrait une fois ou l' autre et ça suffit il a oublié un soir le globe de verre ou bien le mouton est sorti sans
+    Retrieved: tantôt je me dis on est distrait une fois ou l' autre et ça suffit il a oublié un soir le globe de verre ou bien le mouton est sorti sans
+    Self-sim:  0.1838
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1838. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  [Good Example 3]  (rank 1)
+    Actual:    mon étoile se trouvera juste au -dessus de l' endroit où je suis tombé l' année dernière petit bonhomme n' est -ce pas que c' est un mauvais rêve cette histoire de serpent
+    Retrieved: mon étoile se trouvera juste au -dessus de l' endroit où je suis tombé l' année dernière petit bonhomme n' est -ce pas que c' est un mauvais rêve cette histoire de serpent
+    Self-sim:  0.1209
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1209. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  == POORLY-PERFORMING CASES ==
+
+  [Bad Example 1]  (rank 64)
+    Actual:    toujours rire et ils te croiront fou je t' aurai joué un bien vilain tour et il rit encore ce sera comme si je t' avais donné au lieu d' étoiles
+    Retrieved: alors je me demande que s' est -il passé sur sa planète peut -être bien que le mouton a mangé la fleur tantôt je me dis sûrement non
+    Self-sim:  -0.2680
+    Explanation: POOR: The decoder ranked the correct target at #64 (self-sim=-0.2680). Instead, it retrieved 'alors je me demande que s' est -il passé sur sa planète peut -être bien que le mouton a mangé la fleur tantôt je me dis sûrement non' (sim=0.2484). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 2]  (rank 63)
+    Actual:    gravement et m' entoura le cou de ses bras je sentais battre son coeur comme celui d' un oiseau qui meurt quand on l' a tiré à la carabine il
+    Retrieved: sans que je puisse rien pour le retenir il avait le regard sérieux perdu très loin j' ai ton mouton et j' ai la caisse pour le mouton
+    Self-sim:  -0.1052
+    Explanation: POOR: The decoder ranked the correct target at #63 (self-sim=-0.1052). Instead, it retrieved 'sans que je puisse rien pour le retenir il avait le regard sérieux perdu très loin j' ai ton mouton et j' ai la caisse pour le mouton' (sim=0.2382). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 3]  (rank 59)
+    Actual:    ce sera gentil tu sais moi aussi je regarderai les étoiles toutes les étoiles seront des puits avec une poulie rouillée toutes les étoiles
+    Retrieved: mon étoile se trouvera juste au -dessus de l' endroit où je suis tombé l' année dernière petit bonhomme n' est -ce pas que c' est un mauvais rêve cette histoire de serpent
+    Self-sim:  -0.1083
+    Explanation: POOR: The decoder ranked the correct target at #59 (self-sim=-0.1083). Instead, it retrieved 'mon étoile se trouvera juste au -dessus de l' endroit où je suis tombé l' année dernière petit bonhomme n' est -ce pas que c' est un mauvais rêve cette histoire de serpent' (sim=0.1321). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+======================================================================

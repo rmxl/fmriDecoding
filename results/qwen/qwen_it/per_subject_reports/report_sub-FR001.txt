@@ -1,0 +1,46 @@
+======================================================================
+  PER-SUBJECT REPORT: sub-FR001 (FR)
+======================================================================
+  Test samples:      66
+  Top-1 Accuracy:    0.0303
+  Top-5 Accuracy:    0.1212
+  Top-10 Accuracy:   0.1667
+  MRR:               0.0931
+  Mean Cosine Sim:   0.0134
+  Median Rank:       28
+
+  == GOOD-PERFORMING CASES ==
+
+  [Good Example 1]  (rank 1)
+    Actual:    tantôt je me dis on est distrait une fois ou l' autre et ça suffit il a oublié un soir le globe de verre ou bien le mouton est sorti sans
+    Retrieved: tantôt je me dis on est distrait une fois ou l' autre et ça suffit il a oublié un soir le globe de verre ou bien le mouton est sorti sans
+    Self-sim:  0.2016
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2016. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  [Good Example 2]  (rank 1)
+    Actual:    de venin pour la seconde morsure cette nuit -là je ne le vis pas se mettre en route il s' était évadé sans bruit quand je réussis à le rejoindre
+    Retrieved: de venin pour la seconde morsure cette nuit -là je ne le vis pas se mettre en route il s' était évadé sans bruit quand je réussis à le rejoindre
+    Self-sim:  0.1396
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1396. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  == POORLY-PERFORMING CASES ==
+
+  [Bad Example 1]  (rank 66)
+    Actual:    gravement et m' entoura le cou de ses bras je sentais battre son coeur comme celui d' un oiseau qui meurt quand on l' a tiré à la carabine il
+    Retrieved: les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus
+    Self-sim:  -0.2135
+    Explanation: POOR: The decoder ranked the correct target at #66 (self-sim=-0.2135). Instead, it retrieved 'les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus' (sim=0.1796). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 2]  (rank 64)
+    Actual:    toujours rire et ils te croiront fou je t' aurai joué un bien vilain tour et il rit encore ce sera comme si je t' avais donné au lieu d' étoiles
+    Retrieved: tu as eu tort tu auras de la peine j' aurai l' air d' être mort et ce ne sera pas vrai moi je me taisais tu comprends
+    Self-sim:  -0.1509
+    Explanation: POOR: The decoder ranked the correct target at #64 (self-sim=-0.1509). Instead, it retrieved 'tu as eu tort tu auras de la peine j' aurai l' air d' être mort et ce ne sera pas vrai moi je me taisais tu comprends' (sim=0.1750). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 3]  (rank 63)
+    Actual:    et maintenant bien sûr ça fait six ans déjà je n' ai jamais encore raconté cette histoire les camarades qui m' ont revu
+    Retrieved: il dit voilà c' est tout il hésita encore un peu puis il se releva il fit un pas moi
+    Self-sim:  -0.0692
+    Explanation: POOR: The decoder ranked the correct target at #63 (self-sim=-0.0692). Instead, it retrieved 'il dit voilà c' est tout il hésita encore un peu puis il se releva il fit un pas moi' (sim=0.2283). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+======================================================================

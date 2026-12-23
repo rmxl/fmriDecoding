@@ -1,0 +1,173 @@
+{
+  "subject": "sub-CN001",
+  "lang": "CN",
+  "overall_metrics": {
+    "top1": 0.0375,
+    "top5": 0.1125,
+    "top10": 0.2125,
+    "mrr": 0.10081729014448244,
+    "mean_cosine_sim": 0.03639555902339115,
+    "median_rank": 34.5,
+    "n_test_samples": 80
+  },
+  "good_cases": [
+    {
+      "test_index": 37,
+      "rank": 1,
+      "actual_phrase": "当 你 望 着 天空 的 时候 既然 我 就 住 在 其中 一 颗 星星 上 既然 我 在 其中 一 颗 星星 上 笑 着 那么 对 你 来 说",
+      "retrieved_phrase": "当 你 望 着 天空 的 时候 既然 我 就 住 在 其中 一 颗 星星 上 既然 我 在 其中 一 颗 星星 上 笑 着 那么 对 你 来 说",
+      "self_cosine_sim": 0.22840503917814597,
+      "retrieved_cosine_sim": 0.22840503917814597,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "当 你 望 着 天空 的 时候 既然 我 就 住 在 其中 一 颗 星星 上 既然 我 在 其中 一 颗 星星 上 笑 着 那么 对 你 来 说",
+          "sim": 0.22840503917814597
+        },
+        {
+          "rank": 2,
+          "phrase": "星星 就 是 他们 探讨 的 学问 对 我 所 遇见 的 那个 实业家 来 说 星星 是 金钱 但是 所有 这些 星星",
+          "sim": 0.21434052229928913
+        },
+        {
+          "rank": 3,
+          "phrase": "凡是 某 处 如果 一 只 羊 尽管 我们 并 不 认识 它 吃 了 一 朵 玫瑰花 或是 没有 吃 掉 一 朵 玫瑰花 那么 宇宙 的 面貌",
+          "sim": 0.20447518284510074
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2284. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    },
+    {
+      "test_index": 33,
+      "rank": 1,
+      "actual_phrase": "这 就 好像 水 那样 你 说 的 是 什么 人们 都 有 星星 但是 它们 在 不同 人 眼里 并 不 都 一样",
+      "retrieved_phrase": "这 就 好像 水 那样 你 说 的 是 什么 人们 都 有 星星 但是 它们 在 不同 人 眼里 并 不 都 一样",
+      "self_cosine_sim": 0.22499052447724616,
+      "retrieved_cosine_sim": 0.22499052447724616,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "这 就 好像 水 那样 你 说 的 是 什么 人们 都 有 星星 但是 它们 在 不同 人 眼里 并 不 都 一样",
+          "sim": 0.22499052447724616
+        },
+        {
+          "rank": 2,
+          "phrase": "吃 掉 花 那么 你们 就 会 看到 一切 都 变 了 样 任何 一 个 大人 将 永远 不 会 明白 这 个 问题 竟 如此 重要",
+          "sim": 0.21516780343110098
+        },
+        {
+          "rank": 3,
+          "phrase": "星星 就 是 他们 探讨 的 学问 对 我 所 遇见 的 那个 实业家 来 说 星星 是 金钱 但是 所有 这些 星星",
+          "sim": 0.17875465932819493
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2250. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    },
+    {
+      "test_index": 77,
+      "rank": 1,
+      "actual_phrase": "了 的 请 你们 仔细 看看 这个 地方 以便 你们 有一天 去 非洲 沙漠 上 旅行 的 时候 能够 准确 地 辨认 出 这个 地方",
+      "retrieved_phrase": "了 的 请 你们 仔细 看看 这个 地方 以便 你们 有一天 去 非洲 沙漠 上 旅行 的 时候 能够 准确 地 辨认 出 这个 地方",
+      "self_cosine_sim": 0.2044012013135854,
+      "retrieved_cosine_sim": 0.2044012013135854,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "了 的 请 你们 仔细 看看 这个 地方 以便 你们 有一天 去 非洲 沙漠 上 旅行 的 时候 能够 准确 地 辨认 出 这个 地方",
+          "sim": 0.2044012013135854
+        },
+        {
+          "rank": 2,
+          "phrase": "我 离 墙 约 有 二十 米 远 可 我 依然 什么 也 没有 看见 小王子 沉默 了 一会儿 又 说 你 的 毒液 管用 吗 你 保证",
+          "sim": 0.18908109732425307
+        },
+        {
+          "rank": 3,
+          "phrase": "就 全然 不同 望 着 天空 你们 想 一 想 是 还是 不 是 羊 究竟 是 吃 了 还是 没有",
+          "sim": 0.16970154804281662
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2044. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    }
+  ],
+  "bad_cases": [
+    {
+      "test_index": 40,
+      "rank": 78,
+      "actual_phrase": "你 将 永远 是 我 的 朋友 你 就 会 想 要 同 我 一起 笑 有时 你 会 为了 快乐 而 不知不觉 地 打开 窗户 你 的",
+      "retrieved_phrase": "了 的 请 你们 仔细 看看 这个 地方 以便 你们 有一天 去 非洲 沙漠 上 旅行 的 时候 能够 准确 地 辨认 出 这个 地方",
+      "self_cosine_sim": -0.1247194349141439,
+      "retrieved_cosine_sim": 0.19409971509777652,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "了 的 请 你们 仔细 看看 这个 地方 以便 你们 有一天 去 非洲 沙漠 上 旅行 的 时候 能够 准确 地 辨认 出 这个 地方",
+          "sim": 0.19409971509777652
+        },
+        {
+          "rank": 2,
+          "phrase": "到 今天 夜里 正好 是 一 年 了 我 的 星球 将 正好 处于 我 去年 降落 的 那个 地方 的 上空",
+          "sim": 0.19172345294726428
+        },
+        {
+          "rank": 3,
+          "phrase": "这 就 好像 水 那样 你 说 的 是 什么 人们 都 有 星星 但是 它们 在 不同 人 眼里 并 不 都 一样",
+          "sim": 0.18039662220859776
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #78 (self-sim=-0.1247). Instead, it retrieved '了 的 请 你们 仔细 看看 这个 地方 以便 你们 有一天 去 非洲 沙漠 上 旅行 的 时候 能够 准确 地 辨认 出 这个 地方' (sim=0.1941). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 21,
+      "rank": 74,
+      "actual_phrase": "今天 晚上 我 会 怕 得 更 厉害 我 再度 意识 到 要 发生 一 件 不 可 弥补 的 事 我 觉得 我 的 心 一下子",
+      "retrieved_phrase": "我 离 墙 约 有 二十 米 远 可 我 依然 什么 也 没有 看见 小王子 沉默 了 一会儿 又 说 你 的 毒液 管用 吗 你 保证",
+      "self_cosine_sim": -0.09293163409859677,
+      "retrieved_cosine_sim": 0.20639833810544783,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "我 离 墙 约 有 二十 米 远 可 我 依然 什么 也 没有 看见 小王子 沉默 了 一会儿 又 说 你 的 毒液 管用 吗 你 保证",
+          "sim": 0.20639833810544783
+        },
+        {
+          "rank": 2,
+          "phrase": "我 有点儿 像 要 死去 似的 就 是 这么 回 事儿 你 就 别 来 看 这些 了 没有 必要 我 不 离开 你",
+          "sim": 0.19427249949618142
+        },
+        {
+          "rank": 3,
+          "phrase": "他 的 星球 上 发生 了 什么 事儿 呢 大概 小 羊 把 花儿 吃掉 了 吧 有时 我 又 对 自己 说 绝对 不 会",
+          "sim": 0.18403137369712072
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #74 (self-sim=-0.0929). Instead, it retrieved '我 离 墙 约 有 二十 米 远 可 我 依然 什么 也 没有 看见 小王子 沉默 了 一会儿 又 说 你 的 毒液 管用 吗 你 保证' (sim=0.2064). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 57,
+      "rank": 70,
+      "actual_phrase": "而 她 又 是 那么 弱小 她 又 是 那么 天真 她 只有 四 根 微不足道 的 刺 保护 自己 抵抗 外敌",
+      "retrieved_phrase": "了 修理 工作 他 不 回答 我 的 问题 却 接着 说道 我 也 一样 今天 要 回家 去 了 然后",
+      "self_cosine_sim": -0.1409410269337589,
+      "retrieved_cosine_sim": 0.21618097902485922,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "了 修理 工作 他 不 回答 我 的 问题 却 接着 说道 我 也 一样 今天 要 回家 去 了 然后",
+          "sim": 0.21618097902485922
+        },
+        {
+          "rank": 2,
+          "phrase": "起来 小家伙 我 对 他 说 你 受 惊 了 他 害怕 了 这 是 无疑 的 他 却 温柔 地 笑 着 说",
+          "sim": 0.1862560842366482
+        },
+        {
+          "rank": 3,
+          "phrase": "我 也 坐 了 下来 因为 我 再也 站立 不 住 了 他 说道 就 是 这些 全 都 说 啦",
+          "sim": 0.1700718104366268
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #70 (self-sim=-0.1409). Instead, it retrieved '了 修理 工作 他 不 回答 我 的 问题 却 接着 说道 我 也 一样 今天 要 回家 去 了 然后' (sim=0.2162). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    }
+  ]
+}

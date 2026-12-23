@@ -1,0 +1,41 @@
+{
+  "mode": "lora",
+  "model_name": "GSAI-ML/LLaDA-8B-Base",
+  "model_type": "huggingface",
+  "decoder_type": "ridge",
+  "loss_type": "infonce",
+  "center_embeddings": true,
+  "pooling_strategy": "last_token",
+  "embed_layer": null,
+  "seed": 42,
+  "subjects": {
+    "EN": [
+      "sub-EN057",
+      "sub-EN058",
+      "sub-EN059"
+    ],
+    "CN": [
+      "sub-CN001",
+      "sub-CN002",
+      "sub-CN003"
+    ],
+    "FR": [
+      "sub-FR001",
+      "sub-FR002",
+      "sub-FR003"
+    ]
+  },
+  "lora_config": {
+    "use_lora": true,
+    "r": 16,
+    "alpha": 32,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "epochs": 1
+  },
+  "it_config": null,
+  "noise_ceiling_computed": true,
+  "cross_language_computed": true
+}

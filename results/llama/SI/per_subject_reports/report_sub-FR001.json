@@ -1,0 +1,173 @@
+{
+  "subject": "sub-FR001",
+  "lang": "FR",
+  "overall_metrics": {
+    "top1": 0.0,
+    "top5": 0.09090909090909091,
+    "top10": 0.25757575757575757,
+    "mrr": 0.08270327300925817,
+    "mean_cosine_sim": 0.020492534633779626,
+    "median_rank": 22.5,
+    "n_test_samples": 66
+  },
+  "good_cases": [
+    {
+      "test_index": 62,
+      "rank": 2,
+      "actual_phrase": "tantôt je me dis on est distrait une fois ou l' autre et ça suffit il a oublié un soir le globe de verre ou bien le mouton est sorti sans",
+      "retrieved_phrase": "une autre voix lui répondit sans doute puisqu' il répliqua si si c' est bien le jour mais ce n' est pas ici l' endroit je poursuivis ma",
+      "self_cosine_sim": 0.13368633577154707,
+      "retrieved_cosine_sim": 0.14662125744231153,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "une autre voix lui répondit sans doute puisqu' il répliqua si si c' est bien le jour mais ce n' est pas ici l' endroit je poursuivis ma",
+          "sim": 0.14662125744231153
+        },
+        {
+          "rank": 2,
+          "phrase": "tantôt je me dis on est distrait une fois ou l' autre et ça suffit il a oublié un soir le globe de verre ou bien le mouton est sorti sans",
+          "sim": 0.13368633577154707
+        },
+        {
+          "rank": 3,
+          "phrase": "un jet d' eau qui meurt et sans trop se presser se faufila entre les pierres avec un léger bruit de métal je parvins au mur juste à temps pour y",
+          "sim": 0.11977934064484383
+        }
+      ],
+      "explanation": "MODERATE: The decoder placed the correct target at rank 2 (self-sim=0.1337). The retrieved phrase 'une autre voix lui répondit sans doute puisqu' il répliqua si si c' est bien le jour mais ce n' est pas ici l' endroit je poursuivis ma' is semantically related, suggesting the decoder captures semantic category but not exact identity."
+    },
+    {
+      "test_index": 59,
+      "rank": 2,
+      "actual_phrase": "la muselière que j' ai dessinée pour le petit prince j' ai oublié d' y ajouter la courroie de cuir il n' aura jamais pu l' attacher au mouton",
+      "retrieved_phrase": "toujours rire et ils te croiront fou je t' aurai joué un bien vilain tour et il rit encore ce sera comme si je t' avais donné au lieu d' étoiles",
+      "self_cosine_sim": 0.18038761152291327,
+      "retrieved_cosine_sim": 0.2169852365163016,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "toujours rire et ils te croiront fou je t' aurai joué un bien vilain tour et il rit encore ce sera comme si je t' avais donné au lieu d' étoiles",
+          "sim": 0.2169852365163016
+        },
+        {
+          "rank": 2,
+          "phrase": "la muselière que j' ai dessinée pour le petit prince j' ai oublié d' y ajouter la courroie de cuir il n' aura jamais pu l' attacher au mouton",
+          "sim": 0.18038761152291327
+        },
+        {
+          "rank": 3,
+          "phrase": "un jet d' eau qui meurt et sans trop se presser se faufila entre les pierres avec un léger bruit de métal je parvins au mur juste à temps pour y",
+          "sim": 0.16196040697321196
+        }
+      ],
+      "explanation": "MODERATE: The decoder placed the correct target at rank 2 (self-sim=0.1804). The retrieved phrase 'toujours rire et ils te croiront fou je t' aurai joué un bien vilain tour et il rit encore ce sera comme si je t' avais donné au lieu d' étoiles' is semantically related, suggesting the decoder captures semantic category but not exact identity."
+    },
+    {
+      "test_index": 20,
+      "rank": 3,
+      "actual_phrase": "petit bonhomme tu as eu peur il avait eu peur bien sûr mais il rit doucement j' aurai bien plus peur ce soir",
+      "retrieved_phrase": "il tomba doucement comme tombe un arbre ça ne fit même pas de bruit à cause du sable",
+      "self_cosine_sim": 0.15647880619304694,
+      "retrieved_cosine_sim": 0.20231436281071008,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "il tomba doucement comme tombe un arbre ça ne fit même pas de bruit à cause du sable",
+          "sim": 0.20231436281071008
+        },
+        {
+          "rank": 2,
+          "phrase": "bonne bien sûr tu regarderas la nuit les étoiles c' est trop petit chez moi pour que je te montre où se trouve la mienne",
+          "sim": 0.19757058006435496
+        },
+        {
+          "rank": 3,
+          "phrase": "petit bonhomme tu as eu peur il avait eu peur bien sûr mais il rit doucement j' aurai bien plus peur ce soir",
+          "sim": 0.15647880619304694
+        }
+      ],
+      "explanation": "MODERATE: The decoder placed the correct target at rank 3 (self-sim=0.1565). The retrieved phrase 'il tomba doucement comme tombe un arbre ça ne fit même pas de bruit à cause du sable' is semantically related, suggesting the decoder captures semantic category but not exact identity."
+    }
+  ],
+  "bad_cases": [
+    {
+      "test_index": 13,
+      "rank": 66,
+      "actual_phrase": "gravement et m' entoura le cou de ses bras je sentais battre son coeur comme celui d' un oiseau qui meurt quand on l' a tiré à la carabine il",
+      "retrieved_phrase": "les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus",
+      "self_cosine_sim": -0.11821709689986046,
+      "retrieved_cosine_sim": 0.2848661628170603,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus",
+          "sim": 0.2848661628170603
+        },
+        {
+          "rank": 2,
+          "phrase": "tantôt je me dis on est distrait une fois ou l' autre et ça suffit il a oublié un soir le globe de verre ou bien le mouton est sorti sans",
+          "sim": 0.15373208235845848
+        },
+        {
+          "rank": 3,
+          "phrase": "recevoir dans les bras mon petit bonhomme de prince pâle comme la neige quelle est cette histoire -là tu parles maintenant avec les serpents j' avais",
+          "sim": 0.13736642238901273
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #66 (self-sim=-0.1182). Instead, it retrieved 'les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus' (sim=0.2849). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 10,
+      "rank": 66,
+      "actual_phrase": "un jet d' eau qui meurt et sans trop se presser se faufila entre les pierres avec un léger bruit de métal je parvins au mur juste à temps pour y",
+      "retrieved_phrase": "tu as eu tort tu auras de la peine j' aurai l' air d' être mort et ce ne sera pas vrai moi je me taisais tu comprends",
+      "self_cosine_sim": -0.18676183081179984,
+      "retrieved_cosine_sim": 0.21095633149524382,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "tu as eu tort tu auras de la peine j' aurai l' air d' être mort et ce ne sera pas vrai moi je me taisais tu comprends",
+          "sim": 0.21095633149524382
+        },
+        {
+          "rank": 2,
+          "phrase": "des tas de petits grelots qui savent rire et il rit encore puis il redevint sérieux cette nuit tu sais",
+          "sim": 0.1664997539729215
+        },
+        {
+          "rank": 3,
+          "phrase": "elles étaient de l' or mais toutes ces étoiles -là se taisent toi tu auras des étoiles comme personne n' en a que veux -tu dire",
+          "sim": 0.14059272179606158
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #66 (self-sim=-0.1868). Instead, it retrieved 'tu as eu tort tu auras de la peine j' aurai l' air d' être mort et ce ne sera pas vrai moi je me taisais tu comprends' (sim=0.2110). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 33,
+      "rank": 66,
+      "actual_phrase": "quand tu regarderas le ciel la nuit puisque j' habiterai dans l' une d' elles puisque je rirai dans l' une d' elles alors ce sera pour toi comme si",
+      "retrieved_phrase": "et elle est tellement naïve elle a quatre épines de rien du tout pour la protéger contre le monde moi je m' assis parce que je ne pouvais plus me tenir debout",
+      "self_cosine_sim": -0.14479704660147813,
+      "retrieved_cosine_sim": 0.20575678899907413,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "et elle est tellement naïve elle a quatre épines de rien du tout pour la protéger contre le monde moi je m' assis parce que je ne pouvais plus me tenir debout",
+          "sim": 0.20575678899907413
+        },
+        {
+          "rank": 2,
+          "phrase": "c' est comme pour la fleur si tu aimes une fleur qui se trouve dans une étoile c' est doux la nuit de regarder le ciel toutes les étoiles sont fleuries",
+          "sim": 0.20154170876083466
+        },
+        {
+          "rank": 3,
+          "phrase": "et j' ai la muselière et il sourit avec mélancolie j' attendis longtemps je sentais qu' il se réchauffait peu à peu",
+          "sim": 0.17988813830852848
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #66 (self-sim=-0.1448). Instead, it retrieved 'et elle est tellement naïve elle a quatre épines de rien du tout pour la protéger contre le monde moi je m' assis parce que je ne pouvais plus me tenir debout' (sim=0.2058). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    }
+  ]
+}

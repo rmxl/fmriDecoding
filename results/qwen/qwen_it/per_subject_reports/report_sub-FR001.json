@@ -1,0 +1,147 @@
+{
+  "subject": "sub-FR001",
+  "lang": "FR",
+  "overall_metrics": {
+    "top1": 0.030303030303030304,
+    "top5": 0.12121212121212122,
+    "top10": 0.16666666666666666,
+    "mrr": 0.09311694391940332,
+    "mean_cosine_sim": 0.013393556294385267,
+    "median_rank": 27.5,
+    "n_test_samples": 66
+  },
+  "good_cases": [
+    {
+      "test_index": 62,
+      "rank": 1,
+      "actual_phrase": "tantôt je me dis on est distrait une fois ou l' autre et ça suffit il a oublié un soir le globe de verre ou bien le mouton est sorti sans",
+      "retrieved_phrase": "tantôt je me dis on est distrait une fois ou l' autre et ça suffit il a oublié un soir le globe de verre ou bien le mouton est sorti sans",
+      "self_cosine_sim": 0.20156798513796978,
+      "retrieved_cosine_sim": 0.20156798513796978,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "tantôt je me dis on est distrait une fois ou l' autre et ça suffit il a oublié un soir le globe de verre ou bien le mouton est sorti sans",
+          "sim": 0.20156798513796978
+        },
+        {
+          "rank": 2,
+          "phrase": "annoncer que contre toute espérance j' avais réussi mon travail il ne répondit rien à ma question mais il ajouta moi aussi aujourd'",
+          "sim": 0.17198029193526562
+        },
+        {
+          "rank": 3,
+          "phrase": "serré mais je ne comprenais toujours pas maintenant va -t' en dit -il je veux redescendre alors j' abaissai moi -même les yeux vers le pied",
+          "sim": 0.16800926159219828
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2016. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    },
+    {
+      "test_index": 42,
+      "rank": 1,
+      "actual_phrase": "de venin pour la seconde morsure cette nuit -là je ne le vis pas se mettre en route il s' était évadé sans bruit quand je réussis à le rejoindre",
+      "retrieved_phrase": "de venin pour la seconde morsure cette nuit -là je ne le vis pas se mettre en route il s' était évadé sans bruit quand je réussis à le rejoindre",
+      "self_cosine_sim": 0.13962203725168232,
+      "retrieved_cosine_sim": 0.13962203725168232,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "de venin pour la seconde morsure cette nuit -là je ne le vis pas se mettre en route il s' était évadé sans bruit quand je réussis à le rejoindre",
+          "sim": 0.13962203725168232
+        },
+        {
+          "rank": 2,
+          "phrase": "et maintenant bien sûr ça fait six ans déjà je n' ai jamais encore raconté cette histoire les camarades qui m' ont revu",
+          "sim": 0.12796664877128663
+        },
+        {
+          "rank": 3,
+          "phrase": "ce n' est pas triste les vieilles écorces moi je me taisais il se découragea un peu mais il fit encore un effort",
+          "sim": 0.09945391135645752
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1396. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    }
+  ],
+  "bad_cases": [
+    {
+      "test_index": 13,
+      "rank": 66,
+      "actual_phrase": "gravement et m' entoura le cou de ses bras je sentais battre son coeur comme celui d' un oiseau qui meurt quand on l' a tiré à la carabine il",
+      "retrieved_phrase": "les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus",
+      "self_cosine_sim": -0.21346798037347495,
+      "retrieved_cosine_sim": 0.1796282923067749,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus",
+          "sim": 0.1796282923067749
+        },
+        {
+          "rank": 2,
+          "phrase": "et maintenant bien sûr ça fait six ans déjà je n' ai jamais encore raconté cette histoire les camarades qui m' ont revu",
+          "sim": 0.1713104078030475
+        },
+        {
+          "rank": 3,
+          "phrase": "sans que je puisse rien pour le retenir il avait le regard sérieux perdu très loin j' ai ton mouton et j' ai la caisse pour le mouton",
+          "sim": 0.16358729811522835
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #66 (self-sim=-0.2135). Instead, it retrieved 'les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus' (sim=0.1796). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 37,
+      "rank": 64,
+      "actual_phrase": "toujours rire et ils te croiront fou je t' aurai joué un bien vilain tour et il rit encore ce sera comme si je t' avais donné au lieu d' étoiles",
+      "retrieved_phrase": "tu as eu tort tu auras de la peine j' aurai l' air d' être mort et ce ne sera pas vrai moi je me taisais tu comprends",
+      "self_cosine_sim": -0.15089563821473925,
+      "retrieved_cosine_sim": 0.17495458568026676,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "tu as eu tort tu auras de la peine j' aurai l' air d' être mort et ce ne sera pas vrai moi je me taisais tu comprends",
+          "sim": 0.17495458568026676
+        },
+        {
+          "rank": 2,
+          "phrase": "défait son éternel cache -nez d' or je lui avais mouillé les tempes et l' avais fait boire et maintenant je n' osais plus rien lui demander il me regarda",
+          "sim": 0.16816260663336272
+        },
+        {
+          "rank": 3,
+          "phrase": "alors je me demande que s' est -il passé sur sa planète peut -être bien que le mouton a mangé la fleur tantôt je me dis sûrement non",
+          "sim": 0.14906925366679372
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #64 (self-sim=-0.1509). Instead, it retrieved 'tu as eu tort tu auras de la peine j' aurai l' air d' être mort et ce ne sera pas vrai moi je me taisais tu comprends' (sim=0.1750). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 55,
+      "rank": 63,
+      "actual_phrase": "et maintenant bien sûr ça fait six ans déjà je n' ai jamais encore raconté cette histoire les camarades qui m' ont revu",
+      "retrieved_phrase": "il dit voilà c' est tout il hésita encore un peu puis il se releva il fit un pas moi",
+      "self_cosine_sim": -0.0692290617920717,
+      "retrieved_cosine_sim": 0.22833733890742844,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "il dit voilà c' est tout il hésita encore un peu puis il se releva il fit un pas moi",
+          "sim": 0.22833733890742844
+        },
+        {
+          "rank": 2,
+          "phrase": "des tas de petits grelots qui savent rire et il rit encore puis il redevint sérieux cette nuit tu sais",
+          "sim": 0.20344549372701218
+        },
+        {
+          "rank": 3,
+          "phrase": "annoncer que contre toute espérance j' avais réussi mon travail il ne répondit rien à ma question mais il ajouta moi aussi aujourd'",
+          "sim": 0.19436916941739896
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #63 (self-sim=-0.0692). Instead, it retrieved 'il dit voilà c' est tout il hésita encore un peu puis il se releva il fit un pas moi' (sim=0.2283). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    }
+  ]
+}

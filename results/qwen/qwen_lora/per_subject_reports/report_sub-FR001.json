@@ -1,0 +1,121 @@
+{
+  "subject": "sub-FR001",
+  "lang": "FR",
+  "overall_metrics": {
+    "top1": 0.015151515151515152,
+    "top5": 0.07575757575757576,
+    "top10": 0.22727272727272727,
+    "mrr": 0.0849533432517497,
+    "mean_cosine_sim": 0.020679982970487457,
+    "median_rank": 24.0,
+    "n_test_samples": 66
+  },
+  "good_cases": [
+    {
+      "test_index": 24,
+      "rank": 1,
+      "actual_phrase": "et de rendez -vous et d' étoile mais il ne répondit pas à ma question il me dit ce qui est important ça ne se voit pas bien sûr",
+      "retrieved_phrase": "et de rendez -vous et d' étoile mais il ne répondit pas à ma question il me dit ce qui est important ça ne se voit pas bien sûr",
+      "self_cosine_sim": 0.2164951380730701,
+      "retrieved_cosine_sim": 0.2164951380730701,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "et de rendez -vous et d' étoile mais il ne répondit pas à ma question il me dit ce qui est important ça ne se voit pas bien sûr",
+          "sim": 0.2164951380730701
+        },
+        {
+          "rank": 2,
+          "phrase": "elles étaient de l' or mais toutes ces étoiles -là se taisent toi tu auras des étoiles comme personne n' en a que veux -tu dire",
+          "sim": 0.21216267737029784
+        },
+        {
+          "rank": 3,
+          "phrase": "tu as eu tort tu auras de la peine j' aurai l' air d' être mort et ce ne sera pas vrai moi je me taisais tu comprends",
+          "sim": 0.17199962448545714
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2165. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    }
+  ],
+  "bad_cases": [
+    {
+      "test_index": 13,
+      "rank": 62,
+      "actual_phrase": "gravement et m' entoura le cou de ses bras je sentais battre son coeur comme celui d' un oiseau qui meurt quand on l' a tiré à la carabine il",
+      "retrieved_phrase": "les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus",
+      "self_cosine_sim": -0.15184449719155402,
+      "retrieved_cosine_sim": 0.26902377104361413,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus",
+          "sim": 0.26902377104361413
+        },
+        {
+          "rank": 2,
+          "phrase": "et maintenant bien sûr ça fait six ans déjà je n' ai jamais encore raconté cette histoire les camarades qui m' ont revu",
+          "sim": 0.16664384005394475
+        },
+        {
+          "rank": 3,
+          "phrase": "sans que je puisse rien pour le retenir il avait le regard sérieux perdu très loin j' ai ton mouton et j' ai la caisse pour le mouton",
+          "sim": 0.1577615565984484
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #62 (self-sim=-0.1518). Instead, it retrieved 'les serpents c' est méchant ça peut mordre pour le plaisir je ne te quitterai pas mais quelque chose le rassura c' est vrai qu' ils n' ont plus' (sim=0.2690). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 21,
+      "rank": 62,
+      "actual_phrase": "de nouveau je me sentis glacé par le sentiment de l' irréparable et je compris que je ne supportais pas l' idée de ne plus jamais entendre ce rire",
+      "retrieved_phrase": "du mur et je fis un bond il était là dressé vers le petit prince un de ces serpents jaunes qui vous exécutent en trente secondes",
+      "self_cosine_sim": -0.044611414100373684,
+      "retrieved_cosine_sim": 0.22158854618852508,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "du mur et je fis un bond il était là dressé vers le petit prince un de ces serpents jaunes qui vous exécutent en trente secondes",
+          "sim": 0.22158854618852508
+        },
+        {
+          "rank": 2,
+          "phrase": "annoncer que contre toute espérance j' avais réussi mon travail il ne répondit rien à ma question mais il ajouta moi aussi aujourd'",
+          "sim": 0.21100384641651423
+        },
+        {
+          "rank": 3,
+          "phrase": "serré mais je ne comprenais toujours pas maintenant va -t' en dit -il je veux redescendre alors j' abaissai moi -même les yeux vers le pied",
+          "sim": 0.17784631246336277
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #62 (self-sim=-0.0446). Instead, it retrieved 'du mur et je fis un bond il était là dressé vers le petit prince un de ces serpents jaunes qui vous exécutent en trente secondes' (sim=0.2216). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 10,
+      "rank": 61,
+      "actual_phrase": "un jet d' eau qui meurt et sans trop se presser se faufila entre les pierres avec un léger bruit de métal je parvins au mur juste à temps pour y",
+      "retrieved_phrase": "c' est comme pour la fleur si tu aimes une fleur qui se trouve dans une étoile c' est doux la nuit de regarder le ciel toutes les étoiles sont fleuries",
+      "self_cosine_sim": -0.1582960257335578,
+      "retrieved_cosine_sim": 0.1121764227675547,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "c' est comme pour la fleur si tu aimes une fleur qui se trouve dans une étoile c' est doux la nuit de regarder le ciel toutes les étoiles sont fleuries",
+          "sim": 0.1121764227675547
+        },
+        {
+          "rank": 2,
+          "phrase": "tu as eu tort tu auras de la peine j' aurai l' air d' être mort et ce ne sera pas vrai moi je me taisais tu comprends",
+          "sim": 0.10510466609896725
+        },
+        {
+          "rank": 3,
+          "phrase": "ou non mangé une rose regardez le ciel demandez -vous le mouton oui ou non a -t -il mangé la fleur",
+          "sim": 0.0999167818316712
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #61 (self-sim=-0.1583). Instead, it retrieved 'c' est comme pour la fleur si tu aimes une fleur qui se trouve dans une étoile c' est doux la nuit de regarder le ciel toutes les étoiles sont fleuries' (sim=0.1122). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "subject": "sub-EN057",
+  "lang": "EN",
+  "overall_metrics": {
+    "top1": 0.027777777777777776,
+    "top5": 0.16666666666666666,
+    "top10": 0.2361111111111111,
+    "mrr": 0.10799879474526843,
+    "mean_cosine_sim": 0.03139716831425146,
+    "median_rank": 26.5,
+    "n_test_samples": 72
+  },
+  "good_cases": [
+    {
+      "test_index": 52,
+      "rank": 1,
+      "actual_phrase": "know my flower i m responsible for her and she s so weak and she s so na\\ive she has four thorns of no use",
+      "retrieved_phrase": "know my flower i m responsible for her and she s so weak and she s so na\\ive she has four thorns of no use",
+      "self_cosine_sim": 0.22186333765133512,
+      "retrieved_cosine_sim": 0.22186333765133512,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "know my flower i m responsible for her and she s so weak and she s so na\\ive she has four thorns of no use",
+          "sim": 0.22186333765133512
+        },
+        {
+          "rank": 2,
+          "phrase": "just that it ll be like with the water what are you trying to say everyone has the same stars but they are not the same",
+          "sim": 0.20192363371720912
+        },
+        {
+          "rank": 3,
+          "phrase": "they are problems for my businessman they were wealth but none of these stars say anything back you will have the stars as no one else",
+          "sim": 0.19783832309803304
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2219. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    },
+    {
+      "test_index": 61,
+      "rank": 1,
+      "actual_phrase": "to it he would never have been able to fasten it to the sheep so i wonder what happened on his planet it may well be the sheep ate the flower",
+      "retrieved_phrase": "to it he would never have been able to fasten it to the sheep so i wonder what happened on his planet it may well be the sheep ate the flower",
+      "self_cosine_sim": 0.18024799718852524,
+      "retrieved_cosine_sim": 0.18024799718852524,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "to it he would never have been able to fasten it to the sheep so i wonder what happened on his planet it may well be the sheep ate the flower",
+          "sim": 0.18024799718852524
+        },
+        {
+          "rank": 2,
+          "phrase": "was crying here s the place let me go on by myself and he sat down because he was afraid he said you",
+          "sim": 0.1677603724883276
+        },
+        {
+          "rank": 3,
+          "phrase": "i came down to earth a year ago little fellow is this all a bad dream this business with the snake and the meeting place and the star but",
+          "sim": 0.16200396113611437
+        }
+      ],
+      "explanation": "GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1802. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus."
+    }
+  ],
+  "bad_cases": [
+    {
+      "test_index": 39,
+      "rank": 71,
+      "actual_phrase": "and he laughed some more then he suddenly became serious again tonight you know don t come",
+      "retrieved_phrase": "then i m happy and all the stars laugh sweetly other times i tell myself everyone is absent minded at some point and",
+      "self_cosine_sim": -0.19514251511379616,
+      "retrieved_cosine_sim": 0.09962781497891864,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "then i m happy and all the stars laugh sweetly other times i tell myself everyone is absent minded at some point and",
+          "sim": 0.09962781497891864
+        },
+        {
+          "rank": 2,
+          "phrase": "the same if somewhere out there a sheep that we have never seen has has it eaten a rose look at the sky",
+          "sim": 0.06788202241520251
+        },
+        {
+          "rank": 3,
+          "phrase": "they are problems for my businessman they were wealth but none of these stars say anything back you will have the stars as no one else",
+          "sim": 0.05074844092467067
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #71 (self-sim=-0.1951). Instead, it retrieved 'then i m happy and all the stars laugh sweetly other times i tell myself everyone is absent minded at some point and' (sim=0.0996). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 54,
+      "rank": 70,
+      "actual_phrase": "that s everything he hesitated a bit and then stood back up he took one step i couldn",
+      "retrieved_phrase": "the same if somewhere out there a sheep that we have never seen has has it eaten a rose look at the sky",
+      "self_cosine_sim": -0.19574212246941922,
+      "retrieved_cosine_sim": 0.1306886206878084,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "the same if somewhere out there a sheep that we have never seen has has it eaten a rose look at the sky",
+          "sim": 0.1306886206878084
+        },
+        {
+          "rank": 2,
+          "phrase": "now go away he said i want to come down from here i then lowered my eyes to the foot of the wall and i leapt up right there",
+          "sim": 0.08658108326075076
+        },
+        {
+          "rank": 3,
+          "phrase": "it s TRUE that they have no poison left for a second bite that night i didn t see him set out he got away without making a sound",
+          "sim": 0.07030446395499364
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #70 (self-sim=-0.1957). Instead, it retrieved 'the same if somewhere out there a sheep that we have never seen has has it eaten a rose look at the sky' (sim=0.1307). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    },
+    {
+      "test_index": 50,
+      "rank": 69,
+      "actual_phrase": "you ll have five hundred million little bells and i ll have five hundred million springs of fresh water and then he too was silent because he",
+      "retrieved_phrase": "and he laughed some more then he suddenly became serious again tonight you know don t come",
+      "self_cosine_sim": -0.031206857514799447,
+      "retrieved_cosine_sim": 0.21894511761667557,
+      "top3_retrievals": [
+        {
+          "rank": 1,
+          "phrase": "and he laughed some more then he suddenly became serious again tonight you know don t come",
+          "sim": 0.21894511761667557
+        },
+        {
+          "rank": 2,
+          "phrase": "that s everything he hesitated a bit and then stood back up he took one step i couldn",
+          "sim": 0.20905827207350283
+        },
+        {
+          "rank": 3,
+          "phrase": "but it ll be like an old abandoned shell there s nothing sad about old shells i said nothing he got a bit",
+          "sim": 0.2089998756860675
+        }
+      ],
+      "explanation": "POOR: The decoder ranked the correct target at #69 (self-sim=-0.0312). Instead, it retrieved 'and he laughed some more then he suddenly became serious again tonight you know don t come' (sim=0.2189). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+======================================================================
+  PER-SUBJECT REPORT: sub-CN001 (CN)
+======================================================================
+  Test samples:      80
+  Top-1 Accuracy:    0.0375
+  Top-5 Accuracy:    0.1125
+  Top-10 Accuracy:   0.2125
+  MRR:               0.1008
+  Mean Cosine Sim:   0.0364
+  Median Rank:       34
+
+  == GOOD-PERFORMING CASES ==
+
+  [Good Example 1]  (rank 1)
+    Actual:    当 你 望 着 天空 的 时候 既然 我 就 住 在 其中 一 颗 星星 上 既然 我 在 其中 一 颗 星星 上 笑 着 那么 对 你 来 说
+    Retrieved: 当 你 望 着 天空 的 时候 既然 我 就 住 在 其中 一 颗 星星 上 既然 我 在 其中 一 颗 星星 上 笑 着 那么 对 你 来 说
+    Self-sim:  0.2284
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2284. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  [Good Example 2]  (rank 1)
+    Actual:    这 就 好像 水 那样 你 说 的 是 什么 人们 都 有 星星 但是 它们 在 不同 人 眼里 并 不 都 一样
+    Retrieved: 这 就 好像 水 那样 你 说 的 是 什么 人们 都 有 星星 但是 它们 在 不同 人 眼里 并 不 都 一样
+    Self-sim:  0.2250
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2250. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  [Good Example 3]  (rank 1)
+    Actual:    了 的 请 你们 仔细 看看 这个 地方 以便 你们 有一天 去 非洲 沙漠 上 旅行 的 时候 能够 准确 地 辨认 出 这个 地方
+    Retrieved: 了 的 请 你们 仔细 看看 这个 地方 以便 你们 有一天 去 非洲 沙漠 上 旅行 的 时候 能够 准确 地 辨认 出 这个 地方
+    Self-sim:  0.2044
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.2044. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  == POORLY-PERFORMING CASES ==
+
+  [Bad Example 1]  (rank 78)
+    Actual:    你 将 永远 是 我 的 朋友 你 就 会 想 要 同 我 一起 笑 有时 你 会 为了 快乐 而 不知不觉 地 打开 窗户 你 的
+    Retrieved: 了 的 请 你们 仔细 看看 这个 地方 以便 你们 有一天 去 非洲 沙漠 上 旅行 的 时候 能够 准确 地 辨认 出 这个 地方
+    Self-sim:  -0.1247
+    Explanation: POOR: The decoder ranked the correct target at #78 (self-sim=-0.1247). Instead, it retrieved '了 的 请 你们 仔细 看看 这个 地方 以便 你们 有一天 去 非洲 沙漠 上 旅行 的 时候 能够 准确 地 辨认 出 这个 地方' (sim=0.1941). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 2]  (rank 74)
+    Actual:    今天 晚上 我 会 怕 得 更 厉害 我 再度 意识 到 要 发生 一 件 不 可 弥补 的 事 我 觉得 我 的 心 一下子
+    Retrieved: 我 离 墙 约 有 二十 米 远 可 我 依然 什么 也 没有 看见 小王子 沉默 了 一会儿 又 说 你 的 毒液 管用 吗 你 保证
+    Self-sim:  -0.0929
+    Explanation: POOR: The decoder ranked the correct target at #74 (self-sim=-0.0929). Instead, it retrieved '我 离 墙 约 有 二十 米 远 可 我 依然 什么 也 没有 看见 小王子 沉默 了 一会儿 又 说 你 的 毒液 管用 吗 你 保证' (sim=0.2064). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 3]  (rank 70)
+    Actual:    而 她 又 是 那么 弱小 她 又 是 那么 天真 她 只有 四 根 微不足道 的 刺 保护 自己 抵抗 外敌
+    Retrieved: 了 修理 工作 他 不 回答 我 的 问题 却 接着 说道 我 也 一样 今天 要 回家 去 了 然后
+    Self-sim:  -0.1409
+    Explanation: POOR: The decoder ranked the correct target at #70 (self-sim=-0.1409). Instead, it retrieved '了 修理 工作 他 不 回答 我 的 问题 却 接着 说道 我 也 一样 今天 要 回家 去 了 然后' (sim=0.2162). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+======================================================================

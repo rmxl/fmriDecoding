@@ -1,0 +1,46 @@
+======================================================================
+  PER-SUBJECT REPORT: sub-CN001 (CN)
+======================================================================
+  Test samples:      80
+  Top-1 Accuracy:    0.0250
+  Top-5 Accuracy:    0.1500
+  Top-10 Accuracy:   0.1750
+  MRR:               0.0926
+  Mean Cosine Sim:   0.0276
+  Median Rank:       38
+
+  == GOOD-PERFORMING CASES ==
+
+  [Good Example 1]  (rank 1)
+    Actual:    你 怎么 不 记得 了 呢 绝 不 是 在 这儿 大概 还 有 另 一 个 声音 在 回答 他 因为 他 答 着 腔 说道 没错 没错
+    Retrieved: 你 怎么 不 记得 了 呢 绝 不 是 在 这儿 大概 还 有 另 一 个 声音 在 回答 他 因为 他 答 着 腔 说道 没错 没错
+    Self-sim:  0.1357
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1357. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  [Good Example 2]  (rank 1)
+    Actual:    你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是
+    Retrieved: 你 明白 路 很 远 我 不 能 带 着 这 付 身躯 走 它 太 重 了 我 依然 沉默不语 但是
+    Self-sim:  0.1074
+    Explanation: GOOD: The decoder correctly mapped this brain pattern to its target text with cosine similarity 0.1074. The neural representation was well-separated from distractors, indicating strong brain-to-language alignment for this stimulus.
+
+  == POORLY-PERFORMING CASES ==
+
+  [Bad Example 1]  (rank 79)
+    Actual:    你 将 永远 是 我 的 朋友 你 就 会 想 要 同 我 一起 笑 有时 你 会 为了 快乐 而 不知不觉 地 打开 窗户 你 的
+    Retrieved: 你 爱 上 了 一 朵 生长 在 一 颗 星星 上 的 花 那么 夜间 你 看 着 天空 就 感到 甜蜜 愉快 所有 的 星星 上 都 好像 开
+    Self-sim:  -0.0876
+    Explanation: POOR: The decoder ranked the correct target at #79 (self-sim=-0.0876). Instead, it retrieved '你 爱 上 了 一 朵 生长 在 一 颗 星星 上 的 花 那么 夜间 你 看 着 天空 就 感到 甜蜜 愉快 所有 的 星星 上 都 好像 开' (sim=0.2098). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 2]  (rank 73)
+    Actual:    你 记得 吗 这 水 非常 好 喝 当然 夜晚 你 抬头 望 着 星星 我 的 那 颗 太 小 了 我
+    Retrieved: 你 爱 上 了 一 朵 生长 在 一 颗 星星 上 的 花 那么 夜间 你 看 着 天空 就 感到 甜蜜 愉快 所有 的 星星 上 都 好像 开
+    Self-sim:  -0.0757
+    Explanation: POOR: The decoder ranked the correct target at #73 (self-sim=-0.0757). Instead, it retrieved '你 爱 上 了 一 朵 生长 在 一 颗 星星 上 的 花 那么 夜间 你 看 着 天空 就 感到 甜蜜 愉快 所有 的 星星 上 都 好像 开' (sim=0.2638). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+  [Bad Example 3]  (rank 72)
+    Actual:    了 修理 工作 他 不 回答 我 的 问题 却 接着 说道 我 也 一样 今天 要 回家 去 了 然后
+    Retrieved: 星星 就 是 他们 探讨 的 学问 对 我 所 遇见 的 那个 实业家 来 说 星星 是 金钱 但是 所有 这些 星星
+    Self-sim:  -0.1713
+    Explanation: POOR: The decoder ranked the correct target at #72 (self-sim=-0.1713). Instead, it retrieved '星星 就 是 他们 探讨 的 学问 对 我 所 遇见 的 那个 实业家 来 说 星星 是 金钱 但是 所有 这些 星星' (sim=0.2042). This failure likely reflects: a systematic mapping error where the neural pattern for this stimulus was confused with a semantically different concept. This may indicate that the decoder has not learned fine-grained distinctions in this semantic region.
+
+======================================================================
